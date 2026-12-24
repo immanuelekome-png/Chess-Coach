@@ -1,6 +1,6 @@
 # Chess Coach workflow preferences
 
-The user authorized pushing code, creating and merging pull requests, and publishing tested updates to immanuelekome-png/Chess-Coach for this chat. Proceed through implementation, appropriate testing and publication, then continue to the next agreed priority without asking for routine confirmation. Report progress and material blockers. Treat a successful release as a progress milestone and continue to the next agreed work item while authorized work remains.
+Work on a branch, commit in small steps and open a pull request. main is the live app: ask the user before merging to main, and never push to main directly. Report progress and material blockers, and continue with work that does not need permission.
 
 Open and interact with the app for user-facing changes; distinguish actual browser/device checks from unit fixtures and unverified areas. Do not call a build fully tested when iPhone Safari, sound output or other material areas were not actually verified. Preserve separate assistance level and learner skill/difficulty controls.
 
@@ -35,3 +35,13 @@ Saved analysis rc.34: explicitly saved lines use independent cc-analysis-line ke
 Arrow rules rc.35: user explicitly wants only available piece moves, not freeform arrows. Validate against legal moves for the side to move on each displayed board; do not use the live position to validate a different review/trial position. Knight arrows use an L path (long leg then short leg) and rotate their path/arrowhead through visualSquare rather than rotating pieces. Show legal destination cues after choosing an arrow origin. Square highlights remain unrestricted. Filter illegal legacy arrows only in runtime state; do not silently rewrite their stored saved-line record. Mouse, touch-style taps and keyboard annotation inputs must share the same rule.
 
 Mobile rc.36: user requested a mobile-specific design inspired by Chess.com mobile, retaining desktop structure and charcoal/violet branding. Bottom navigation and sheets below 760px reuse original controls via reversible anchors. Preserve game state through media changes and test mobile plus desktop.
+
+Board and controls rc.37: coordinates sit only on the left and bottom edges, including flipped boards. Short landscape windows keep the board visible; portrait tablets stack panels and phones reserve bottom-navigation space. Mobile hints are inline and Undo resets hint depth. Selecting another friendly piece after the king keeps keyboard focus and announces the piece.
+
+Personal practice rc.39: game review turning points feed one device-local scheduler (STUDY_KEY, 60 cards, DISMISSED_KEY for removed positions). Retry, predict-the-reply, related lessons, line recall against automatic replies and additive study packs with preview are implemented. Imported replays never post results. Study pack imports keep existing progress on conflicts and roll back on storage errors.
+
+Personal coach rc.40 (personal.js, personal.css): public Chess.com archives or a cc-public-v1 coach file go into the separate IndexedDB database chess-coach-public-games, never into localStorage saves. Each finished month is stored as it arrives, so an interrupted sync keeps progress. Games are validated (standard chess only, side matched to the username case-insensitively) and scanned one at a time with a separate Stockfish worker at depth 8, keeping at most one turning point of 100+ centipawns per game. Drills reuse the rc.39 scheduler, and reviews reuse one saved copy per game without touching cc-stats or cc-result. Ask my coach answers from archive counts with explicit sample-size limits. It does not infer Elo or skill. The optional Windows launcher at 127.0.0.1:17893 (/coach, /profile.json, /coach-note) is not in this repository; ask the user before building one.
+
+Privacy: the repository is public. Never commit a real Chess.com username, games, coach files, study packs or screenshots of them. Use synthetic test data. Coach files and study packs are unencrypted.
+
+Releases: sync the version in index.html APP_VERSION, sw.js BUILD and CACHE, package.json and build.json. Add a VALIDATION-v3-rcNN.md that records only what was actually run, and list what still needs a physical iPhone. WebKit emulation is not iPhone Safari.
