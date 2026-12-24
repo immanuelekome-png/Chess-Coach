@@ -30,10 +30,23 @@ async function run(){
   page.on('pageerror',e=>errors.push('Page error: '+e.message));
   page.on('console',m=>{if(m.type()==='error')errors.push('Console error: '+m.text())});
   const check=async(name,fn)=>{try{await fn();cases.push({name,status:'PASS'});console.log('PASS '+name)}catch(e){cases.push({name,status:'FAIL',details:String(e.message||e).slice(0,600)});console.log('FAIL '+name+' - '+String(e.message||e).slice(0,250));try{await page.screenshot({path:path.join(reportDir,'fail-'+cases.length+'.png'),fullPage:true})}catch{}}};
+  const verifyEdges=async(selector,flipped=false,enabled=true)=>{
+    const labels=await page.locator(selector).evaluate(board=>{
+      const squares=[...board.querySelectorAll('.sq')].sort((a,b)=>Number(a.style.order)-Number(b.style.order));
+      const read=(sq,pseudo)=>getComputedStyle(sq,pseudo).content.replaceAll('"','');
+      return squares.map((sq,i)=>[i,read(sq,'::before'),read(sq,'::after')]);
+    });
+    if(labels.length!==64)throw Error(selector+' missing squares');
+    for(const [i,rank,file] of labels){
+      const wantRank=enabled&&i%8===0?(flipped?'12345678':'87654321')[i/8]:'none';
+      const wantFile=enabled&&i>=56?(flipped?'hgfedcba':'abcdefgh')[i%8]:'none';
+      if(rank!==wantRank||file!==wantFile)throw Error(selector+' at '+i+': '+rank+' '+file);
+    }
+  };
   await check('App loads from real HTTP server',async()=>{await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});await page.locator('#start').waitFor({state:'visible'});if(await page.locator('#setup').isHidden())throw Error('Setup hidden')});
   await check('Engine files served with correct MIME types',async()=>{for(const [f,type] of [['engine/stockfish.js','text/javascript'],['engine/stockfish.wasm','application/wasm']]){const r=await context.request.get(url+f);if(!r.ok()||!r.headers()['content-type'].includes(type))throw Error(f+' response '+r.status()+' '+r.headers()['content-type'])}});
   await check('Academy opens and challenge list appears',async()=>{await press(mobile?'#navAcademy':'#openAcademy');await press('[data-topic="challenges"]');await page.locator('#academyContent .lesson-card').first().waitFor({state:'visible'});});
-  await check('Interactive Academy board has 64 squares',async()=>{await page.locator('#academyContent .lesson-card').first().click();const count=await page.locator('#lessonBoard .sq').count();if(count!==64)throw Error('Found '+count+' squares');await press('#lessonRestart');await press('#lessonExit')});
+  await check('Interactive Academy board has 64 squares',async()=>{await page.locator('#academyContent .lesson-card').first().click();const count=await page.locator('#lessonBoard .sq').count();if(count!==64)throw Error('Found '+count+' squares');if(!await page.isChecked('#academyCoordinates'))await press('#academyCoordinates');await verifyEdges('#lessonBoard',await page.locator('#lessonBoard').evaluate(b=>b.classList.contains('flipped')));await press('#lessonRestart');await press('#lessonExit')});
   await check('Academy search filters lessons',async()=>{await press('[data-topic="openings"]');await page.locator('#academySearch').fill('Queen');const n=await page.locator('#academyContent .lesson-card').count();if(n<1)throw Error('No Queen lessons found');await page.locator('#academySearch').fill('')});
   await check('Game board initializes with 64 squares',async()=>{await press('#closeAcademy');await press('#start');await page.locator('#board .sq').first().waitFor({state:'visible'});const n=await page.locator('#board .sq').count();if(n!==64)throw Error('Found '+n+' squares')});
   await check('Stockfish becomes ready (up to 35s)',async()=>{await page.waitForFunction(()=>document.querySelector('#engineStatus')?.textContent?.includes('Stockfish 19 Lite · ready'),null,{timeout:35000})});
@@ -53,6 +66,26 @@ async function run(){
         if(!ok)throw Error('Board or control obscured at '+width+'x'+height);
       }
     }finally{await page.setViewportSize(initial)}
+  });
+  await check('Edge coordinates follow the board and respect the toggle',async()=>{
+    const toggle=async()=>{
+      if(mobile)await press('#mobileMore');
+      await press('#coordinates');
+      if(mobile)await press('#mobileOptionsClose');
+    };
+    if(await page.isChecked('#coordinates'))await toggle();
+    await verifyEdges('#board',false,false);
+    await toggle();
+    await verifyEdges('#board');
+    await page.locator('#board').screenshot({path:path.join(reportDir,'coordinates.png')});
+    await page.locator('#board [data-coord=e1]').press('x');
+    await verifyEdges('#board',true);
+    await page.locator('#board').screenshot({path:path.join(reportDir,'flipped.png')});
+    await page.locator('#board [data-coord=e1]').press('x');
+    if(mobile)await press('#mobileMore');
+    await press(mobile?'#mobileTryMoves':'#tryMoves');
+    await verifyEdges('#exploreBoard');
+    await press('#exploreClose');
   });
   await check('Selecting a knight after the king retains keyboard focus',async()=>{
     await press('#board [data-coord="e1"]');
@@ -78,7 +111,7 @@ async function run(){
   });
   await check('Undo and redo buttons operate',async()=>{await press(mobile?'#mobileUndo':'#undo');await press(mobile?'#mobileRedo':'#redo');await page.locator('#board .sq').first().waitFor()});
   await check('Game Review opens',async()=>{await press(mobile?'#mobileReview':'#review');await page.locator('#analysis').waitFor({state:'visible',timeout:10000});});
-  await check('Game Review displays results or progress',async()=>{await page.waitForTimeout(2500);const t=await page.locator('#reviewSummary').innerText();if(!t.trim())throw Error('No review summary')});
+  await check('Game Review displays results or progress',async()=>{await page.waitForTimeout(2500);const t=await page.locator('#reviewSummary').innerText();if(!t.trim())throw Error('No review summary');await verifyEdges('#reviewBoard')});
   await check('Bot vs Bot live speed control',async()=>{await press('#closeReview');if(mobile){if(await page.isVisible('#mobilePanelClose'))await press('#mobilePanelClose');await press('#mobileMore');}
     await press('#new');await page.locator('#gameMode').selectOption('watch');await press('#start');if(mobile)await press('#mobileMore');
     await page.locator('#liveWatchSpeed').waitFor({state:'visible'});await page.locator('#liveWatchSpeed').selectOption('350');const v=await page.locator('#liveWatchSpeed').inputValue();if(v!=='350')throw Error('Speed did not change');if(mobile&&!await page.isVisible('#watchPause'))await page.keyboard.press('Escape');await press('#watchPause')});

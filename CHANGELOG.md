@@ -1,5 +1,6 @@
 # 3.0.0-rc.37 — Board and control improvements
 
+- Show ranks on the left edge and files along the bottom when coordinates are enabled, including flipped positions.
 - Keep the board visible in short landscape windows, stack portrait tablet panels and reserve space for phone navigation. Focus keeps review tools below the board.
 - Read mobile hints inline. Undo resets the hint sequence and exposes Continue game and Back to my turn where applicable.
 - Switch from king to knight or bishop, keep keyboard focus and announce piece names and colors.
