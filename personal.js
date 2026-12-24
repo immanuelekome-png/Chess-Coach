@@ -482,6 +482,8 @@ el('pcClear').onclick=async()=>{
  try{await storeRows([],{},true);games=[];user='';checked=0;direct=false;el('pcUser').value='';el('pcCheck').textContent='';say('Disconnected.');refresh()}catch(e){fail(e)}
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{auto();autoScan()}});
+// Dependency-free Node regressions define this hook; browsers never do.
+if(typeof ccPersonalTestHook==='function')ccPersonalTestHook({validGame,lowClock,coachAnswer,sync,view:()=>({user,games,mode})});
 init().catch(e=>{lock(true);fail(e)});
 })();
 

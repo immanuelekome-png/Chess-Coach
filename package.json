@@ -8,6 +8,7 @@
     "test:webkit": "node tests/run-tests.cjs --webkit && node tests/personal-browser.cjs --webkit",
     "test:regression": "node tests/run-regressions.cjs",
     "test:core": "node tests/core-regressions.cjs",
+    "test:personal": "node tests/personal-coach-regressions.cjs",
     "test:practice": "node tests/practice-regressions.cjs",
     "test:saves": "node tests/saved-games-regressions.cjs",
     "test:audio": "node tests/audio-interface-regressions.cjs",
