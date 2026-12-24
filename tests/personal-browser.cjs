@@ -127,6 +127,8 @@ async function run(){
   assert.deepEqual(await page.evaluate(()=>studyCards().map(c=>[c.category,c.move,c.tries,c.hits])),[['mateMissed','b8c6',1,1]]);
   await statsUntouched();
   await reopen();assert.equal(await page.locator('#pcPlan button').count(),0);
+  // The rapid list includes a game with no moves, which can never be scanned.
+  assert.match(await content('#pcPlan'),/No new drills due/);
   console.log('PASS drill scored by the real engine and scheduled for later');
 
   for(let i=0;i<2;i++){
