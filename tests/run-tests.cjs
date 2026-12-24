@@ -8,14 +8,7 @@ const mobile = !process.argv.includes('--desktop');
 const reportDir = path.join(root, 'test-results',mobile?'phone':'desktop');
 fs.mkdirSync(reportDir, {recursive:true});
 const cases = [], errors = [];
-const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.wasm':'application/wasm','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.css':'text/css'};
-const server = http.createServer((req,res)=>{
-  let p;
-  try {p=decodeURIComponent(new URL(req.url,'http://localhost').pathname)} catch {res.writeHead(400).end();return}
-  const resolved=path.resolve(root,'.'+p,(p.endsWith('/')?'index.html':''));
-  if(!(resolved===root||resolved.startsWith(root+path.sep))){res.writeHead(403).end();return}
-  fs.readFile(resolved,(err,data)=>{if(err){res.writeHead(404).end('Not found');return}res.writeHead(200,{'Content-Type':mime[path.extname(resolved)]||'application/octet-stream','Cache-Control':'no-store'});res.end(data)});
-});
+const server=require('./test-server.cjs')();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function run(){
  let browser, page;

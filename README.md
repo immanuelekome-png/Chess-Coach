@@ -1,8 +1,16 @@
 # Chess Coach
 
-Browser-local chess practice with bundled Stockfish 19 Lite, coaching, game review and interactive Academy lessons. The current application release is **3.0.0-rc.37**. Difficulty labels are approximate, not measured Elo ratings.
+Browser-local chess practice with bundled Stockfish 19 Lite, coaching, game review and interactive Academy lessons. The current application release is **3.0.0-rc.39**. Difficulty labels are approximate, not measured Elo ratings.
 
 Play at https://immanuelekome-png.github.io/Chess-Coach/ . See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md) and the release-specific `VALIDATION-v3-rc*.md` records for changes and verification limits.
+
+## Personal practice and study packs
+
+After review, use **Try the position** on a turning point. Predict the reply to the original move, then play an improvement. The first attempt on a due position counts once. Moves within 60 centipawns of the depth-10 engine choice count as sound. A larger improvement may advance the exercise without earning a first-try hit. Repeats use 1, 7, 14 and 30 day intervals, resetting to one day after a miss. Early practice is unscored. The queue holds 60 positions. Review on imported games and spectator games does not automatically add to it.
+
+In **Academy → Your positions**, review due positions or inspect first-try counts by category. In **Moves**, select notation to inspect the position without changing the game. **Compare lines** in Review follows the played and engine continuations. **Practice line** in Saved games rehearses the exact saved continuation from the starting side, with the other side played automatically. A different move may also be sound.
+
+Under **Saved games → Transfer between devices**, download all parts and open each JSON file on the receiving device. Preview the additions before applying. Files contain unencrypted names and moves. Transfers include replay copies of games with moves, active analysis lines and marks, completed lessons, concept schedules and personal positions. Existing local schedules take priority. Repeated imports skip duplicates. Results, settings, caches and raw attempt logs stay local. There is no automatic cloud sync. Keep the original device data until you verify your copies.
 
 ## Play and learn
 
@@ -21,7 +29,7 @@ On the published HTTPS site, Settings → Offline & app updates shows download r
 
 ## Checks
 
-Run `npm run test:regression` for all **395 unique dependency-free checks** across thirty-one isolated suites. This command uses Node’s built-in modules and does not need `npm install`. Individual `test:core`, `test:academy`, `test:rules` and other scripts remain available. Fixture checks do not replace real browser interaction.
+Run `npm run test:regression` for all **418 dependency-free checks** across thirty-three isolated suites. This command uses Node’s built-in modules and does not need `npm install`. Individual `test:core`, `test:academy`, `test:rules` and other scripts remain available. Fixture checks do not replace real browser interaction.
 
 `npm test` / `RUN-TESTS.cmd` runs Playwright in phone touch emulation and desktop mode. Reports are in test-results/phone and test-results/desktop. Recent releases used the supported cloud browser for actual desktop and phone-width interaction; they do not claim physical iPhone Safari, hardware sound or true simultaneous-tab coverage. Dates in the concept schedule are simulated in unit checks, not verified by waiting several days.
 

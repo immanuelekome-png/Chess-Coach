@@ -1,3 +1,11 @@
+# 3.0.0-rc.39 — Personal practice and study packs
+
+- Combined the planned coaching and device transfer work into one release.
+- Retry a turning point, predict the opponent reply, open a related lesson and review personal positions on a schedule.
+- Compare continuations, inspect moves without navigating the original game and practice a saved line against automatic replies.
+- Preview additive transfer packs in Saved games. Imported replays do not post results. Keep existing progress on conflicts.
+- Added 14 regression checks and a separate two-profile browser workflow covering review, practice and transfer.
+
 # 3.0.0-rc.37 — Board and control improvements
 
 - Show ranks on the left edge and files along the bottom when coordinates are enabled, including flipped positions.

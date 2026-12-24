@@ -97,11 +97,24 @@
  .mobile-game-actions button{min-height:44px;padding:3px}.mobile-game-actions{padding:3px}
  body.playing{--mobile-board-size:max(220px,min(100vw - 16px,100dvh - 322px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
 }
+</style><style>
+.study-card{display:grid;gap:10px;margin:12px 0;padding:15px;border:1px solid #504560;border-radius:14px;background:#24212b;color:#eeeaf9;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.study-card[hidden]{display:none}
+.study-card p,.study-card small{margin:0;color:#c9bfdc}
+.study-card button,.move-row button,.compare-lines button{border:1px solid #554768;border-radius:10px;background:#353040;padding:9px 12px;color:#eee9ff;font-size:14px}
+.study-card>button:first-of-type{background:#b9a5fd;color:#23173c;font-weight:700}
+.study-card summary{cursor:pointer;font-weight:650}
+details.study-card{display:block}details.study-card[open]>*{margin-bottom:12px}
+.study-card input{display:block;width:100%;max-width:100%;margin-top:6px}
+.compare-lines{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.compare-lines>div{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#c5b5ef}
+.compare-lines button{text-align:left}
+.move-row button.latest,#lessonExplanation button[aria-pressed=true]{background:#594e7a}
 </style></head><body><div class="app-shell"><nav class="app-nav" aria-label="Main navigation"><div class="nav-brand"><span>♞</span><strong>Chess<br>Coach</strong></div><button id="navPlay" class="active">♟ Play</button><button id="navAcademy">◇ Academy</button><button id="navSaved">▤ Saved games</button><button id="navSettings">⚙ Settings</button><button id="soundToggle" aria-pressed="true">♪ Sound on</button></nav><main><header><div><h1>♞ Chess Coach</h1></div><span class="badge" id="versionBadge"></span></header>
 <section class="panel" id="setup"><div class="tabs"><button class="active" data-mode="browse">Browse bots</button><button data-mode="custom">Custom bot</button></div><div id="browse"><label>Collection</label><div class="tabs" id="cats"><button class="active" data-cat="skill">Skill</button><button data-cat="personality">Personality</button><button data-cat="style">Style</button></div><div class="two" id="profiles" style="margin-top:10px"></div></div><div id="custom" class="hidden"><label>Target strength: <strong id="eloValue">1000</strong> (approximate)</label><input id="elo" type="range" min="300" max="2200" step="100" value="1000"><label>Personality</label><select id="personality"></select><label>Playing style</label><select id="style"></select></div><p class="notice" id="engineStatus" role="status">Engine: loading Stockfish 19 Lite…</p><button type="button" id="retryEngine" style="margin-bottom:10px">↻ Restart Stockfish</button><label>Game mode</label><select id="gameMode"><option value="human">Play against bot</option><option value="watch">Watch Bot vs Bot</option></select><label>Play as</label><select id="playerColor"><option value="w">White — move first</option><option value="b">Black — move second</option><option value="random">Random</option></select><div id="secondBot" class="hidden"><div class="bot-vs-heading">♔ WHITE BOT</div><label>White bot target strength</label><select id="whiteBotElo"><option value="400">400 beginner</option><option value="900">900 developing</option><option value="1400" selected>1400 intermediate</option><option value="1800">1800 advanced</option><option value="2200">2200 strongest local (uncalibrated)</option></select><label>White bot personality</label><select id="whiteBotStyle"><option>Balanced</option><option>Aggressive</option><option>Defensive</option><option>Positional</option></select><div class="bot-vs-heading">♚ BLACK BOT</div><label>Black bot target strength</label><select id="blackBotElo"><option value="400">400 beginner</option><option value="900">900 developing</option><option value="1400" selected>1400 intermediate</option><option value="1800">1800 advanced</option><option value="2200">2200 strongest local (uncalibrated)</option></select><label>Black bot personality</label><select id="blackBotStyle"><option>Balanced</option><option>Aggressive</option><option>Defensive</option><option>Positional</option></select><label>Bot playback</label><select id="watchSpeed"><option value="1800">Slow</option><option value="800" selected>Normal</option><option value="350">Fast</option></select></div><button id="setupLearning" type="button" style="margin-top:14px">Your teaching level: Developing · change</button><label>Coaching assistance</label><select id="help"><option value="0">0 · Independent (review only)</option><option value="1">1 · Warning only</option><option value="2" selected>2 · Strategic hints</option><option value="3">3 · Detailed alternatives</option><option value="4">4 · Show recommended move</option></select><label style="display:flex;align-items:center;gap:9px"><input type="checkbox" id="interrupt" checked> Interrupt me with coaching messages</label><button id="openAcademy" style="width:100%;margin-top:10px">♟ Chess Academy · Openings, tactics & formations</button><section class="panel" aria-label="Saved games"><strong>Saved games on this device</strong><details class="pgn-import"><summary>Import a PGN</summary><p class="notice">One game, up to 600 half-moves. Custom starts need SetUp "1" and FEN headers.</p><label for="pgnImportFile">Choose a PGN or text file</label><input id="pgnImportFile" type="file" accept=".pgn,.txt,application/x-chess-pgn,text/plain"><label for="pgnImportText">Game PGN</label><textarea id="pgnImportText" rows="7" maxlength="100000" spellcheck="false" placeholder="[White &quot;Player&quot;]&#10;[Black &quot;Opponent&quot;]&#10;&#10;1. e4 e5 2. Nf3 Nc6 *"></textarea><label for="pgnImportSide">Your side for review</label><select id="pgnImportSide"><option value="w">White</option><option value="b">Black</option></select><button id="previewImportedPgn" type="button">Preview PGN</button><p id="pgnImportStatus" class="notice" role="status">Preview the game before saving.</p><div id="pgnImportPreview" class="hidden"><p id="pgnImportSummary"></p><p id="pgnImportMoves" class="pgn-import-moves"></p></div><div class="row"><button id="saveImportedPgn" type="button" disabled>Save imported game</button><button id="openImportedPgn" type="button" class="hidden">Open imported game</button></div></details><button id="refreshSavedGames" type="button">Refresh saved games</button><p id="savedGamesNotice" class="notice" role="status"></p><label for="savedGamesSearch">Find a saved game</label><input id="savedGamesSearch" type="search" placeholder="Name, opponent, color or difficulty"><div id="savedGamesList"></div></section><button class="primary" id="start" style="width:100%;margin-top:14px">Start game</button></section>
-<section class="panel hidden" id="academy"><div class="row" style="justify-content:space-between;align-items:center"><strong>Chess Academy</strong><button id="closeAcademy">Close</button></div><div class="tabs" id="academyTabs"><button data-topic="challenges">Challenges</button><button data-topic="openings" class="active">Openings</button><button data-topic="formations">Formations</button><button data-topic="tactics">Tactics</button><button data-topic="endgames">Endgames</button><button data-topic="plans">Plan labs</button></div><p id="academyProgress" class="notice"></p><label for="academySearch">Find a lesson</label><input id="academySearch" type="search" placeholder="Search openings, tactics, plans…" autocomplete="off"><section id="academyConceptReview" class="concept-review" aria-label="Revisit concepts"></section><details id="academyPatternReview" class="concept-review"><summary id="mistakePatternSummary">Patterns in reviewed games</summary><p id="mistakePatternCounts" class="notice"></p><label class="coordinate-control"><input id="includeImportedPatterns" type="checkbox"> Include imported games</label><p class="notice">Uses the latest completed review per game, for your chosen side. Counts reflect these reviewed moves and their search depths; they do not measure Elo or prove why a mistake happened. Up to 30 game summaries are kept.</p><p id="mistakePatternStatus" class="notice" role="status"></p><div id="mistakePatternList"></div><button id="clearMistakePatterns" type="button">Clear pattern summary</button></details><div id="academyContent"></div><p id="academyDrillStats" class="notice"></p><div id="reviewPracticeHistory" class="notice"></div><p id="mixedPracticeHistory" class="notice"></p><div id="academyPractice" class="hidden"><h3 id="lessonTitle"></h3><p id="lessonInstructions" class="notice"></p><label class="coordinate-control"><input id="academyCoordinates" type="checkbox" checked> Coordinates</label><div id="lessonBoard" class="board show-coordinates" aria-label="Interactive lesson chessboard"></div><div id="lessonPromotion" class="row hidden" role="group" aria-label="Choose promotion piece"></div><div id="lessonExplanation" class="lesson-explain" role="status"></div><section id="lessonInteraction" aria-label="Lesson activities"></section><p id="lessonFeedback" class="notice" role="status"></p><p id="lessonRevisitStatus" class="notice" role="status"></p><div class="row"><button id="lessonBack">← Back</button><button id="lessonNext" class="primary">Show next move →</button><button id="lessonRestart">Restart lesson</button><button id="lessonExit">All lessons</button></div></div></section><section class="appearance-settings" aria-label="Board appearance"><strong>Board &amp; piece appearance</strong><div class="appearance-grid"><label>Board style<select id="boardTheme"><option value="wood">Classic wood</option><option value="green">Tournament green</option><option value="blue">Ocean blue</option><option value="contrast">High contrast</option></select></label><label>Piece style<select id="pieceTheme"><option value="classic">Original classic (default)</option><option value="alpha">Alpha / contemporary</option><option value="heritage">Heritage / minimal</option></select></label></div></section><section class="panel hidden" id="game"><div class="row" style="justify-content:space-between"><strong id="opponent">Opponent</strong><span id="record" class="muted"></span></div><label class="coordinate-control"><input id="coordinates" type="checkbox"> Coordinates</label><div id="capturedBlack" class="captured" aria-label="Pieces captured by Black"></div><div id="board" class="board" aria-label="Chessboard"></div><div id="capturedWhite" class="captured" aria-label="Pieces captured by White"></div><div id="status" class="status"></div><p id="importGameNotice" class="notice"></p><p id="saveStatus" class="notice" role="status"></p><p id="resultStatus" class="notice" role="status"></p><button id="saveGameCopy" type="button" class="hidden">Save this game as a separate copy</button><div id="promotion" class="row hidden"><span>Promote to:</span><button data-promo="q">♕</button><button data-promo="r">♖</button><button data-promo="b">♗</button><button data-promo="n">♘</button></div><label class="coordinate-control"><input id="hideLiveReview" type="checkbox"> Hide review &amp; coaching while playing</label><div id="coaching" class="hint hidden"></div><div class="row" style="margin-top:12px"><button id="watchPause" class="hidden">Pause bots</button><button id="watchStep" class="hidden">Step move</button><label id="liveSpeedWrap" class="hidden" style="min-width:155px">Bot speed <select id="liveWatchSpeed"><option value="3000">Very slow</option><option value="1800">Slow</option><option value="800" selected>Normal</option><option value="350">Fast</option><option value="100">Very fast</option></select></label><button id="hint">Give me a hint</button><button id="claimDraw" class="hidden" type="button">Claim draw</button><button id="undo">Undo move</button><button id="redo">Redo move</button><button id="continueGame" class="hidden">Continue game</button><button id="new">New game</button><button id="review">Game review</button></div><section id="gameOver" class="panel hidden" role="region" aria-label="Game complete"><div class="row" style="justify-content:space-between"><strong id="gameOverTitle">Game complete</strong><button id="dismissGameOver">Dismiss</button></div><p id="gameOverSummary" class="notice"></p><button id="openResults" class="primary">View accuracy &amp; all moves</button></section><div id="analysis" class="panel hidden" style="background:#14252c;margin-top:14px"><div class="row" style="align-items:center;justify-content:space-between"><strong>Game review</strong><button id="closeReview">Close</button></div><details class="review-cache-controls"><summary>Saved analysis</summary><label class="coordinate-control"><input id="reviewCacheEnabled" type="checkbox" checked> Reuse completed reviews on this device</label><p id="reviewCacheStatus" class="notice" role="status"></p><button id="clearSavedReviews" type="button">Clear saved analysis</button></details><label for="reviewDepth">Review depth</label><select id="reviewDepth"><option value="10">Standard · depth 10</option><option value="12">Detailed · depth 12</option><option value="14">Deep · depth 14 (slower)</option></select><div class="row"><button id="reanalyze">Analyze at selected depth</button><button id="cancelAnalysis" class="hidden">Cancel analysis</button></div><p id="reviewSummary" class="notice">Reviewing…</p><div id="accuracyCards" class="row"></div><p id="reviewSupport" class="notice"></p><div id="qualityBreakdown"></div><details><summary>How scores and labels work</summary><p class="notice">Chess Coach estimates, not Chess.com CAPS scores. Each move scores 100 × exp(−centipawn loss / 300). A move losing no evaluation scores 100%; a 300 cp loss scores about 37%. Keeping a forced mate counts as zero loss. Side accuracy is the mean of its move scores. Book uses a small curated opening list. Great requires a clear gap to the second engine choice; Brilliant additionally requires a sound offered piece sacrifice in the principal variation. Miss means a lost forced mate or a missed forcing win. Other labels use centipawn loss: Best &lt;20, Good &lt;60, Inaccuracy &lt;150, Mistake &lt;300, otherwise Blunder. Special labels are conservative estimates at the displayed depth.</p></details><div id="reviewMetrics" class="review-metrics"></div><svg id="evalGraph" class="graph" viewBox="0 0 500 125" role="img" aria-label="Approximate evaluation trend"></svg><p class="square-help">Higher = better for White.</p><label for="practiceLength">Practice length</label><select id="practiceLength"><option value="1">Quick · 1 decision</option><option value="3" selected>Standard · 3 decisions</option><option value="5">Extended · 5 decisions</option></select><button id="reviewPractice" type="button" style="margin-top:10px">Practice this mistake in Academy</button><div class="row" style="margin:10px 0"><button id="reviewPrev">← Previous</button><button id="reviewNext">Next →</button></div><div id="reviewBoard" class="board" style="max-width:420px"></div><section class="line-preview" aria-label="Calculated continuation"><div class="row"><button id="playedLine" disabled>After played move</button><button id="bestLine" disabled>Best line</button></div><div class="row"><button id="linePrev" disabled>← Line back</button><button id="lineNext" disabled>Line next →</button></div><p id="lineStatus" class="notice" role="status"></p><div id="lineMoves" class="row"></div></section><div id="reviewDetails" class="hint"></div><div id="reviewList" style="max-height:260px;overflow:auto;margin-top:10px"></div><button id="exportPgn" style="margin-top:10px">Export game (.pgn)</button></div></section><footer>Free • Local play • Your game stays on this device</footer></main></div>
+<section class="panel hidden" id="academy"><div class="row" style="justify-content:space-between;align-items:center"><strong>Chess Academy</strong><button id="closeAcademy">Close</button></div><div class="tabs" id="academyTabs"><button data-topic="challenges">Challenges</button><button data-topic="openings" class="active">Openings</button><button data-topic="formations">Formations</button><button data-topic="tactics">Tactics</button><button data-topic="endgames">Endgames</button><button data-topic="plans">Plan labs</button></div><p id="academyProgress" class="notice"></p><label for="academySearch">Find a lesson</label><input id="academySearch" type="search" placeholder="Search openings, tactics, plans…" autocomplete="off"><section hidden id="studyQueue" data-ready="1" class="study-card"></section><section id="academyConceptReview" class="concept-review" aria-label="Revisit concepts"></section><details id="academyPatternReview" class="concept-review"><summary id="mistakePatternSummary">Patterns in reviewed games</summary><p id="mistakePatternCounts" class="notice"></p><label class="coordinate-control"><input id="includeImportedPatterns" type="checkbox"> Include imported games</label><p class="notice">Uses the latest completed review per game, for your chosen side. Counts reflect these reviewed moves and their search depths; they do not measure Elo or prove why a mistake happened. Up to 30 game summaries are kept.</p><p id="mistakePatternStatus" class="notice" role="status"></p><div id="mistakePatternList"></div><button id="clearMistakePatterns" type="button">Clear pattern summary</button></details><div id="academyContent"></div><p id="academyDrillStats" class="notice"></p><div id="reviewPracticeHistory" class="notice"></div><p id="mixedPracticeHistory" class="notice"></p><div id="academyPractice" class="hidden"><h3 id="lessonTitle"></h3><p id="lessonInstructions" class="notice"></p><label class="coordinate-control"><input id="academyCoordinates" type="checkbox" checked> Coordinates</label><div id="lessonBoard" class="board show-coordinates" aria-label="Interactive lesson chessboard"></div><div id="lessonPromotion" class="row hidden" role="group" aria-label="Choose promotion piece"></div><div id="lessonExplanation" class="lesson-explain" role="status"></div><section id="lessonInteraction" aria-label="Lesson activities"></section><p id="lessonFeedback" class="notice" role="status"></p><p id="lessonRevisitStatus" class="notice" role="status"></p><div class="row"><button id="lessonBack">← Back</button><button id="lessonNext" class="primary">Show next move →</button><button id="lessonRestart">Restart lesson</button><button id="lessonExit">All lessons</button></div></div></section><section class="appearance-settings" aria-label="Board appearance"><strong>Board &amp; piece appearance</strong><div class="appearance-grid"><label>Board style<select id="boardTheme"><option value="wood">Classic wood</option><option value="green">Tournament green</option><option value="blue">Ocean blue</option><option value="contrast">High contrast</option></select></label><label>Piece style<select id="pieceTheme"><option value="classic">Original classic (default)</option><option value="alpha">Alpha / contemporary</option><option value="heritage">Heritage / minimal</option></select></label></div></section><section class="panel hidden" id="game"><div class="row" style="justify-content:space-between"><strong id="opponent">Opponent</strong><span id="record" class="muted"></span></div><label class="coordinate-control"><input id="coordinates" type="checkbox"> Coordinates</label><div id="capturedBlack" class="captured" aria-label="Pieces captured by Black"></div><div id="board" class="board" aria-label="Chessboard"></div><div id="capturedWhite" class="captured" aria-label="Pieces captured by White"></div><div id="status" class="status"></div><p id="importGameNotice" class="notice"></p><p id="saveStatus" class="notice" role="status"></p><p id="resultStatus" class="notice" role="status"></p><button id="saveGameCopy" type="button" class="hidden">Save this game as a separate copy</button><div id="promotion" class="row hidden"><span>Promote to:</span><button data-promo="q">♕</button><button data-promo="r">♖</button><button data-promo="b">♗</button><button data-promo="n">♘</button></div><label class="coordinate-control"><input id="hideLiveReview" type="checkbox"> Hide review &amp; coaching while playing</label><div id="coaching" class="hint hidden"></div><div class="row" style="margin-top:12px"><button id="watchPause" class="hidden">Pause bots</button><button id="watchStep" class="hidden">Step move</button><label id="liveSpeedWrap" class="hidden" style="min-width:155px">Bot speed <select id="liveWatchSpeed"><option value="3000">Very slow</option><option value="1800">Slow</option><option value="800" selected>Normal</option><option value="350">Fast</option><option value="100">Very fast</option></select></label><button id="hint">Give me a hint</button><button id="claimDraw" class="hidden" type="button">Claim draw</button><button id="undo">Undo move</button><button id="redo">Redo move</button><button id="continueGame" class="hidden">Continue game</button><button id="new">New game</button><button id="review">Game review</button></div><section id="gameOver" class="panel hidden" role="region" aria-label="Game complete"><div class="row" style="justify-content:space-between"><strong id="gameOverTitle">Game complete</strong><button id="dismissGameOver">Dismiss</button></div><p id="gameOverSummary" class="notice"></p><button id="openResults" class="primary">View accuracy &amp; all moves</button></section><div id="analysis" class="panel hidden" style="background:#14252c;margin-top:14px"><div class="row" style="align-items:center;justify-content:space-between"><strong>Game review</strong><button id="closeReview">Close</button></div><details class="review-cache-controls"><summary>Saved analysis</summary><label class="coordinate-control"><input id="reviewCacheEnabled" type="checkbox" checked> Reuse completed reviews on this device</label><p id="reviewCacheStatus" class="notice" role="status"></p><button id="clearSavedReviews" type="button">Clear saved analysis</button></details><label for="reviewDepth">Review depth</label><select id="reviewDepth"><option value="10">Standard · depth 10</option><option value="12">Detailed · depth 12</option><option value="14">Deep · depth 14 (slower)</option></select><div class="row"><button id="reanalyze">Analyze at selected depth</button><button id="cancelAnalysis" class="hidden">Cancel analysis</button></div><section hidden id="takeaway" class="study-card" data-ready="1"></section><p id="reviewSummary" class="notice">Reviewing…</p><div id="accuracyCards" class="row"></div><p id="reviewSupport" class="notice"></p><div id="qualityBreakdown"></div><details><summary>How scores and labels work</summary><p class="notice">Chess Coach estimates, not Chess.com CAPS scores. Each move scores 100 × exp(−centipawn loss / 300). A move losing no evaluation scores 100%; a 300 cp loss scores about 37%. Keeping a forced mate counts as zero loss. Side accuracy is the mean of its move scores. Book uses a small curated opening list. Great requires a clear gap to the second engine choice; Brilliant additionally requires a sound offered piece sacrifice in the principal variation. Miss means a lost forced mate or a missed forcing win. Other labels use centipawn loss: Best &lt;20, Good &lt;60, Inaccuracy &lt;150, Mistake &lt;300, otherwise Blunder. Special labels are conservative estimates at the displayed depth.</p></details><div id="reviewMetrics" class="review-metrics"></div><svg id="evalGraph" class="graph" viewBox="0 0 500 125" role="img" aria-label="Approximate evaluation trend"></svg><p class="square-help">Higher = better for White.</p><label for="practiceLength">Practice length</label><select id="practiceLength"><option value="1">Quick · 1 decision</option><option value="3" selected>Standard · 3 decisions</option><option value="5">Extended · 5 decisions</option></select><button id="reviewPractice" type="button" style="margin-top:10px">Practice this mistake in Academy</button><div class="row" style="margin:10px 0"><button id="reviewPrev">← Previous</button><button id="reviewNext">Next →</button></div><div id="reviewBoard" class="board" style="max-width:420px"></div><section class="line-preview" aria-label="Calculated continuation"><div class="row"><button id="playedLine" disabled>After played move</button><button id="bestLine" disabled>Best line</button></div><div class="row"><button id="linePrev" disabled>← Line back</button><button id="lineNext" disabled>Line next →</button></div><p id="lineStatus" class="notice" role="status"></p><div id="lineMoves" class="row"></div></section><details><summary>Compare lines</summary><div class="compare-lines" id="compareLines" data-ready="1"></div></details><div id="reviewDetails" class="hint"></div><div id="reviewList" style="max-height:260px;overflow:auto;margin-top:10px"></div><button id="exportPgn" style="margin-top:10px">Export game (.pgn)</button></div></section><footer>Free • Local play • Your game stays on this device</footer></main></div>
 <script>
-const APP_VERSION="3.0.0-rc.37";
+const APP_VERSION="3.0.0-rc.39";
 const ANALYSIS_DEPTH=10;
 let reviewDepth=10,reviewRunDepth=10,reviewLine=null;
 try{const depth=Number(localStorage.getItem('cc-review-depth'));if([10,12,14].includes(depth))reviewDepth=depth;}catch{}
@@ -134,7 +147,8 @@ const lessons={
  formations:[['Pawn chains','A chain is a diagonal line of pawns supporting one another. Its base is often the most vulnerable point.','Attack the base of the chain; avoid moving pawns that leave backward or isolated weaknesses.'],['Isolated queen’s pawn','An isolated d-pawn has no friendly pawns on adjacent files. It grants open lines and activity but can be a long-term endgame weakness.','With the IQP, seek active pieces; against it, blockade and trade pieces.'],['Outposts','A knight outpost is a strong square supported by a pawn and hard for enemy pawns to attack.','A knight on d5 or e5 can dominate if the opponent cannot chase it away.'],['Open files','A file without pawns is ideal for rooks. Doubling rooks and penetrating the seventh rank can create threats.','Before occupying a file, check if the opponent can contest it.']],
  tactics:[['Forks','One piece attacks two or more targets at once. Knights are especially good at forking kings, queens and rooks.','After every forcing move, inspect all newly attacked squares.'],['Pins','A piece is pinned when moving it would expose a more valuable piece behind it. Absolute pins involve the king.','Look for bishops on long diagonals and rooks on open files.'],['Skewers','A valuable piece is attacked and must move, exposing a less valuable piece behind it.','Checks often create powerful skewers.'],['Discovered attacks','Moving one piece reveals an attack by another piece behind it.','If the moving piece also gives check, the opponent may have no time to defend.'],['Mating nets','Coordinate pieces to take away all king escape squares before delivering the final check.','Look at the opponent’s legal escapes, not just checks.']],
  endgames:[['King activity','In the endgame the king becomes a fighting piece. Centralize it when queens and major threats are gone.','Keep the king safe from immediate tactics while approaching passed pawns.'],['Opposition','In king-and-pawn endings, whose turn it is can decide whether a king can penetrate.','Practice kings facing each other with one square between them.'],['Passed pawns','A pawn with no enemy pawns ahead on its own or adjacent files can become a promotion threat.','Support passed pawns from behind with a rook when possible.'],['Rook endings','Activate your rook, cut off the enemy king, and place the rook behind passed pawns.','A passive rook defending pawns can be worse than an active rook.'],['King and queen finish','Practice a genuine endgame position, not an opening illustration.','Deliver mate with queen supported by king.'],['King and rook finish','Practice the final move of a rook-and-king mate.','Keep the enemy king boxed in.'],['Pawn race finish','Promote a pawn in a real simplified endgame.','Think about whether promotion is safe.']]};
-let academyTopic='openings',academyState=null;let academyPracticeSource=null;let practiceWorker=null,practiceRequest=0;const practiceHistory=JSON.parse(localStorage.getItem('cc-review-practice')||'[]');
+let academyTopic='openings',academyState=null;let academyPracticeSource=null;let practiceWorker=null,practiceRequest=0;const practiceHistory=readLocalList('cc-review-practice').filter(x=>x&&typeof x==='object');
+function readLocalList(key){try{const a=JSON.parse(localStorage.getItem(key));return Array.isArray(a)?a:[];}catch{return [];}}
 function recordPractice(data,uci,accepted,loss,meta={}){practiceHistory.push({...meta,date:new Date().toISOString(),played:uciMove(data.m),attempt:uci,accepted,loss:Math.round(loss),label:data.label});if(practiceHistory.length>150)practiceHistory.splice(0,practiceHistory.length-150);try{localStorage.setItem('cc-review-practice',JSON.stringify(practiceHistory))}catch(e){}renderPracticeHistory()}
 function renderPracticeHistory(){const el=document.getElementById('reviewPracticeHistory');if(!el)return;const passed=practiceHistory.filter(x=>x.accepted).length;el.textContent=practiceHistory.length?'Review practice: '+passed+'/'+practiceHistory.length+' accepted attempts · last '+practiceHistory.slice(-1)[0].label+' exercise.':'Review practice: no attempts yet. Analyze a game and choose Practice this mistake.'}
 
@@ -469,7 +483,7 @@ function updateAcademyStats(){
  $('academyDrillStats').textContent='Multi-move drill attempts: '+attempts.reduce((n,x)=>n+x.tries,0)+' · successful moves: '+attempts.reduce((n,x)=>n+x.success,0)+'.';
 }
 
-function showAcademy(topic){cancelPracticeAnalysis();renderPracticeHistory();
+function showAcademy(topic){showStudyQueue();cancelPracticeAnalysis();renderPracticeHistory();
  academyTopic=topic;academyState=null;
  $('academyContent').classList.remove('hidden');$('academyPractice').classList.add('hidden');
  document.querySelectorAll('[data-topic]').forEach(b=>b.classList.toggle('active',b.dataset.topic===topic));
@@ -530,12 +544,13 @@ const academyDrills={
  'Fool’s Mate — two-move trap':{fen:'rnbqkbnr/pppppppp/8/8/8/5P2/PPPPP1PP/RNBQKBNR b KQkq - 0 1',line:['e7e5','g2g4','d8h4'],side:'b',notes:['Play ...e5 to open the queen’s diagonal.','White plays g4?, weakening the diagonal to e1.','Find the checkmate. The queen attacks the exposed king on e1.'],goal:'Finish the two-move mating pattern'},
  'Scholar’s Mate — two-move pattern':{fen:'r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3',line:['f1c4','g8f6','h5f7'],side:'w',notes:['Develop the bishop to c4 to target f7 with the queen.','Black plays ...Nf6?, attacking the queen but missing the mating threat.','Find the checkmate on f7. Accurate defense would prevent this trap.'],goal:'Finish the two-move mating pattern'}
 };
-const academyDrillAttempts=JSON.parse(localStorage.getItem('cc-academy-drill-attempts')||'{}');
+const academyDrillAttempts=(()=>{try{return JSON.parse(localStorage.getItem('cc-academy-drill-attempts'))||{};}catch{return {};}})();
 function recordDrillAttempt(title,correct){const x=academyDrillAttempts[title]||{tries:0,success:0};x.tries++;if(correct)x.success++;academyDrillAttempts[title]=x;localStorage.setItem('cc-academy-drill-attempts',JSON.stringify(academyDrillAttempts));updateAcademyStats();}
 function drillAutoReply(){const a=academyState;if(!a?.drill)return;const d=academyDrills[a.title];if(a.step>=d.line.length)return;const state=a.states[a.step],m=lessonMove(state,d.line[a.step]);if(!m){$('lessonFeedback').textContent='The scripted opponent reply is invalid. Please report this lesson.';return;}a.states.push(make(state,m));playMoveSound(state,m);a.step++;a.selected=-1;renderLesson();}
-let academyCompleted=new Set(JSON.parse(localStorage.getItem('cc-academy-completed')||'[]'));
-function saveAcademyProgress(title){if(!curriculumTitles().has(title))return;if(academyCheckpoints[title]&&academyState?.title===title&&!academyState.checkAnswered)return;if(academyState?.title===title)completeConceptAttempt(academyState);academyCompleted.add(title);localStorage.setItem('cc-academy-completed',JSON.stringify([...academyCompleted]));updateAcademyStats();}
+let academyCompleted=new Set(readLocalList('cc-academy-completed'));
+function saveAcademyProgress(title){for(const saved of readLocalList('cc-academy-completed'))academyCompleted.add(saved);if(!curriculumTitles().has(title))return;if(academyCheckpoints[title]&&academyState?.title===title&&!academyState.checkAnswered)return;if(academyState?.title===title)completeConceptAttempt(academyState);academyCompleted.add(title);localStorage.setItem('cc-academy-completed',JSON.stringify([...academyCompleted]));updateAcademyStats();}
 function openLesson(title,summary,example){
+ if($('studyQueue'))$('studyQueue').hidden=true;
  cancelPracticeAnalysis();appView='academy';updateAppLayout();$('lessonInteraction').replaceChildren();$('academyConceptReview').classList.add('hidden');$('academyPatternReview').classList.add('hidden');$('lessonRevisitStatus').textContent='';
  if(title===MIXED_PRACTICE_TITLE){openMixedPractice();return;}
  if(academyReplyLabs[title]){academyState={title,summary,example,conceptBaseline:readConceptRecord(title)?.revision||null,replyLab:true,phase:'predict',states:[replyLabStart(academyReplyLabs[title])],line:[],step:0,selected:-1,attempts:0,seen:[],finished:false};$('academyContent').classList.add('hidden');$('academyPractice').classList.remove('hidden');$('lessonTitle').textContent=title;renderReplyLab();$('academyPractice').scrollIntoView?.({block:'start',behavior:'auto'});return;}
@@ -573,13 +588,13 @@ function renderLesson(){
  }
  if(!a.pin&&!a.study&&!a.puzzle)$('lessonInstructions').textContent=a.summary+' '+a.example;
  if(!a.pin&&!a.study&&!a.puzzle)$('lessonFeedback').textContent=a.step===0?'Tap a piece, then a highlighted square. You can also use Show next move.':a.step>=a.line.length?'Guided sequence complete! You can replay it, or choose another lesson.':`Move ${a.step} of ${a.line.length} complete. ${state.turn==='w'?'White':'Black'} to move.`;
- const board=$('lessonBoard');board.innerHTML='';board.classList.remove('flipped');board.classList.toggle('show-coordinates',$('academyCoordinates').checked);
+ const board=$('lessonBoard'),blackPractice=!!a.reviewPractice&&a.practiceSide==='b';board.innerHTML='';board.classList.toggle('flipped',blackPractice);board.classList.toggle('show-coordinates',$('academyCoordinates').checked);
  renderLessonPromotion(a);
  const choices=legal(state);
  for(let i=0;i<64;i++){
   const piece=state.b[i],b=document.createElement('button');b.type='button';
   b.className='sq '+((Math.floor(i/8)+i%8)%2?'dark':'light')+(color(piece)==='w'?' whitepiece':color(piece)==='b'?' blackpiece':'')+(a.selected===i?' sel':'')+(choices.some(m=>m.f===a.selected&&m.t===i)?' target':'')+(state.last.includes(i)?' last':'');
-  setPiece(b,piece);labelSquare(b,i);b.setAttribute('aria-label',coord(i)+' '+piece);
+  setPiece(b,piece);b.style.order=String(visualSquare(i,blackPractice));labelSquare(b,i,blackPractice);b.setAttribute('aria-label',coord(i)+' '+piece);
   b.disabled=!!(a.reviewPractice&&(a.evaluating||a.finished||state.turn!==a.practiceSide));b.onclick=()=>lessonTap(i);board.appendChild(b);
  }
 
@@ -645,10 +660,39 @@ function practiceSummary(a,reason){
  const partial=a.acceptedMoves.some(x=>!x.sound);
  return `${reason} ${a.acceptedMoves.length}/${a.targetMoves} decisions completed in ${attempts} attempts. Evaluation loss on accepted moves: ${losses.length?losses.join(', ')+' cp':'none'}. ${partial?'Your first move improved the original mistake but still gave up evaluation; review its remaining weakness.':'You kept each accepted move within the practice tolerance of Stockfish’s best choice.'} Review focus: ${moveText(a.practiceData.m)} — ${practiceFocus(a.practiceData)} Lesson: improve the original move, then recheck checks, captures and threats after every reply.`;
 }
+function predictionPrompt(a){
+ const d=a.practiceData,reply=d.afterAnalysis?.best&&lessonMove(d.after,d.afterAnalysis.best);
+ if(!reply||!d.studyId)return;
+ const box=$('lessonExplanation');
+ if(!a.predictions){
+  const alternatives=legal(d.after).filter(m=>uciMove(m)!==uciMove(reply));
+  const pick=list=>list.splice(Math.floor(Math.random()*list.length),1)[0];
+  a.predictions=[reply];
+  while(alternatives.length&&a.predictions.length<3)a.predictions.push(pick(alternatives));
+  a.predictions.splice(Math.floor(Math.random()*a.predictions.length),0,a.predictions.shift());
+ }
+ if(a.practiceAttempts){
+  const best=uciMove(reply),notation=sanMove(d.after,reply,make(d.after,reply));
+  const title=a.prediction===best?'You predicted the reply. ':a.prediction?'Compare your prediction with the engine. ':'';
+  box.append(studyNode('p',title+'After the original move, Stockfish chose '+notation+'. '+explainMove(d.after,reply,make(d.after,reply))));
+ }else if(!a.evaluating&&a.predictions.length>1){
+  const row=studyNode('div','');row.className='row';
+  for(const m of a.predictions){
+   const button=studyNode('button',sanMove(d.after,m,make(d.after,m)),()=>{a.prediction=uciMove(m);renderPracticeStatus(a);});
+   button.setAttribute('aria-pressed',String(a.prediction===uciMove(m)));row.append(button);
+  }
+  box.append(studyNode('p','Optional · Predict the engine reply to your original move, then play your improvement.'),row);
+ }
+}
 function renderPracticeStatus(a){
  $('lessonInstructions').textContent=`Practice your own game · You are ${a.practiceSide==='w'?'White':'Black'} · ${a.acceptedMoves.length}/${a.targetMoves} decisions completed. Stockfish replies at depth ${ANALYSIS_DEPTH}.`;
  $('lessonExplanation').textContent=a.finished?a.practiceSummary:a.step===0?'Your original move was '+moveText(a.practiceData.m)+'. Find an improvement. Sound alternatives are accepted; a clear improvement may still need work.':'Continue from your improved position. Recheck the opponent’s threats before following your plan.';
- $('lessonFeedback').textContent=a.practiceMessage||'Choose your next move.';
+ $('lessonFeedback').textContent=(a.practiceMessage||'Choose your next move.')+(a.studySaveFailed?' Progress could not be saved.':'');
+ if(!a.step&&!a.practiceAttempts&&!a.finished){
+  const d=a.practiceData;
+  $('lessonExplanation').textContent='After '+sanMove(d.before,d.m,d.after)+', what could your opponent do? Look for checks, captures and threats. Play a better move before seeing the answer.';
+ }
+ if(!a.finished&&a.acceptedMoves.length<=1)predictionPrompt(a);
 }
 function applyPracticeReply(a,analysis){
  const state=a.states[a.step],reply=legal(state).find(x=>uciMove(x)===analysis.best);
@@ -675,6 +719,9 @@ async function evaluatePracticeMove(a,m,after){
    if(request!==practiceRequest||academyState!==a)return;
    const loss=evaluationLoss(baseline,played,before,after),originalLoss=first?evaluationLoss(baseline,original,before,d.after):0;
    const sound=loss<=60,accepted=sound||first&&loss+60<originalLoss;
+   if(first&&a.practiceAttempts===0&&d.studyId){
+    try{scoreStudyAttempt(d.studyId,sound);}catch{a.studySaveFailed=true;}
+   }
    a.practiceAttempts++;recordPractice(d,uciMove(m),accepted,loss,{decision:a.acceptedMoves.length+1,continuation:!first});
    const entry={before,m,after,loss,afterAnalysis:played,beforeAnalysis:baseline,best:legal(before).find(x=>uciMove(x)===baseline.best)};
    if(!accepted){a.practiceMessage='Try again from this position. '+tacticalExplanation(entry)+' Evaluation loss: '+Math.round(loss)+' cp. '+(entry.best?'Consider '+moveText(entry.best)+'.':'');return;}
@@ -696,7 +743,7 @@ function lessonAdvance(m){const a=academyState;if(!a)return;playMoveSound(a.stat
 const profiles={skill:[['Beginner',400,'Learning the basics'],['Developing',700,'Starting to spot tactics'],['Intermediate',1000,'Balanced opponent'],['Advanced',1500,'Stronger calculation'],['Master',2100,'Tough opponent']],personality:[['Trickster',1000,'Looks for traps'],['Aggressor',1200,'Seeks attacks'],['Guardian',900,'Avoids risky exchanges'],['Gambler',1100,'Prefers complications'],['Strategist',1500,'Builds positional advantages']],style:[['Aggressive',1000,'King attacks and initiative'],['Defensive',1000,'Solid piece protection'],['Positional',1100,'Space and structure'],['Tactical',1200,'Forcing moves'],['Endgame',1300,'Simplifies positions']]};
 let lastSavedRevision=null,lastSavedSignature=null,saveConflict=false;
 let historyPaused=false,currentGameId='',hideLiveReview=localStorage.getItem('cc-hide-live-review')==='true';
-let playerSide='w',watchMode=false,watchPaused=false,watchTimer=null,audioContext=null;let showCoordinates=localStorage.getItem('cc-coordinates')==='true';let reviewEntries=[],reviewIndex=0,reviewReady=false,reviewToken=0;let animationToken=0;let mode='browse',cat='skill',chosen=2,game=null,selected=-1,promote=null,history=[],redoStates=[],moves=[],gameStates=[],busy=false,hintLevel=0,settings={},stats=JSON.parse(localStorage.getItem('cc-stats')||'{"wins":0,"losses":0,"draws":0}');
+let playerSide='w',watchMode=false,watchPaused=false,watchTimer=null,audioContext=null;let showCoordinates=localStorage.getItem('cc-coordinates')==='true';let reviewEntries=[],reviewIndex=0,reviewReady=false,reviewToken=0;let animationToken=0;let mode='browse',cat='skill',chosen=2,game=null,selected=-1,promote=null,history=[],redoStates=[],moves=[],gameStates=[],busy=false,hintLevel=0,settings={},stats={wins:0,losses:0,draws:0};
 const $=id=>document.getElementById(id);
 const failedPieceAssets=new Set();
 function showPieceFallback(el,p,label){const fallback=document.createElement('span');fallback.className='piece-fallback';fallback.dataset.side=p===p.toUpperCase()?'w':'b';fallback.textContent=({K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'})[p.toUpperCase()]+'\uFE0E';fallback.setAttribute('role','img');fallback.setAttribute('aria-label',label);el.replaceChildren(fallback);if($('pieceLoadStatus'))$('pieceLoadStatus').textContent='Some piece images could not load. Readable backup pieces are shown; use Retry piece images to try again.';}
@@ -994,7 +1041,7 @@ function makeBoardTools(board,explore=false){
 }
 function flipInputBoard(board){cancelBoardGesture();const context=boardContext(board);if(!context.position)return;if(board.id==='exploreBoard'){exploration.flipped=!exploration.flipped;renderExploration();}else if(board.id==='reviewBoard'){reviewFlipped=!reviewFlipped;drawReviewBoard(reviewBoardPosition);}else{boardFlipOverride=!gameBoardFlipped();clearAnimation();render();}}
 function explorationOutcome(a){return gameOutcome(a.states[a.cursor],[...a.past,...a.states.slice(0,a.cursor)]);}
-function explorationEngineAllowed(a=exploration){return !!a&&(!game||watchMode||!!importedSource||!!result(game)||historyPaused||Number($('help').value)>0&&!hideLiveReview);}
+function explorationEngineAllowed(a=exploration){return !!a&&!a.recall&&(!game||watchMode||!!importedSource||!!result(game)||historyPaused||Number($('help').value)>0&&!hideLiveReview);}
 function openExploration(source='game'){
  const position=source==='review'?reviewBoardPosition:game;if(!position||source==='game'&&(busy||watchMode&&!watchPaused))return false;
  cancelBoardGesture();cancelExplorationAnalysis();const root={...position,b:[...position.b],last:[...position.last]};delete root.over;exploration={id:newGameId(),source,sourceGameId:currentGameId,sourcePosition:game,states:[root],moves:[],past:source==='game'?[...history]:[],cursor:0,selected:-1,pendingPromotion:null,flipped:source==='review'?reviewFlipped:gameBoardFlipped(),analysis:null,showSuggestion:true};
@@ -1011,13 +1058,15 @@ function renderExploration(){
  const line=$('exploreMoves');line.replaceChildren();a.moves.forEach((m,i)=>{const button=document.createElement('button');button.textContent=a.states[i].full+(a.states[i].turn==='w'?'. ':'… ')+sanMove(a.states[i],m,a.states[i+1]);button.className=i+1===a.cursor?'active':'';button.onclick=()=>seekExploration(i+1);line.appendChild(button);});
  $('exploreAnalyze').disabled=a.evaluating||!explorationEngineAllowed(a);$('exploreAnalyze').textContent=a.evaluating?'Analyzing…':explorationEngineAllowed(a)?'Analyze position':'Engine off · independent play';$('exploreSuggestion').checked=a.showSuggestion;
  $('exploreEvaluation').textContent=a.analysis?evaluationText(a.analysis,state)+' · depth '+a.analysis.depth+' · '+validatedLine(state,a.analysis,4).map(e=>sanMove(e.before,e.m,e.after)).join(' '):a.error||'';
+ if(a.prompt)$('exploreEvaluation').textContent=a.prompt;
+ if(a.recall)for(const id of ['exploreBack','exploreNext','exploreReset','exploreAnalyze'])$(id).disabled=true;
 }
 function tapExploration(i){const a=exploration;if(!a||a.pendingPromotion||!Number.isInteger(i)||i<0||i>63||explorationOutcome(a).code!=='*')return false;const state=a.states[a.cursor];if(color(state.b[i])===state.turn){a.selected=a.selected===i?-1:i;renderExploration();return false;}const choices=legal(state).filter(m=>m.f===a.selected&&m.t===i);if(choices.some(m=>m.promo)){a.pendingPromotion=choices;renderExploration();return false;}if(choices.length)return playExplorationMove(a,choices[0]);a.selected=-1;renderExploration();return false;}
-function playExplorationMove(a,m){if(exploration!==a||!legal(a.states[a.cursor]).some(x=>uciMove(x)===uciMove(m)))return false;cancelExplorationAnalysis();const before=a.states[a.cursor];a.states=a.states.slice(0,a.cursor+1);a.moves=a.moves.slice(0,a.cursor);a.moves.push(m);a.states.push(make(before,m));a.cursor++;a.selected=-1;a.pendingPromotion=null;a.analysis=null;a.error='';renderExploration();return true;}
-function seekExploration(cursor){const a=exploration;if(!a||!Number.isInteger(cursor))return false;cancelBoardGesture();cancelExplorationAnalysis();a.cursor=Math.max(0,Math.min(a.moves.length,cursor));a.selected=-1;a.pendingPromotion=null;a.analysis=null;a.error='';renderExploration();return true;}
-function resetExploration(){const a=exploration;if(!a)return;seekExploration(0);a.states=[a.states[0]];a.moves=[];renderExploration();}
+function playExplorationMove(a,m){if(exploration!==a||!legal(a.states[a.cursor]).some(x=>uciMove(x)===uciMove(m)))return false;if(a.recall)return recallMove(a,m);cancelExplorationAnalysis();a.prompt='';const before=a.states[a.cursor];a.states=a.states.slice(0,a.cursor+1);a.moves=a.moves.slice(0,a.cursor);a.moves.push(m);a.states.push(make(before,m));a.cursor++;a.selected=-1;a.pendingPromotion=null;a.analysis=null;a.error='';renderExploration();return true;}
+function seekExploration(cursor){const a=exploration;if(!a||a.recall||!Number.isInteger(cursor))return false;cancelBoardGesture();cancelExplorationAnalysis();a.prompt="";a.cursor=Math.max(0,Math.min(a.moves.length,cursor));a.selected=-1;a.pendingPromotion=null;a.analysis=null;a.error='';renderExploration();return true;}
+function resetExploration(){const a=exploration;if(!a||a.recall)return;seekExploration(0);a.states=[a.states[0]];a.moves=[];renderExploration();}
 async function analyzeExploration(){
- const a=exploration;if(!a||a.evaluating||!explorationEngineAllowed(a))return false;cancelExplorationAnalysis();const request=explorationRequest,position=a.states[a.cursor];a.evaluating=true;a.analysis=null;a.error='';
+ const a=exploration;if(!a||a.evaluating||!explorationEngineAllowed(a))return false;cancelExplorationAnalysis();a.prompt="";const request=explorationRequest,position=a.states[a.cursor];a.evaluating=true;a.analysis=null;a.error='';
  if(game&&!watchMode&&!importedSource&&!historyPaused&&!result(game))recordMoveHintRequest();renderExploration();let worker;
  try{worker=new Worker('./engine/stockfish.js');explorationWorker=worker;await initializeAnalysisWorker(worker);if(request!==explorationRequest||exploration!==a)return false;const result=await analyzeWithWorker(worker,position,ANALYSIS_DEPTH);if(request!==explorationRequest||exploration!==a||a.states[a.cursor]!==position)return false;a.analysis=result;return true;}
  catch(error){if(request===explorationRequest&&exploration===a)a.error='Analysis unavailable: '+error.message;return false;}
@@ -1063,7 +1112,7 @@ function listAnalysisLines(includeRemoved=false){
 }
 function saveExplorationLine(){
  const a=exploration;if(!a)return false;try{
-  if(a.pendingPromotion)throw Error('Choose a promotion piece before saving.');if(a.moves.length>600)throw Error('Save a line with at most 600 half-moves.');if(listAnalysisLines().length>=ANALYSIS_LINE_LIMIT)throw Error('30 saved lines. Remove a line before saving another.');
+  if(a.recall)throw Error('Finish the drill before saving.');if(a.pendingPromotion)throw Error('Choose a promotion piece before saving.');if(a.moves.length>600)throw Error('Save a line with at most 600 half-moves.');if(listAnalysisLines().length>=ANALYSIS_LINE_LIMIT)throw Error('30 saved lines. Remove a line before saving another.');
   const marks=boardMarks($('exploreBoard')),position=a.states[0],name=cleanAnalysisName($('analysisLineName').value)||((position.turn==='w'?'White':'Black')+' to move · '+position.full),saved={schema:1,id:newGameId(),name,rootFen:fen(position),moves:a.moves.map(uciMove),cursor:a.cursor,flipped:a.flipped,removed:false,savedAt:new Date().toISOString(),marks:{ply:a.cursor,arrows:marks.arrows.map(x=>({...x})),squares:marks.squares.map(x=>({...x}))}};
   const canonical=decodeAnalysisLine(JSON.stringify(saved)).saved;localStorage.setItem(ANALYSIS_LINE_PREFIX+canonical.id,JSON.stringify(canonical));a.savedLineId=canonical.id;a.savedTitle=canonical.name;$('exploreOrigin').textContent='Line · '+canonical.name;$('saveAnalysisLine').textContent='Save a copy';analysisLineMessage('Saved “'+canonical.name+'” on this device.');renderAnalysisLineLists();return canonical.id;
  }catch(error){analysisLineMessage('Could not save line: '+error.message);return false;}
@@ -1082,7 +1131,7 @@ function renderAnalysisLineLists(){
  for(const [listId,removedId,summaryId] of [['analysisLinesList','analysisLinesRemoved','analysisLinesSummary'],['savedAnalysisList','savedAnalysisRemoved','savedAnalysisSummary']]){
   $(summaryId).textContent='Saved analysis lines · '+active.length;const list=$(listId),trash=$(removedId);list.replaceChildren();trash.replaceChildren();
   const row=(line,isRemoved)=>{const el=document.createElement('div');el.className='analysis-line-row';const name=document.createElement('strong');name.textContent=line.name;const meta=document.createElement('small');meta.textContent=line.moves.length+' half-moves · '+new Date(line.savedAt).toLocaleDateString();el.append(name,meta);const actions=document.createElement('div');actions.className='row';
-   for(const [text,action] of isRemoved?[['Restore',()=>setAnalysisLineRemoved(line.id,false)]]:[['Open line',()=>openSavedAnalysisLine(line.id)],['Remove',()=>setAnalysisLineRemoved(line.id,true)]]){const button=document.createElement('button');button.type='button';button.textContent=text;button.onclick=action;actions.appendChild(button);}el.appendChild(actions);return el;};
+   for(const [text,action] of isRemoved?[['Restore',()=>setAnalysisLineRemoved(line.id,false)]]:[['Open line',()=>openSavedAnalysisLine(line.id)],...(line.moves.length?[['Practice line',()=>startRecall(line.id)]]:[]),['Remove',()=>setAnalysisLineRemoved(line.id,true)]]){const button=document.createElement('button');button.type='button';button.textContent=text;button.onclick=action;actions.appendChild(button);}el.appendChild(actions);return el;};
   for(const line of active)list.appendChild(row(line,false));for(const line of removed)trash.appendChild(row(line,true));if(!active.length){const empty=document.createElement('p');empty.className='notice';empty.textContent='No saved analysis lines.';list.appendChild(empty);}
  }
 }
@@ -1515,7 +1564,7 @@ function drawReviewBoard(s){
 function reviewExplanation(entry){const note=entry.label==='Brilliant'?'The engine’s clear first choice offers a piece for less material, while preserving the evaluation after its recommended capture. ':entry.label==='Great'?'This is the engine’s clear first choice: the second choice scores at least 1.5 pawns worse at this depth. ':entry.label==='Book'?(entry.bookName?'This follows the app’s curated '+entry.bookName+' line. ':'This follows a line in the app’s curated opening list. '):entry.label==='Miss'?'This loses a forced mating line or misses a forcing chance to secure a winning advantage. ':'';return note+tacticalExplanation(entry)+' '+learnerPlan(entry.before,entry.m,entry.after)+' '+continuationTeaching(entry.after,entry.afterAnalysis,coachingProfile().lineLength,false)+' '+difficultyTeaching(entry.after,entry.afterAnalysis)+(entry.loss>=60&&entry.best?' Alternative: '+moveText(entry.best)+'. '+explainMove(entry.before,entry.best,make(entry.before,entry.best))+' '+learnerPlan(entry.before,entry.best,make(entry.before,entry.best)):'');}
 
 function showReviewPosition(){
- const entry=reviewEntries[reviewIndex];if(!entry||!reviewReady)return;setReviewLine('reply');
+ const entry=reviewEntries[reviewIndex];if(!entry||!reviewReady)return;setReviewLine('reply');compareReviewLines(entry);
  const best=entry.best?moveText(entry.best):'not available';
  const el=$('reviewDetails');el.replaceChildren();const heading=document.createElement('h3');heading.className='review-heading';heading.textContent=`${entry.before.full}${entry.before.turn==='w'?'.':'…'} ${sanMove(entry.before,entry.m,entry.after)} · ${entry.label}`;const chips=document.createElement('div');chips.className='review-chips';for(const text of [entry.accuracy.toFixed(1)+'% move accuracy',lossText(entry),'Best: '+(entry.best?sanMove(entry.before,entry.best,make(entry.before,entry.best)):best),...(!watchMode&&entry.before.turn===playerSide?['Context: '+(importedSource?'Unavailable for import':MOVE_SUPPORT_LABELS[moveSupportCategory(entry.support)])]:[])]){const item=document.createElement('span');item.textContent=text;chips.appendChild(item);}const body=document.createElement('div');renderTeaching(body,reviewExplanation(entry));el.append(heading,chips,body);
  $('reviewPractice').disabled=entry.loss<60;$('reviewPrev').disabled=reviewIndex===0;$('reviewNext').disabled=reviewIndex===reviewEntries.length-1;
@@ -1554,7 +1603,7 @@ function renderReview(){
  for(const label of QUALITY_ORDER){const row=document.createElement('tr'),heading=document.createElement('th');heading.textContent=label;heading.className='quality-tag quality-'+label.toLowerCase();row.appendChild(heading);for(const side of ['w','b']){const cell=document.createElement('td'),button=document.createElement('button'),indices=reviewEntries.flatMap((e,i)=>e.label===label&&e.before.turn===side?[i]:[]);button.className='quality-filter';button.textContent=String(indices.length);button.disabled=!indices.length;button.setAttribute('aria-label',`${side==='w'?'White':'Black'} ${label}: ${indices.length}`);button.onclick=()=>{reviewIndex=indices[0];showReviewPosition();$('reviewDetails').scrollIntoView({block:'nearest'})};cell.appendChild(button);row.appendChild(cell)}body.appendChild(row);}table.appendChild(body);$('qualityBreakdown').replaceChildren(table);
  $('reviewMetrics').textContent='';$('reviewList').replaceChildren();reviewEntries.forEach((e,i)=>{const b=document.createElement('button');b.className='quality-'+e.label.toLowerCase();b.style.cssText='display:block;width:100%;margin:4px 0;text-align:left';b.dataset.review=i;b.textContent=`${e.before.full}${e.before.turn==='w'?'.':'…'} ${e.before.turn==='w'?'White':'Black'} ${sanMove(e.before,e.m,e.after)} · ${e.label} · ${e.accuracy.toFixed(1)}% (${lossText(e)})`;b.onclick=()=>{reviewIndex=i;showReviewPosition()};$('reviewList').appendChild(b)});
  $('gameOverSummary').textContent=summary.map(x=>(x.side==='w'?'White':'Black')+': '+(x.accuracy===null?'no moves':x.accuracy.toFixed(1)+'% accuracy')).join(' · ');
- showReviewPosition();recordReviewPatterns(reviewEntries);
+ showReviewPosition();recordReviewPatterns(reviewEntries);reviewTakeaway();
 }
 let reviewWorker=null;
 function stopReviewWorker(){try{reviewWorker?.terminate()}catch(e){}reviewWorker=null}
@@ -1573,6 +1622,7 @@ function analyzeWithWorker(worker,position,depth=ANALYSIS_DEPTH,multiPV=1){
  });
 }
 function clearReview(){
+ if($('takeaway'))$('takeaway').hidden=true;$('compareLines')?.replaceChildren();
  reviewToken++;stopReviewWorker();reviewEntries=[];reviewIndex=0;reviewReady=false;reviewLine=null;setReviewBusy(false);$('lineMoves').replaceChildren();$('lineStatus').textContent='Calculated continuations will be available after review finishes.';
  for(const id of ['reviewMetrics','reviewList','reviewBoard','evalGraph','accuracyCards','qualityBreakdown','reviewSupport'])$(id).replaceChildren();
  $('reviewDetails').textContent='';$('reviewSummary').textContent='';$('gameOverSummary').textContent='Accuracy is being recalculated when review starts.';
@@ -1812,7 +1862,7 @@ function renderTeaching(el,text){el.replaceChildren();for(const part of teaching
 function selectSidebar(view){sidebarSelection=view;for(const [id,name] of [['coachTab','coach'],['review','review'],['movesTab','moves']]){const b=$(id);if(b){b.classList.toggle('active',name===view);b.setAttribute('aria-pressed',String(name===view));}}$('sidebarCoach')?.classList.toggle('hidden',view!=='coach');$('liveMovesPanel')?.classList.toggle('hidden',view!=='moves');if(view!=='review')$('analysis')?.classList.add('hidden');if(view==='review')openMobilePanel('review');refreshMobileControls();}
 function renderLiveMoves(){
  const el=$('liveMoves');if(!el)return;el.replaceChildren();if(!gameStates.length){const empty=document.createElement('p');empty.className='empty-panel';empty.textContent=importedSource?.startFen?'Moves from the supplied position will appear here. '+(game.turn==='w'?'White':'Black')+' to move.':'Your moves will appear here. White moves first.';el.appendChild(empty);return;}
- let row;for(const [i,e] of gameStates.entries()){if(!row||e.before.turn==='w'){row=document.createElement('div');row.className='move-row';const number=document.createElement('span');number.className='move-number';number.textContent=String(e.before.full)+(e.before.turn==='w'?'.':'…');row.appendChild(number);if(e.before.turn==='b'){const empty=document.createElement('span');empty.textContent='—';row.appendChild(empty);}el.appendChild(row);}const move=document.createElement('span');move.textContent=sanMove(e.before,e.m,e.after);if(i===gameStates.length-1)move.className='latest';row.appendChild(move);}
+ let row;for(const [i,e] of gameStates.entries()){if(!row||e.before.turn==='w'){row=document.createElement('div');row.className='move-row';const number=document.createElement('span');number.className='move-number';number.textContent=String(e.before.full)+(e.before.turn==='w'?'.':'…');row.appendChild(number);if(e.before.turn==='b'){const empty=document.createElement('span');empty.textContent='—';row.appendChild(empty);}el.appendChild(row);}const move=studyNode('button',sanMove(e.before,e.m,e.after),()=>inspectPly(i));move.disabled=busy||watchMode&&!watchPaused;move.title='Inspect this position';if(i===gameStates.length-1)move.className='latest';row.appendChild(move);}
 }
 function updateAppLayout(){
  if(appView==='game'&&!game)appView='home';if(watchMode&&appView!=='game'&&!watchPaused){watchPaused=true;clearTimeout(watchTimer);uciEpoch++;updateWatchButtons();}const playing=!!game&&appView==='game';if(!playing)cancelBoardGesture();$('setup').classList.toggle('hidden',appView!=='home');$('game').classList.toggle('hidden',!playing);$('savedPanel')?.classList.toggle('hidden',!['home','saved'].includes(appView));if(appView!=='academy')$('academy').classList.add('hidden');document.body?.classList.toggle('playing',playing);
@@ -1859,7 +1909,7 @@ function refreshMobileControls(){
   $('mobileRecovery').hidden=!paused&&$('mobileClaim').hidden;
   const text=!hideLiveReview&&!$('coaching').classList.contains('hidden')?($('coaching').querySelector('p')?.textContent||''):'';$('mobileCoachPeek').hidden=!text;$('mobileCoachText').textContent=/^Hint /i.test(text)?text.replace(/ · Stockfish depth [0-9]+ estimate:/,':'):text.length>100?text.slice(0,97)+'…':text;
  }
- if(appView!=='home')return;try{const record=listSavedGames().records[0];mobileResumeId=record?.id||null;$('mobileResume').hidden=!record;if(record){$('mobileResumeName').textContent=savedGameTitle(record);$('mobileResumeMeta').textContent=record.cursor+' half-moves · Open';}}catch{$('mobileResume').hidden=true;}
+ if(appView!=='home')return;try{const records=listSavedGames().records,record=records.find(s=>!s.importedSource)||records[0];mobileResumeId=record?.id||null;$('mobileResume').hidden=!record;if(record){$('mobileResumeName').textContent=savedGameTitle(record);$('mobileResumeMeta').textContent=record.cursor+' half-moves · Open';}}catch{$('mobileResume').hidden=true;}
 }
 function installMobileUI(){
  const top=document.createElement('div');top.id='mobileTop';top.className='mobile-only mobile-top';top.innerHTML='<div class="mobile-brand"><span aria-hidden="true">♞</span><strong id="mobilePageTitle">Chess Coach</strong></div><div class="mobile-top-actions"><button id="mobileSound" aria-label="Mute sounds"></button><button id="mobileMore" aria-label="Game options">'+mobileIcon('more')+'</button></div>';document.querySelector('main').prepend(top);$('mobileSound').onclick=()=>setSoundEnabled(!soundEnabled);$('mobileMore').onclick=openMobileOptions;
@@ -1915,10 +1965,304 @@ function organizeInterface(){
  document.addEventListener('pointerdown',()=>{if(soundEnabled)void unlockAudio();},{capture:true});document.addEventListener('keydown',()=>{if(soundEnabled)void unlockAudio();},{capture:true});$('reviewDepth').value=String(reviewDepth);$('reviewDepth').onchange=()=>setReviewDepth($('reviewDepth').value);$('reanalyze').onclick=()=>startReview(false,true);$('includeImportedPatterns').onchange=()=>setIncludeImportedPatterns($('includeImportedPatterns').checked);$('clearMistakePatterns').onclick=clearMistakePatterns;$('reviewCacheEnabled').onchange=()=>setReviewCacheEnabled($('reviewCacheEnabled').checked);$('clearSavedReviews').onclick=clearSavedReviews;renderReviewCacheControls();$('cancelAnalysis').onclick=cancelReview;$('playedLine').onclick=()=>setReviewLine('reply');$('bestLine').onclick=()=>setReviewLine('best');$('linePrev').onclick=()=>stepReviewLine(-1);$('lineNext').onclick=()=>stepReviewLine(1);$('practiceLength').value=String(practiceLength);$('practiceLength').onchange=()=>setPracticeLength($('practiceLength').value);installBoardInput($('board'));installBoardInput($('reviewBoard'));const reviewTools=makeBoardTools($('reviewBoard'));$('reviewBoard').after(reviewTools);const reviewTry=document.createElement('button');reviewTry.textContent='Try moves from this position';reviewTry.onclick=()=>openExploration('review');reviewTools.after(reviewTry);createExplorationUI();installBoardShortcuts();installMobileUI();updateSoundControls();selectSidebar('coach');updateAppLayout();
 }
 
+// Personal practice uses position snapshots, independent of autosave cursors and review caches.
+const STUDY_DAY=86400000, STUDY_KEY='cc-personal-practice-v1';
+function studyKey(card){return card.fen+' '+card.move;}
+function studyEntry(card){
+ if(!card||typeof card.fen!=='string'||card.fen.length>160||typeof card.move!=='string'||typeof card.reply!=='string'||!Object.hasOwn(MISTAKE_PATTERNS,card.category))throw Error('Invalid practice position.');
+ const before=parseImportedFen(card.fen),m=lessonMove(before,card.move);
+ if(!m)throw Error('Invalid practice move.');
+ const after=make(before,m);
+ if(card.reply&&!lessonMove(after,card.reply))throw Error('Invalid reply.');
+ return {before,m,after,afterAnalysis:{best:card.reply},label:'Review',studyId:studyKey(card),category:card.category};
+}
+function validStudyCard(c){
+ studyEntry(c);
+ for(const key of ['tries','hits','streak','due','updated'])if(!Number.isSafeInteger(c[key])||c[key]<0||c[key]>8640000000000000)throw Error('Invalid practice progress.');
+ if(c.hits>c.tries||c.streak>4||c.streak>c.hits||c.updated>Date.now()+STUDY_DAY||c.due>c.updated+31*STUDY_DAY)throw Error('Invalid practice dates.');
+ return {fen:c.fen,move:c.move,reply:c.reply,category:c.category,tries:c.tries,hits:c.hits,streak:c.streak,due:c.due,updated:c.updated};
+}
+function studyCards(){
+ const cards=JSON.parse(localStorage.getItem(STUDY_KEY)||'[]');
+ if(!Array.isArray(cards)||cards.length>60)throw Error('Invalid practice queue.');
+ return cards.sort((a,b)=>a.due-b.due);
+}
+const DISMISSED_KEY='cc-dismissed-positions';
+function dismissStudy(card){
+ const id=studyKey(card),dismissed=JSON.parse(localStorage.getItem(DISMISSED_KEY)||'[]');
+ localStorage.setItem(DISMISSED_KEY,JSON.stringify([...new Set([...dismissed,id])].slice(-500)));
+ localStorage.setItem(STUDY_KEY,JSON.stringify(studyCards().filter(c=>studyKey(c)!==id)));
+}
+function rememberTurningPoint(entry,now=Date.now()){
+ const card={fen:fen(entry.before),move:uciMove(entry.m),reply:entry.afterAnalysis?.best||'',category:reviewedPatternCategory(entry),tries:0,hits:0,streak:0,due:now,updated:now};
+ const cards=studyCards();
+ if(cards.some(c=>studyKey(c)===studyKey(card)))return studyKey(card);
+ if(JSON.parse(localStorage.getItem(DISMISSED_KEY)||'[]').includes(studyKey(card)))return false;
+ if(cards.length>=60)return null;
+ localStorage.setItem(STUDY_KEY,JSON.stringify([...cards,validStudyCard(card)]));
+ return studyKey(card);
+}
+function scoreStudyAttempt(id,sound,now=Date.now()){
+ const cards=studyCards(),c=cards.find(x=>studyKey(x)===id);
+ if(!c||c.due>now)return;
+ c.tries++;if(sound)c.hits++;
+ c.streak=sound?Math.min(4,c.streak+1):0;c.updated=now;
+ c.due=now+[1,1,7,14,30][c.streak]*STUDY_DAY;
+ localStorage.setItem(STUDY_KEY,JSON.stringify(cards));
+}
+function studyNode(tag,text,action){
+ const el=document.createElement(tag);el.textContent=text;
+ if(action){el.type='button';el.onclick=action;}
+ return el;
+}
+function beginStudy(e){
+ closeMobilePanels();academyPracticeSource=e;$('analysis').classList.add('hidden');$('academy').classList.remove('hidden');
+ showAcademy('challenges');openLesson('Review your mistake','Replay a position from your own game.','Find a better move.');
+ $('academyPractice').scrollIntoView({block:'start'});
+}
+function showStudyQueue(){
+ const box=$('studyQueue');if(!box||!box.dataset.ready)return;
+ box.replaceChildren();box.hidden=true;
+ try{
+  const cards=studyCards();if(!cards.length)return;
+  box.hidden=false;const due=cards.filter(c=>c.due<=Date.now()),first=cards[0];
+  const hits=cards.reduce((n,c)=>n+c.hits,0),tries=cards.reduce((n,c)=>n+c.tries,0);
+  box.append(studyNode('strong','Your positions · '+due.length+' due'),
+   studyNode('p',tries?hits+' of '+tries+' first tries within 60 cp of the engine choice.':'Revisit a turning point from a reviewed game.'));
+  if(!due.length)box.append(studyNode('p','Next review · '+new Date(first.due).toLocaleDateString()));
+  box.append(studyNode('button',due.length?'Practice next position':'Practice early · unscored',()=>beginStudy(studyEntry(first))));
+  const history=studyNode('details','');history.append(studyNode('summary','Practice history · '+cards.length));
+  const totals=new Map();
+  for(const c of cards){const t=totals.get(c.category)||[0,0];t[0]+=c.hits;t[1]+=c.tries;totals.set(c.category,t);}
+  for(const [k,[hit,count]] of totals)history.append(studyNode('p',MISTAKE_PATTERNS[k].title+' · '+hit+'/'+count+' first tries'));
+  for(const card of cards){
+   const row=studyNode('div','');row.className='row';
+   row.append(studyNode('button',MISTAKE_PATTERNS[card.category].title+' · '+new Date(card.due).toLocaleDateString(),()=>beginStudy(studyEntry(card))),
+    studyNode('button','Remove',()=>{if(confirm('Remove this position and its practice history?')){dismissStudy(card);showStudyQueue();}}));
+   history.append(row);
+  }
+  box.append(history);
+ }catch{box.hidden=false;box.textContent='Practice history is unavailable on this device.';}
+}
+function reviewTakeaway(){
+ const box=$('takeaway');if(!box?.dataset.ready)return;
+ box.replaceChildren();box.hidden=true;
+ if(watchMode||!reviewReady)return;
+ const entry=reviewEntries.filter(e=>e.before.turn===playerSide&&e.loss>=60).sort((a,b)=>b.loss-a.loss)[0];
+ if(!entry)return;
+ const category=reviewedPatternCategory(entry),pattern=MISTAKE_PATTERNS[category];
+ const count=reviewEntries.filter(e=>e.before.turn===playerSide&&e.loss>=60&&reviewedPatternCategory(e)===category).length;
+ box.hidden=false;
+ box.append(studyNode('strong','Turning point · move '+entry.before.full+' · '+pattern.title),
+  studyNode('p',pattern.detail+(count>1?' This came up '+count+' times in this game.':'')));
+ let id=null;
+ if(!importedSource){
+  try{id=rememberTurningPoint(entry);}catch{}
+  box.append(studyNode('small',id?'Saved to Academy · Your positions':id===false?'Removed from scheduled practice.':'Practice queue full or unavailable. You can still retry now.'));
+ }
+ const target={mateMissed:'Mate in one',mateAllowed:'Mating nets',checks:'Escape check',captures:'Take the free rook',pawns:'Pawn chains',other:'Opening principles'}[category];
+ const lesson=Object.values(lessons).flat().find(item=>item[0]===target);
+ const related=lesson&&studyNode('button','Lesson · '+target,()=>{
+  closeMobilePanels();$('academy').classList.remove('hidden');showAcademy('challenges');openLesson(...lesson);
+ });
+ box.append(studyNode('button','Try the position',()=>beginStudy({...entry,studyId:id,category})),
+  studyNode('button','Inspect move',()=>{reviewIndex=reviewEntries.indexOf(entry);showReviewPosition();$('reviewBoard').scrollIntoView({block:'nearest'});}));
+ if(related)box.append(related);
+}
+function compareReviewLines(entry){
+ const box=$('compareLines');if(!box?.dataset.ready)return;
+ box.replaceChildren();
+ for(const best of [false,true]){
+  const steps=best?validatedLine(entry.before,entry.beforeAnalysis,5):[entry,...validatedLine(entry.after,entry.afterAnalysis,4)];
+  const col=studyNode('div','');col.append(studyNode('strong',best?'Engine choice':'Played'));
+  for(const [i,step] of steps.entries()){
+   const s=step.before,label=s.full+(s.turn==='w'?'. ':'… ')+sanMove(s,step.m,step.after);
+   col.append(studyNode('button',label,()=>{setReviewLine(best?'best':'reply');reviewLine.cursor=best?i+1:i;renderReviewLine();$('reviewBoard').scrollIntoView({block:'nearest'});}));
+  }
+  box.append(col);
+ }
+}
+function inspectPly(i){
+ if(busy||!gameStates[i]||watchMode&&!watchPaused)return;
+ closeMobilePanels();
+ if(!openExploration())return;
+ const a=exploration;
+ a.states=[gameStates[0].before,...gameStates.map(e=>e.after)];a.moves=gameStates.map(e=>e.m);a.cursor=i+1;a.past=[];
+ renderExploration();$('exploreClose').textContent='Return to game';
+}
+function startRecall(id){
+ if(!openSavedAnalysisLine(id))return;
+ const a=exploration;
+ if(!a.moves.length)return;
+ a.recall=a.moves.map(uciMove);a.states=[a.states[0]];a.moves=[];a.cursor=0;a.flipped=a.states[0].turn==='b';
+ a.prompt='Recall your first move. The other side replies from your saved line.';
+ clearBoardMarks($('exploreBoard'));renderExploration();
+}
+function recallMove(a,m){
+ a.selected=-1;a.pendingPromotion=null;
+ if(uciMove(m)!==a.recall[a.cursor]){
+  a.prompt='Different from your saved line. Try another move.';renderExploration();return false;
+ }
+ const append=move=>{a.moves.push(move);a.states.push(make(a.states[a.cursor],move));a.cursor++;};
+ append(m);
+ if(a.cursor<a.recall.length)append(lessonMove(a.states[a.cursor],a.recall[a.cursor]));
+ const done=a.cursor===a.recall.length;
+ a.prompt=done?'Line complete. Replay your moves below.':'Correct. Recall your next move.';
+ if(done)a.recall=null;
+ renderExploration();return true;
+}
+
+// Study packs are additive. Games become replay imports and can never post native results.
+const PACK_FORMAT='chess-coach-study-pack',PACK_LIMIT=4000000;
+function buildStudyPack(){
+ const {records}=listSavedGames();
+ const games=records.filter(s=>s.timeline.length).map(s=>({
+  id:s.id,savedAt:s.savedAt,name:savedGameName(s.id),side:s.playerSide,moves:s.timeline,cursor:s.cursor,
+  claims:s.drawClaims||[],source:s.importedSource||{event:'Chess Coach',white:s.watchMode?'White bot':s.playerSide==='w'?'Human':'Bot',black:s.watchMode?'Black bot':s.playerSide==='b'?'Human':'Bot',result:'*',plies:s.timeline.length}
+ }));
+ return {format:PACK_FORMAT,schema:1,games,lines:listAnalysisLines(),completed:[...new Set([...academyCompleted,...readLocalList('cc-academy-completed')])].filter(t=>curriculumTitles().has(t)),concepts:[...curriculumTitles()].map(readConceptRecord).filter(Boolean),cards:studyCards()};
+}
+function planStudyPack(data){
+ if(data?.format!==PACK_FORMAT||data.schema!==1)throw Error('Choose a Chess Coach study pack, version 1.');
+ for(const [k,max] of Object.entries({games:200,lines:30,completed:500,concepts:500,cards:60}))
+  if(!Array.isArray(data[k])||data[k].length>max)throw Error('Invalid or oversized '+k+' section.');
+ const writes=new Map(),seen=new Set(),titles=curriculumTitles();
+ let skipped=0,copies=0,plies=0,capacity=ANALYSIS_LINE_LIMIT-listAnalysisLines().length;
+ function add(key,value){
+  if(writes.has(key))throw Error('Repeated pack item.');
+  writes.set(key,{previous:localStorage.getItem(key),value});
+ }
+ function unique(key){if(seen.has(key))throw Error('Duplicate item in pack.');seen.add(key);}
+ function budget(moves){if(!Array.isArray(moves)||(plies+=moves.length)>15000)throw Error('Use a smaller pack (15,000 half-moves maximum).');}
+ const signature=s=>JSON.stringify([s.importedSource?.startFen||'',s.playerSide,s.timeline,s.cursor,s.drawClaims||[],s.importedSource?.result||'*']);
+ const localGames=listSavedGames().records,known=new Set(localGames.map(signature));
+ for(const g of data.games){
+  budget(g.moves);
+  if(!g.moves.length||typeof g.id!=='string'||!/^[-a-f0-9]{1,80}$/.test(g.id)||typeof g.name!=='string'||g.name.length>80||!Array.isArray(g.claims)||g.claims.length>1)throw Error('Invalid game.');
+  unique('game'+g.id);
+  const source=validateImportedSource(g.source,g.moves);
+  const stamp=Date.parse(g.savedAt);
+  if(g.savedAt!==undefined&&(!Number.isFinite(stamp)||stamp>Date.now()+STUDY_DAY))throw Error('Invalid save date.');
+  const game={schema:1,id:g.id,version:APP_VERSION,playerSide:g.side,watchMode:false,settings:{name:'Imported game',elo:1000,style:'Balanced',personality:''},controls:{help:'0'},interrupt:false,timeline:g.moves,cursor:g.cursor,drawClaims:g.claims.map(c=>({ply:c.ply,reason:c.reason})),importedSource:source,revision:newGameId(),savedAt:new Date(stamp||0).toISOString()};
+  decodeSavedGame(JSON.stringify(game));
+  const sig=signature(game);
+  if(known.has(sig)){skipped++;continue;}
+  known.add(sig);
+  if(localStorage.getItem('cc-game:'+game.id)!==null||localStorage.getItem('cc-result:'+game.id)!==null||localStorage.getItem('cc-game-name:'+game.id)!==null){game.id=newGameId();copies++;}
+  add('cc-game:'+game.id,JSON.stringify(game));
+  if(g.name)add('cc-game-name:'+game.id,g.name.replace(/[\x00-\x1f]/g,' ').trim());
+ }
+ const lineSig=l=>JSON.stringify([l.name,l.rootFen,l.moves,l.cursor,l.flipped,l.marks]);
+ const lines=new Set(listAnalysisLines(true).map(lineSig));
+ for(const item of data.lines){
+  budget(item.moves);
+  const {saved}=decodeAnalysisLine(JSON.stringify(item));unique('line'+saved.id);
+  const old=localStorage.getItem(ANALYSIS_LINE_PREFIX+saved.id);
+  if(saved.removed||capacity<=0||lines.has(lineSig(saved))||(old&&JSON.parse(old).removed)){skipped++;continue;}
+  if(old!==null){saved.id=newGameId();copies++;}
+  capacity--;lines.add(lineSig(saved));add(ANALYSIS_LINE_PREFIX+saved.id,JSON.stringify(saved));
+ }
+ const done=new Set(JSON.parse(localStorage.getItem('cc-academy-completed')||'[]')),size=done.size;
+ for(const title of data.completed){if(!titles.has(title))throw Error('Unknown lesson.');if(done.has(title))skipped++;done.add(title);}
+ if(done.size>size)add('cc-academy-completed',JSON.stringify([...done]));
+ for(const r of data.concepts){
+  const {title,version,misses,streak,dueAt,lastMiss,lastReviewed,reason,revision}=r;
+  if(!trackedConcept(title)||typeof title!=='string'||version!==1||!Number.isInteger(misses)||misses<1||misses>1000000||!Number.isInteger(streak)||streak<0||streak>4||![dueAt,lastMiss,lastReviewed].every(x=>Number.isFinite(x)&&x>=0&&x<=Date.now()+90*STUDY_DAY)||!Object.hasOwn(conceptReasons,reason)||typeof revision!=='string'||revision.length>100)throw Error('Invalid lesson progress.');
+  unique(conceptKey(title));
+  if(localStorage.getItem(conceptKey(title))!==null){skipped++;continue;}
+  add(conceptKey(title),JSON.stringify({version,misses,streak,dueAt,lastMiss,lastReviewed,reason,revision}));
+ }
+ const cards=studyCards(),cardCount=cards.length,ids=new Set([...cards.map(studyKey),...JSON.parse(localStorage.getItem(DISMISSED_KEY)||'[]')]);
+ for(const raw of data.cards){
+  const card=validStudyCard(raw),id=studyKey(card);unique(id);
+  if(cards.length>=60||ids.has(id)){skipped++;continue;}
+  cards.push(card);ids.add(id);
+ }
+ if(cards.length>cardCount)add(STUDY_KEY,JSON.stringify(cards));
+ const n=prefix=>[...writes.keys()].filter(k=>k.startsWith(prefix)).length;
+ const amount=(count,label)=>count+' '+label+(count===1?'':'s');
+ return {writes,summary:amount(n('cc-game:'),'game')+', '+amount(n(ANALYSIS_LINE_PREFIX),'line')+', '+amount(done.size-size,'completed lesson')+', '+amount(n('cc-academy-concept:'),'lesson schedule')+', '+amount(cards.length-cardCount,'practice position')+' to add. '+copies+' conflicting IDs copied. '+skipped+' existing or over-limit items skipped.'};
+}
+function applyStudyPack(plan){
+ const applied=[];
+ for(const [k,w] of plan.writes)if(localStorage.getItem(k)!==w.previous)throw Error('Data changed. Preview again.');
+ try{
+  for(const [k,w] of plan.writes){
+   if(localStorage.getItem(k)!==w.previous)throw Error('Data changed. Preview again.');
+   localStorage.setItem(k,w.value);applied.push([k,w]);
+  }
+ }catch(err){
+  for(const [k,w] of applied.reverse())if(localStorage.getItem(k)===w.value){
+   if(w.previous===null)localStorage.removeItem(k);else localStorage.setItem(k,w.previous);
+  }
+  throw err;
+ }
+ for(const title of JSON.parse(localStorage.getItem('cc-academy-completed')||'[]'))academyCompleted.add(title);
+}
+function packParts(pack){
+ const groups=[[]];let plies=0;
+ for(const g of pack.games){
+  if(groups.at(-1).length>=100||plies+g.moves.length>10000){groups.push([]);plies=0;}
+  groups.at(-1).push(g);plies+=g.moves.length;
+ }
+ const parts=groups.map(games=>({...pack,games,lines:[]}));
+ let n=0;
+ for(const l of pack.lines){
+  if(!n||n+l.moves.length>10000){
+   if(!n&&parts[0].games.reduce((a,x)=>a+x.moves.length,0)<=5000&&pack.lines.reduce((a,x)=>a+x.moves.length,0)<=5000){parts[0].lines=pack.lines;break;}
+   parts.push({...pack,games:[],lines:[]});n=0;
+  }
+  parts.at(-1).lines.push(l);n+=l.moves.length;
+ }
+ return parts;
+}
+function installStudyPack(){
+ const box=studyNode('details','');box.className='study-card';
+ box.innerHTML='<summary>Transfer between devices</summary><p>Save a study pack, then open it here on another device. This unencrypted file includes game names and moves, saved lines, lesson completions and practice schedules. Games transfer as replay copies. Your record, settings and current board stay on this device.</p><button id="packExport">Download study pack</button><div id="packParts"></div><label>Preview a study pack<input type="file" id="packFile" accept=".json,application/json"></label><p id="packStatus" role="status"></p><button id="packApply" disabled>Add to this device</button>';
+ $('savedPanel').prepend(box);
+ const status=$('packStatus'),apply=$('packApply'),file=$('packFile');
+ let pending=null,token=0;
+ $('packExport').onclick=()=>{
+  try{
+   const parts=packParts(buildStudyPack()),links=$('packParts'),unreadable=listSavedGames().failed;
+   links.replaceChildren();
+   const download=(data,index)=>{
+    const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+    if(blob.size>PACK_LIMIT)throw Error('Pack exceeds 4 MB.');
+    planStudyPack(data);
+    const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='Chess-Coach-'+new Date().toISOString().slice(0,10)+'-'+(index+1)+'.json';
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+   };
+   if(parts.length===1)download(parts[0],0);
+   else parts.forEach((data,i)=>links.append(studyNode('button','Download part '+(i+1)+' of '+parts.length,()=>{try{download(data,i);}catch(e){status.textContent=e.message;}})));
+   status.textContent=(parts.length===1?'Download requested.':'Download and import each part separately.')+(unreadable?' Skipped '+unreadable+' unreadable saves.':'')+' Keep your study pack private.';
+  }catch(err){status.textContent='Export failed. '+err.message;}
+ };
+ file.onchange=async()=>{
+  const request=++token;pending=null;apply.disabled=true;status.textContent='';
+  const chosen=file.files[0];if(!chosen)return;
+  try{
+   if(chosen.size>PACK_LIMIT)throw Error('File exceeds 4 MB.');
+   status.textContent='Checking saved moves…';const raw=await chosen.text();if(request!==token)return;
+   const data=JSON.parse(raw),plan=planStudyPack(data);pending={data,plan};status.textContent=plan.summary;apply.disabled=!plan.writes.size;
+  }catch(err){if(request===token)status.textContent='Cannot import. '+err.message;}
+ };
+ apply.onclick=()=>{
+  if(!pending)return;
+  const {plan,data}=pending;pending=null;apply.disabled=true;
+  try{
+   if(planStudyPack(data).summary!==plan.summary)throw Error('Data changed. Preview again.');
+   applyStudyPack(plan);
+  }catch(err){status.textContent='Import stopped. '+err.message;file.value='';return;}
+  status.textContent='Added to this device. Existing games and results are unchanged.';file.value='';
+  refreshSavedGames();renderAnalysisLineLists();updateAcademyStats();showStudyQueue();
+ };
+}
+
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));$('browse').classList.toggle('hidden',mode!=='browse');$('custom').classList.toggle('hidden',mode!=='custom')});document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;chosen=0;document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('active',x===b));showProfiles()});$('elo').oninput=()=>$('eloValue').textContent=$('elo').value;for(let p of profiles.personality){let o=document.createElement('option');o.value=p[0];o.textContent=p[0];$('personality').appendChild(o)}for(let p of profiles.style){let o=document.createElement('option');o.value=p[0];o.textContent=p[0];$('style').appendChild(o)}$('lessonNext').onclick=()=>{const a=academyState;if(!a)return;if(a.reviewPractice){if(a.awaitingReply)evaluatePracticeMove(a,null,null);return;}if(a.pin||a.study){const total=a.pin?pinLessonSteps.length:a.notes.length;if(a.step===total-1){a.finished=true;saveAcademyProgress(a.title);renderLesson();$('lessonFeedback').textContent=academyCheckpoints[a.title]&&!a.checkAnswered?'Answer the checkpoint to save completion.':'Lesson completed and saved. Return to All lessons to choose another.';}else{a.step++;renderLesson();}return;}if(a.drill){drillAutoReply();return;}const m=lessonMove(a.states[a.step],a.line[a.step]);if(m)lessonAdvance(m)};
 $('lessonBack').onclick=()=>{const a=academyState;if(a&&a.step){a.pendingPromotion=null;a.step--;a.selected=-1;renderLesson()}};
 $('lessonRestart').onclick=()=>{practiceRequest++;practiceWorker?.terminate();practiceWorker=null;const a=academyState;if(a)openLesson(a.mix?MIXED_PRACTICE_TITLE:a.title,a.summary,a.example)};
 $('lessonExit').onclick=()=>{practiceRequest++;practiceWorker?.terminate();practiceWorker=null;showAcademy(academyTopic)};$('academySearch').oninput=()=>showAcademy(academyTopic);
 $('academyCoordinates').onchange=()=>renderLesson();
-$('retryEngine').onclick=retryUci;$('openAcademy').onclick=()=>{$('academy').classList.remove('hidden');showAcademy(academyTopic);$('academy').scrollIntoView({behavior:'auto'})};$('closeAcademy').onclick=()=>{practiceRequest++;practiceWorker?.terminate();practiceWorker=null;$('academy').classList.add('hidden')};document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>showAcademy(b.dataset.topic));$('gameMode').onchange=()=>{$('secondBot').classList.toggle('hidden',$('gameMode').value!=='watch');$('playerColor').disabled=$('gameMode').value==='watch';$('browse').style.opacity=$('gameMode').value==='watch'?'0.5':'1';$('custom').style.opacity=$('gameMode').value==='watch'?'0.5':'1'};$('watchSpeed').onchange=()=>{$('liveWatchSpeed').value=$('watchSpeed').value;if(watchMode&&!watchPaused)scheduleWatch()};$('liveWatchSpeed').onchange=()=>{$('watchSpeed').value=$('liveWatchSpeed').value;if(watchMode&&!watchPaused)scheduleWatch()};$('watchPause').onclick=()=>{if(!game||result(game))return;historyPaused=false;uciEpoch++;watchPaused=!watchPaused;clearTimeout(watchTimer);updateWatchButtons();if(!watchPaused)scheduleWatch();render()};$('watchStep').onclick=()=>{if(watchMode&&watchPaused&&!result(game)){historyPaused=false;watchPaused=false;botMove();watchPaused=true;clearTimeout(watchTimer);updateWatchButtons();render()}};$('start').onclick=()=>{moveSupportKnown=true;moveHintContext=null;importedSource=null;clearCoaching();clearReview();$('promotion').classList.add('hidden');promote=null;uciEpoch++;clearAnimation();clearTimeout(watchTimer);watchMode=$('gameMode').value==='watch';watchPaused=false;playerSide=$('playerColor').value==='random'?(Math.random()<.5?'w':'b'):$('playerColor').value;let p=profiles[cat][chosen];settings=mode==='browse'?{name:p[0],elo:p[1],style:cat==='style'?p[0]:'Balanced'}:{name:'Custom bot',elo:+$('elo').value,style:$('style').value,personality:$('personality').value};historyPaused=false;currentGameId=newGameId();lastSavedRevision=null;lastSavedSignature=null;saveConflict=false;$('gameOver').classList.add('hidden');game=initial();history=[];redoStates=[];gameStates=[];reviewEntries=[];$('analysis').classList.add('hidden');selected=-1;hintLevel=0;busy=false;$('setup').classList.add('hidden');$('game').classList.remove('hidden');$('opponent').textContent=watchMode?'Bot vs Bot · White '+$('whiteBotElo').value+' ('+$('whiteBotStyle').value+') / Black '+$('blackBotElo').value+' ('+$('blackBotStyle').value+')':`${settings.name} · ~${settings.elo}`;$('watchPause').classList.toggle('hidden',!watchMode);$('watchStep').classList.toggle('hidden',!watchMode);$('liveSpeedWrap').classList.toggle('hidden',!watchMode);$('liveWatchSpeed').value=$('watchSpeed').value;updateWatchButtons();$('coaching').classList.add('hidden');render();if(watchMode){if(uciReady)scheduleWatch();else{watchPaused=true;updateWatchButtons();$('status').textContent='Stockfish unavailable — cannot start Bot vs Bot. Return to setup and check engine status.'}}else if(playerSide==='b'){busy=true;setTimeout(botMove,450)}}; $('hint').onclick=coach;$('review').onclick=()=>startReview();$('dismissGameOver').onclick=()=>$('gameOver').classList.add('hidden');$('openResults').onclick=()=>{selectSidebar('review');$('analysis').classList.remove('hidden');if(!reviewReady&&!reviewWorker)startReview();$('analysis').scrollIntoView({behavior:'auto',block:'start'})};$('continueGame').onclick=()=>{if(importedSource)return;historyPaused=false;redoStates=[];if(watchMode){watchPaused=false;scheduleWatch()}else if(!result(game)&&game.turn!==playerSide){busy=true;botMove()}render()};$('hideLiveReview').checked=hideLiveReview;$('hideLiveReview').onchange=()=>{hideLiveReview=$('hideLiveReview').checked;localStorage.setItem('cc-hide-live-review',String(hideLiveReview));clearCoaching();if(hideLiveReview&&!result(game)){clearReview();$('analysis').classList.add('hidden')}render()};window.addEventListener('storage',e=>{if(e.key?.startsWith('cc-game-name:')&&appView==='saved')refreshSavedGames();if(e.key==='cc-stats'||e.key?.startsWith('cc-result:')){stats=loadStats();if(game)render()}});$('reviewPractice').onclick=()=>{const e=reviewEntries[reviewIndex];if(!e||!reviewReady){$('reviewDetails').textContent='Wait for Stockfish review to finish before practicing.';return;}if(e.loss<60){$('reviewDetails').textContent='This move is not classified as an inaccuracy or worse. Select a mistake, inaccuracy, or blunder to practice.';return;}academyPracticeSource=e;$('analysis').classList.add('hidden');$('academy').classList.remove('hidden');showAcademy('challenges');openLesson('Review your mistake','Replay a position from your own game.','Find a better move.');$('academy').scrollIntoView({behavior:'auto'});};$('closeReview').onclick=()=>{$('analysis').classList.add('hidden');clearReview();selectSidebar('coach')};$('reviewPrev').onclick=()=>{reviewIndex=Math.max(0,reviewIndex-1);showReviewPosition()};$('reviewNext').onclick=()=>{reviewIndex=Math.min(reviewEntries.length-1,reviewIndex+1);showReviewPosition()};$('exportPgn').onclick=exportGame;$('claimDraw').onclick=()=>{if(game&&!result(game)&&claimableDraw(game)){game={...game,claimedDraw:claimableDraw(game)};finish()}};$('undo').onclick=undoOne;$('redo').onclick=redoOne;$('new').onclick=()=>{clearCoaching();clearReview();$('promotion').classList.add('hidden');promote=null;uciEpoch++;clearAnimation();clearTimeout(watchTimer);watchMode=false;$('game').classList.add('hidden');$('setup').classList.remove('hidden');refreshSavedGames();game=null;updateAppLayout();reviewToken++;stopReviewWorker()};document.querySelectorAll('[data-promo]').forEach(b=>b.onclick=()=>{let m=promote?.find(x=>x.promo===b.dataset.promo);if(m)playerMove(m,promotionAnimate)});$('interrupt').onchange=()=>{if(!$('interrupt').checked)clearCoaching()};$('coordinates').checked=showCoordinates;$('coordinates').onchange=()=>{showCoordinates=$('coordinates').checked;localStorage.setItem('cc-coordinates',String(showCoordinates));$('board').classList.toggle('show-coordinates',showCoordinates);$('board').classList.toggle('flipped',gameBoardFlipped());$('reviewBoard').classList.toggle('show-coordinates',showCoordinates)};$('refreshSavedGames').onclick=refreshSavedGames;$('previewImportedPgn').onclick=previewPgnImport;$('saveImportedPgn').onclick=savePgnImport;$('pgnImportText').oninput=invalidatePgnImport;$('pgnImportFile').onchange=()=>void loadPgnFile();$('pgnImportSide').onchange=()=>invalidatePgnImport(false);$('savedGamesSearch').oninput=refreshSavedGames;$('saveGameCopy').onclick=()=>{currentGameId=newGameId();lastSavedRevision=null;lastSavedSignature=null;saveConflict=false;persistGame()};refreshSavedGames();$('versionBadge').textContent='v'+APP_VERSION;organizeInterface();showProfiles();initUci();void initOfflineSupport();window.addEventListener('storage',event=>{if(event.key?.startsWith('cc-academy-concept:')){if(academyState)renderConceptLessonStatus(academyState);else renderConceptReview();}});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!academyState)renderConceptReview();});
+$('retryEngine').onclick=retryUci;$('openAcademy').onclick=()=>{$('academy').classList.remove('hidden');showAcademy(academyTopic);$('academy').scrollIntoView({behavior:'auto'})};$('closeAcademy').onclick=()=>{practiceRequest++;practiceWorker?.terminate();practiceWorker=null;$('academy').classList.add('hidden')};document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>showAcademy(b.dataset.topic));$('gameMode').onchange=()=>{$('secondBot').classList.toggle('hidden',$('gameMode').value!=='watch');$('playerColor').disabled=$('gameMode').value==='watch';$('browse').style.opacity=$('gameMode').value==='watch'?'0.5':'1';$('custom').style.opacity=$('gameMode').value==='watch'?'0.5':'1'};$('watchSpeed').onchange=()=>{$('liveWatchSpeed').value=$('watchSpeed').value;if(watchMode&&!watchPaused)scheduleWatch()};$('liveWatchSpeed').onchange=()=>{$('watchSpeed').value=$('liveWatchSpeed').value;if(watchMode&&!watchPaused)scheduleWatch()};$('watchPause').onclick=()=>{if(!game||result(game))return;historyPaused=false;uciEpoch++;watchPaused=!watchPaused;clearTimeout(watchTimer);updateWatchButtons();if(!watchPaused)scheduleWatch();render()};$('watchStep').onclick=()=>{if(watchMode&&watchPaused&&!result(game)){historyPaused=false;watchPaused=false;botMove();watchPaused=true;clearTimeout(watchTimer);updateWatchButtons();render()}};$('start').onclick=()=>{moveSupportKnown=true;moveHintContext=null;importedSource=null;clearCoaching();clearReview();$('promotion').classList.add('hidden');promote=null;uciEpoch++;clearAnimation();clearTimeout(watchTimer);watchMode=$('gameMode').value==='watch';watchPaused=false;playerSide=$('playerColor').value==='random'?(Math.random()<.5?'w':'b'):$('playerColor').value;let p=profiles[cat][chosen];settings=mode==='browse'?{name:p[0],elo:p[1],style:cat==='style'?p[0]:'Balanced'}:{name:'Custom bot',elo:+$('elo').value,style:$('style').value,personality:$('personality').value};historyPaused=false;currentGameId=newGameId();lastSavedRevision=null;lastSavedSignature=null;saveConflict=false;$('gameOver').classList.add('hidden');game=initial();history=[];redoStates=[];gameStates=[];reviewEntries=[];$('analysis').classList.add('hidden');selected=-1;hintLevel=0;busy=false;$('setup').classList.add('hidden');$('game').classList.remove('hidden');$('opponent').textContent=watchMode?'Bot vs Bot · White '+$('whiteBotElo').value+' ('+$('whiteBotStyle').value+') / Black '+$('blackBotElo').value+' ('+$('blackBotStyle').value+')':`${settings.name} · ~${settings.elo}`;$('watchPause').classList.toggle('hidden',!watchMode);$('watchStep').classList.toggle('hidden',!watchMode);$('liveSpeedWrap').classList.toggle('hidden',!watchMode);$('liveWatchSpeed').value=$('watchSpeed').value;updateWatchButtons();$('coaching').classList.add('hidden');render();if(watchMode){if(uciReady)scheduleWatch();else{watchPaused=true;updateWatchButtons();$('status').textContent='Stockfish unavailable — cannot start Bot vs Bot. Return to setup and check engine status.'}}else if(playerSide==='b'){busy=true;setTimeout(botMove,450)}}; $('hint').onclick=coach;$('review').onclick=()=>startReview();$('dismissGameOver').onclick=()=>$('gameOver').classList.add('hidden');$('openResults').onclick=()=>{selectSidebar('review');$('analysis').classList.remove('hidden');if(!reviewReady&&!reviewWorker)startReview();$('analysis').scrollIntoView({behavior:'auto',block:'start'})};$('continueGame').onclick=()=>{if(importedSource)return;historyPaused=false;redoStates=[];if(watchMode){watchPaused=false;scheduleWatch()}else if(!result(game)&&game.turn!==playerSide){busy=true;botMove()}render()};$('hideLiveReview').checked=hideLiveReview;$('hideLiveReview').onchange=()=>{hideLiveReview=$('hideLiveReview').checked;localStorage.setItem('cc-hide-live-review',String(hideLiveReview));clearCoaching();if(hideLiveReview&&!result(game)){clearReview();$('analysis').classList.add('hidden')}render()};window.addEventListener('storage',e=>{if(e.key?.startsWith('cc-game-name:')&&appView==='saved')refreshSavedGames();if(e.key==='cc-stats'||e.key?.startsWith('cc-result:')){stats=loadStats();if(game)render()}});$('reviewPractice').onclick=()=>{const e=reviewEntries[reviewIndex];if(!e||!reviewReady){$('reviewDetails').textContent='Wait for Stockfish review to finish before practicing.';return;}if(e.loss<60){$('reviewDetails').textContent='This move is not classified as an inaccuracy or worse. Select a mistake, inaccuracy, or blunder to practice.';return;}beginStudy({...e,studyId:!importedSource&&!watchMode&&e.before.turn===playerSide?fen(e.before)+' '+uciMove(e.m):null});};$('closeReview').onclick=()=>{$('analysis').classList.add('hidden');clearReview();selectSidebar('coach')};$('reviewPrev').onclick=()=>{reviewIndex=Math.max(0,reviewIndex-1);showReviewPosition()};$('reviewNext').onclick=()=>{reviewIndex=Math.min(reviewEntries.length-1,reviewIndex+1);showReviewPosition()};$('exportPgn').onclick=exportGame;$('claimDraw').onclick=()=>{if(game&&!result(game)&&claimableDraw(game)){game={...game,claimedDraw:claimableDraw(game)};finish()}};$('undo').onclick=undoOne;$('redo').onclick=redoOne;$('new').onclick=()=>{clearCoaching();clearReview();$('promotion').classList.add('hidden');promote=null;uciEpoch++;clearAnimation();clearTimeout(watchTimer);watchMode=false;$('game').classList.add('hidden');$('setup').classList.remove('hidden');refreshSavedGames();game=null;updateAppLayout();reviewToken++;stopReviewWorker()};document.querySelectorAll('[data-promo]').forEach(b=>b.onclick=()=>{let m=promote?.find(x=>x.promo===b.dataset.promo);if(m)playerMove(m,promotionAnimate)});$('interrupt').onchange=()=>{if(!$('interrupt').checked)clearCoaching()};$('coordinates').checked=showCoordinates;$('coordinates').onchange=()=>{showCoordinates=$('coordinates').checked;localStorage.setItem('cc-coordinates',String(showCoordinates));$('board').classList.toggle('show-coordinates',showCoordinates);$('board').classList.toggle('flipped',gameBoardFlipped());$('reviewBoard').classList.toggle('show-coordinates',showCoordinates)};$('refreshSavedGames').onclick=refreshSavedGames;$('previewImportedPgn').onclick=previewPgnImport;$('saveImportedPgn').onclick=savePgnImport;$('pgnImportText').oninput=invalidatePgnImport;$('pgnImportFile').onchange=()=>void loadPgnFile();$('pgnImportSide').onchange=()=>invalidatePgnImport(false);$('savedGamesSearch').oninput=refreshSavedGames;$('saveGameCopy').onclick=()=>{currentGameId=newGameId();lastSavedRevision=null;lastSavedSignature=null;saveConflict=false;persistGame()};refreshSavedGames();$('versionBadge').textContent='v'+APP_VERSION;organizeInterface();installStudyPack();showProfiles();initUci();void initOfflineSupport();window.addEventListener('storage',event=>{if(event.key?.startsWith('cc-academy-concept:')){if(academyState)renderConceptLessonStatus(academyState);else renderConceptReview();}});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!academyState)renderConceptReview();});
 </script></body></html>
