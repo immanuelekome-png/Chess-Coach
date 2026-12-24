@@ -1,10 +1,10 @@
 {
   "name": "chess-coach-local-tests",
   "private": true,
-  "version": "3.0.0-rc.36",
+  "version": "3.0.0-rc.37",
   "description": "End-to-end local browser tests for Chess Coach",
   "scripts": {
-    "test": "node tests/run-tests.cjs",
+    "test": "node tests/run-tests.cjs && node tests/run-tests.cjs --desktop",
     "test:regression": "node tests/run-regressions.cjs",
     "test:core": "node tests/core-regressions.cjs",
     "test:practice": "node tests/practice-regressions.cjs",

@@ -1,6 +1,6 @@
 # Chess Coach
 
-Browser-local chess practice with bundled Stockfish 19 Lite, coaching, game review and interactive Academy lessons. The current application release is **3.0.0-rc.35**. Difficulty labels are approximate, not measured Elo ratings.
+Browser-local chess practice with bundled Stockfish 19 Lite, coaching, game review and interactive Academy lessons. The current application release is **3.0.0-rc.37**. Difficulty labels are approximate, not measured Elo ratings.
 
 Play at https://immanuelekome-png.github.io/Chess-Coach/ . See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md) and the release-specific `VALIDATION-v3-rc*.md` records for changes and verification limits.
 
@@ -23,7 +23,7 @@ On the published HTTPS site, Settings → Offline & app updates shows download r
 
 Run `npm run test:regression` for all **395 unique dependency-free checks** across thirty-one isolated suites. This command uses Node’s built-in modules and does not need `npm install`. Individual `test:core`, `test:academy`, `test:rules` and other scripts remain available. Fixture checks do not replace real browser interaction.
 
-`npm test` / `RUN-TESTS.cmd` is the older, separate Playwright smoke workflow and requires its dependencies. Recent releases used the supported cloud browser for actual desktop and phone-width interaction; they do not claim physical iPhone Safari, hardware sound or true simultaneous-tab coverage. Dates in the concept schedule are simulated in unit checks, not verified by waiting several days.
+`npm test` / `RUN-TESTS.cmd` runs Playwright in phone touch emulation and desktop mode. Reports are in test-results/phone and test-results/desktop. Recent releases used the supported cloud browser for actual desktop and phone-width interaction; they do not claim physical iPhone Safari, hardware sound or true simultaneous-tab coverage. Dates in the concept schedule are simulated in unit checks, not verified by waiting several days.
 
 Accuracy/classification labels are app-specific engine estimates and can vary with search depth and conditions. Revisit schedules are practice reminders, not measured skill estimates. Material-draw detection handles selected dead-material patterns rather than every possible blocked position.
 
@@ -70,7 +70,7 @@ Paired-match baseline: `npm run bench:matches` runs eight color-reversed games f
 
 Board tools is a collapsed panel under the playing board and in review. Right-drag draws an arrow only for a legal move by the side to move; right-click highlights a square. Knight arrows follow an L-shaped path. Shift uses green, Alt blue, and Ctrl red arrows/yellow squares. Default arrows are yellow and squares red. Repeat a mark to remove it; Move-mode left clicks clear marks. On phones, choose Arrows, tap a movable piece to see its legal destinations, then tap one of those destinations; choose Squares to highlight any square. Color and Clear marks controls are available without a keyboard. Marks are temporary and clear when the position changes.
 
-X flips the current board, Z toggles focus mode during play, Left/Right navigate moves and Up/Down jump to first/last. Shortcuts ignore text fields, selectors, Settings and export dialogs. Gesture/shortcut help stays inside Board tools.
+X flips the current board, Z toggles desktop focus mode during play, Left/Right navigate moves and Up/Down jump to first/last. Shortcuts ignore text fields, selectors, Settings and export dialogs. Gesture/shortcut help stays inside Board tools.
 
 Try moves opens a separate board from play or the current review position. Play either side, navigate, branch by returning to an earlier move, reset the line, choose promotions and explicitly analyze with Stockfish. Suggestion arrows can be hidden. Engine analysis remains off during independent or hidden-live-review play; live analysis requests are recorded as assistance. Trial moves never alter the actual game, saves, result record or review. Unsaved trial work is discarded when closed. Saved analysis lines can retain the full line, selected position and that position’s manual arrows/highlights.
 

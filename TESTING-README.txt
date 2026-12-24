@@ -4,8 +4,8 @@ CHESS COACH - ONE-CLICK WINDOWS BROWSER TESTS
 2. Extract the ZIP to a normal folder (do not run it inside the ZIP).
 3. Double-click RUN-TESTS.cmd inside the chess-coach folder.
 4. On first use, allow npm and Playwright to download Chromium.
-5. The app opens in a visible Chromium window. Do not click while tests run.
-6. Open test-results/report.html after the test finishes.
+5. Chromium runs in the background with phone touch emulation and desktop controls.
+6. Open report.html in test-results/phone and test-results/desktop.
 7. Send report.json and screenshots from test-results back to ChatGPT.
 
 The test runner automatically starts a local HTTP server and stops it afterwards.

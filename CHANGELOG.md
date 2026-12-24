@@ -1,3 +1,10 @@
+# 3.0.0-rc.37 — Board and control improvements
+
+- Keep the board visible in short landscape windows, stack portrait tablet panels and reserve space for phone navigation. Focus keeps review tools below the board.
+- Read mobile hints inline. Undo resets the hint sequence and exposes Continue game and Back to my turn where applicable.
+- Switch from king to knight or bishop, keep keyboard focus and announce piece names and colors.
+- Run the browser suite with phone touch and desktop mouse controls, including rotation and history checks.
+
 # 3.0.0-rc.36 — Mobile app layout
 
 - Added bottom navigation, horizontal bot selection, color buttons and a full-width Start game action on phones.
