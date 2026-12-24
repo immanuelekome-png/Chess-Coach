@@ -17,4 +17,19 @@ test('blocked rook lines and unpassed pawns do not receive false support claims'
 test('promotion teaching describes the new piece rather than an imaginary isolated pawn',()=>{run(`const promotionAudit=auditMove('7k/P7/8/8/8/8/8/7K w - - 0 1','a7a8q');`);assert.match(run('positionPlan(promotionAudit.before,promotionAudit.m,promotionAudit.after)'),/promoted to a queen on a8/);assert.doesNotMatch(run('positionPlan(promotionAudit.before,promotionAudit.m,promotionAudit.after)'),/is isolated/);});
 test('automatic material draws do not receive future positional plans',()=>{run(`const promotionDrawAudit=auditMove('7k/1P6/8/8/8/4B3/8/K1B5 w - - 0 1','b7b8b');`);assert.equal(run('positionPlan(promotionDrawAudit.before,promotionDrawAudit.m,promotionDrawAudit.after)'),'');assert.equal(run('learnerPlan(promotionDrawAudit.before,promotionDrawAudit.m,promotionDrawAudit.after,{skill:1000})'),'');});
 test('king activity without queens still accounts for enemy rooks',()=>{run(`const kingRookAudit=auditMove('r6k/8/8/8/8/8/4K3/8 w - - 0 1','e2d3');`);assert.match(run('positionPlan(kingRookAudit.before,kingRookAudit.m,kingRookAudit.after)'),/opponent still has a rook on a8/);assert.match(run('positionPlan(kingRookAudit.before,kingRookAudit.m,kingRookAudit.after)'),/avoiding rook checks/);});
+test('a rook on the seventh rank names only pawns it reaches and a back-rank king, for both colors',()=>{
+ run(`const seventhWhite=auditMove('6k1/p4ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1','d1d7'),seventhBlack=auditMove('3r2k1/5ppp/8/8/8/8/P4PPP/6K1 b - - 0 1','d8d2');`);
+ const white=run('positionPlan(seventhWhite.before,seventhWhite.m,seventhWhite.after)'),black=run('positionPlan(seventhBlack.before,seventhBlack.m,seventhBlack.after)');
+ assert.match(white,/The rook on d7 reached the seventh rank, attacking the pawns on a7 and f7 and keeping the king on g8 on its back rank\./);
+ assert.match(black,/The rook on d2 reached the second rank, attacking the pawns on a2 and f2 and keeping the king on g1 on its back rank\./);
+ for(const plan of [white,black]){assert.doesNotMatch(plan,/g7|g2|Look for an entry square/);assert.match(plan,/safe way back/);}
+ assert.doesNotMatch(white,/other rook/,'only one White rook is on the board');
+ run(`const twoRooks=auditMove('6k1/p4ppp/8/8/8/8/5PPP/R2R2K1 w - - 0 1','d1d7');`);
+ assert.match(run('positionPlan(twoRooks.before,twoRooks.m,twoRooks.after)'),/bringing your other rook to the same rank/);
+});
+test('a rook on the seventh rank with no pawn targets and a free king gets no seventh-rank claim',()=>{
+ run(`const emptySeventh=auditMove('8/8/8/8/4k3/8/8/R5K1 w - - 0 1','a1a7');`);
+ assert.equal(run(`rookSeventhRankFacts(emptySeventh.after,emptySeventh.m.t,'w')`),null);
+ assert.doesNotMatch(run('positionPlan(emptySeventh.before,emptySeventh.m,emptySeventh.after)'),/seventh rank,|back rank/);
+});
 console.log(`${count} coaching audit regressions passed`);

@@ -100,7 +100,8 @@ async function get(path){
  }finally{clearTimeout(timer)}
 }
 async function sync(file,automatic=false){
- if(busy||running||!db)return;
+ if(busy||running)return;
+ if(!db){if(!automatic)say('Still opening this device’s archive. Try again in a moment.');return}
  lock(true);let skipped=0,added=0;
  try{
  if(!file&&connector){const response=await fetch('/profile.json',{cache:'no-store'});if(!response.ok)throw Error('Open the Windows launcher again.');file=await response.blob();}
@@ -223,7 +224,7 @@ function paint(){
   if(seen.size===3)break;
  }
  if(history.length>=60)plan.append(text('small','Practice queue full. New positions are unscored until you remove a position in Academy.'));
- if(!seen.size)plan.append(text('p',scanned.length<list.length?'Run analysis to build drills from your games. Keep this screen open.':'No new drills due. Review a game below.'));
+ if(!seen.size)plan.append(text('p',list.some(g=>g.moves&&!g.scan)?'Run analysis to build drills from your games. Keep this screen open.':'No new drills due. Review a game below.'));
  const openings=new Map();for(const g of list){if(!openings.has(g.opening))openings.set(g.opening,[]);openings.get(g.opening).push(g)}
  const panel=el('pcOpenings');panel.replaceChildren();
  for(const [name,a] of [...openings].sort((a,b)=>b[1].length-a[1].length).slice(0,12))panel.append(button(name+' · '+record(a),()=>{el('pcQuery').value=name;el('pcTopic').value='';library()}));
@@ -481,6 +482,8 @@ el('pcClear').onclick=async()=>{
  try{await storeRows([],{},true);games=[];user='';checked=0;direct=false;el('pcUser').value='';el('pcCheck').textContent='';say('Disconnected.');refresh()}catch(e){fail(e)}
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{auto();autoScan()}});
+// Dependency-free Node regressions define this hook; browsers never do.
+if(typeof ccPersonalTestHook==='function')ccPersonalTestHook({validGame,lowClock,coachAnswer,sync,view:()=>({user,games,mode})});
 init().catch(e=>{lock(true);fail(e)});
 })();
 
