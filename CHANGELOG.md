@@ -1,3 +1,9 @@
+# 3.0.0-rc.41 — Personal coach checks and seventh-rank rooks
+
+- Today's practice no longer asks you to run analysis when the only unscanned games have no moves. Pressing Connect before the device archive opens now says to wait.
+- A rook that reaches the opponent's second rank names the pawns it reaches along that rank and a king still on its back rank, for both colors. A second rook is suggested only when one is on the board.
+- Added 16 dependency-free Personal coach regressions with synthetic games: game validation, coach-file import, clock parsing and Ask my coach answers. Added 2 rook coaching regressions.
+
 # 3.0.0-rc.40 — Personal coach
 
 - Connect public Chess.com archives or open a private coach file. Keep per-format history, engine scans, practice, game review and archive questions available on desktop and mobile.
