@@ -1,3 +1,8 @@
+# 3.0.0-rc.40 — Personal coach
+
+- Connect public Chess.com archives or open a private coach file. Keep per-format history, engine scans, practice, game review and archive questions available on desktop and mobile.
+- Added recovery from interrupted imports, a device check, a WebKit test target and browser tests using synthetic games.
+
 # 3.0.0-rc.39 — Personal practice and study packs
 
 - Combined the planned coaching and device transfer work into one release.

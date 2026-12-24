@@ -1,8 +1,18 @@
 # Chess Coach
 
-Browser-local chess practice with bundled Stockfish 19 Lite, coaching, game review and interactive Academy lessons. The current application release is **3.0.0-rc.39**. Difficulty labels are approximate, not measured Elo ratings.
+Browser-local chess practice with bundled Stockfish 19 Lite, coaching, game review and interactive Academy lessons. The current application release is **3.0.0-rc.40**. Difficulty labels are approximate, not measured Elo ratings.
 
 Play at https://immanuelekome-png.github.io/Chess-Coach/ . See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md) and the release-specific `VALIDATION-v3-rc*.md` records for changes and verification limits.
+
+## Personal coach on desktop and iPhone
+
+Open **Personal coach** from Play or Saved games. To install on iPhone, open this site in Safari and use Add to Home Screen, then set up the profile in the installed app. Browser and installed app storage can be separate. Use **Connect or update → Check this device** to verify archive storage and an actual Stockfish response.
+
+Enter a Chess.com username to retrieve public completed standard games. No credentials are requested. The app uses the public archive, which can lag behind the last game. It checks for new games about every 12 hours while open and online. Each downloaded month is saved separately. Use Refresh to check all months. If direct access is blocked, choose a full coach JSON file. Export coach file includes games and scans, is unencrypted and should stay private. Study packs separately transfer selected saved games, Academy progress and practice schedules.
+
+Select a format and use **Analyze newest first**. You can opt into automatic analysis while the coach is visible. Scans pause on close or when the page is hidden. Depth 8 is a screening pass. Use Review to check a game more deeply. Ask about openings, time, color, king safety, move ranges, practice or weekly changes. Answers are based on this archive. Clock patterns and small samples cannot establish causes. Only positions you choose for practice enter the local review schedule. Disconnect removes the archive on this device and retains separate saves and practice.
+
+The dashboard uses IndexedDB. There is no shared login or background cloud account. A fresh install needs a connection or file import. A public browser cannot reach the optional local model on another device.
 
 ## Personal practice and study packs
 

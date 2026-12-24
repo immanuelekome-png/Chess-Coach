@@ -1,0 +1,30 @@
+#pcOpen{display:block;width:100%;text-align:left;padding:13px 16px;border-radius:14px;background:linear-gradient(108deg,#352c4b,#241f32);border:1px solid #665487;color:#e2d6ff;margin:0 0 16px}
+#personalCoach{background:#17161d;color:#f3effa;max-height:92vh;max-height:92dvh;width:min(800px,96vw);border-radius:18px;border:1px solid #433952;padding:0;overflow:auto;overscroll-behavior:contain}
+#personalCoach::backdrop{background:#080810c9}
+#personalCoach header{display:flex;position:sticky;top:0;align-items:center;justify-content:space-between;background:#201e29;z-index:2;padding:14px 18px;margin:0;gap:8px}
+#personalCoach h2,#personalCoach h3{margin:3px 0;font-size:19px;overflow-wrap:anywhere}
+#pcBody{padding:14px 18px calc(18px + env(safe-area-inset-bottom));font-size:14px;overflow-wrap:anywhere}
+#personalCoach small{color:#c7b4fc;font-size:12px;letter-spacing:.03em}
+#personalCoach p{font-size:14px;color:#c8c3d4;margin:8px 0;line-height:1.5}
+#personalCoach details,#personalCoach section,#pcGames article{margin:12px 0;padding:14px;background:#25222f;border-radius:14px;border:1px solid #383444}
+#personalCoach summary{cursor:pointer;padding:5px}
+#personalCoach button,#personalCoach a{display:inline-block;min-height:44px;padding:11px 12px;background:#393448;border-radius:10px;border:0;color:#e7ddff;font-size:14px;margin:3px;width:auto;vertical-align:middle;text-decoration:none}
+#personalCoach button:hover{filter:brightness(1.16)}
+#personalCoach button[aria-pressed=true],#personalCoach #pcSync,#personalCoach #pcAnalyze,#pcPlan button{background:#beadff;color:#211731}
+#personalCoach input,#personalCoach select{width:100%;min-width:0;max-width:100%;font-size:16px;padding:10px;margin:4px 0;background:#16151c;border-radius:10px;color:#f6f1ff}
+#pcForm,.pcRow{display:flex;align-items:center;gap:6px}#pcForm input{flex:1}.pcRow{flex-wrap:wrap}
+#pcTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#personalCoach #pcTabs button{padding:8px 2px;margin:0}
+#personalCoach #pcScore{background:linear-gradient(115deg,#382e56,#272335)}#pcScore h3{font-size:26px}
+#personalCoach #pcPatterns button{width:100%;text-align:left;margin:3px 0;background:linear-gradient(90deg,#534477 var(--portion),#302b3c var(--portion))}
+#pcAskForm{display:flex;align-items:center;gap:6px;margin-top:8px}#pcAskForm input{flex:1}
+#pcPrompts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#personalCoach #pcPrompts button{margin:0;border-radius:22px;padding:10px 14px}
+#personalCoach #pcAskSend{background:#beadff;color:#211731}
+#pcAnswer:empty,#pcLocalNote:empty,#pcAnswer .pcRow:empty{display:none}
+#pcAnswer{margin-top:12px;padding:12px 14px;background:#1b1923;border:1px solid #433952;border-radius:10px}
+#pcAnswer h4{margin:0 0 6px;font-size:16px;color:#f3effa}#pcAnswer small{display:block;margin-top:8px}
+#pcLocal{margin-top:12px;padding-top:10px;border-top:1px solid #383444}#pcLocalNote{white-space:pre-line}
+#pcAutoLabel{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:#c8c3d4;cursor:pointer}#personalCoach #pcAuto{flex:none;width:20px;height:20px;margin:0;padding:0;accent-color:#beadff}
+#personalCoach :is(button,a,input,select,summary):focus-visible{outline:2px solid #beadff;outline-offset:2px}
+@media(max-width:759px){#pcPrompts{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;margin-inline:-14px;padding:4px 14px}#personalCoach #pcPrompts button{flex:none;white-space:nowrap}#pcAnswer .pcRow button{width:100%;margin:0;text-align:left}}
+#pcStatus:empty{display:none}#pcProgress{font-size:12px;color:#c3b9de}
+@media(min-width:720px){#pcGames{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pcGames small{grid-column:1/-1}#pcGames article{margin:0}}

@@ -1,11 +1,11 @@
 /* Chess Coach real-browser smoke/regression suite. Runs on Windows, macOS and Linux. */
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const root = path.resolve(__dirname, '..');
 const mobile = !process.argv.includes('--desktop');
-const reportDir = path.join(root, 'test-results',mobile?'phone':'desktop');
+const reportDir = path.join(root, 'test-results',process.argv.includes('--webkit')?'webkit':mobile?'phone':'desktop');
 fs.mkdirSync(reportDir, {recursive:true});
 const cases = [], errors = [];
 const server=require('./test-server.cjs')();
@@ -15,7 +15,7 @@ async function run(){
  try {
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const url='http://127.0.0.1:'+server.address().port+'/';
-  browser=await chromium.launch({headless:true,channel:process.env.CHESS_BROWSER||undefined});
+  browser=process.argv.includes('--webkit')?await webkit.launch():await chromium.launch({headless:true,channel:process.env.CHESS_BROWSER||undefined});
   const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},hasTouch:mobile,isMobile:mobile,serviceWorkers:'block'});
   page=await context.newPage();
   const press=selector=>mobile?page.tap(selector):page.click(selector);
