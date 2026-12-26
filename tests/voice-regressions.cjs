@@ -80,4 +80,12 @@ test('voiceReaction speaks one recorded line of the requested kind and ignores u
  loaded.api.voiceReaction('nonsense');await settle();assert.equal(log.played.length,1);release();
 });
 
+test('every collected coach line has a recorded clip listed in the manifest',()=>{
+ const lines=JSON.parse(fs.readFileSync(path.join(__dirname,'../tools/voice/lines.json'),'utf8'));
+ const listed=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'../voice/manifest.json'),'utf8')).ids);
+ const missing=lines.filter(l=>!listed.has(l.id)||!fs.existsSync(path.join(__dirname,'../voice',l.id+'.mp3')));
+ assert.equal(missing.length,0,missing.length+' of '+lines.length+' lines have no clip; run tools/voice/record.py');
+ for(const l of lines)assert.equal(ids(l.text),l.id,'collected id matches voiceId: '+l.text);
+});
+
 (async()=>{let count=0;for(const [name,fn] of tests){await fn();count++;console.log('PASS '+name)}console.log(count+' coach voice regressions passed');})().catch(e=>{console.error(e);process.exitCode=1});
