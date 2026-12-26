@@ -81,4 +81,11 @@ test('a drill reply after Back replaces the later moves instead of stacking them
  open(fool);play('e7e5');run('academyState.step--;renderLesson();drillAutoReply()');
  assert.equal(run('academyState.states.length'),2);
 });
+test('no explanation of a played move names the move that must come next',()=>run(`for(const [title,s,e] of Object.values(lessons).flat()){if(title===MIXED_PRACTICE_TITLE||title==='Review your mistake')continue;openLesson(title,s,e);const a=academyState;if(!a.line||a.pin||a.study||a.puzzle||a.drill||a.reviewPractice)continue;const notes=a.notes||academyMoveTeaching[title]||[];while(a.step<a.line.length&&academyState===a){if(a.step>0){const m=lessonMove(a.states[a.step],a.line[a.step]),nx=sanMove(a.states[a.step],m).replace(/[+#]/g,''),n=notes[a.step-1]||['',''];if((n[0]+' '+n[1]).includes(nx))throw Error(title+' note '+(a.step-1)+' names '+nx);}lessonAdvance(lessonMove(a.states[a.step],a.line[a.step]));}}`));
+test('the lesson summary, which can list the moves, waits until the end',()=>{
+ run(`openLesson('London System','White often uses d4, Bf4, e3, Nf3, c3 and Bd3.','')`);
+ assert.doesNotMatch(run(`$('lessonInstructions').textContent`),/Bf4/);
+ for(const u of run('academyState.line'))play(u);
+ assert.match(run(`$('lessonInstructions').textContent`),/Bf4/);
+});
 console.log(`${count} guided hint regressions passed`);
