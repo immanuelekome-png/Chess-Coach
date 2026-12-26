@@ -18,5 +18,12 @@ const test=async(name,fn)=>{await fn();count++;console.log('PASS '+name);};
  await test('cache quota errors do not block valid online responses',async()=>{quota=true;const r=await run(`servePage(new Request('${root}'))`);assert.equal(r.status,200);const cache=await caches.open(run('CACHE'));cache.map.delete(root+'icon.svg');const asset=await run(`serveAsset(new Request('${root}icon.svg'))`);assert.equal(asset.status,200);quota=false;await run('cacheAppFiles()');});
  await test('status messages report readiness and only an explicit message skips waiting',async()=>{let status;await event('message',{data:{type:'CACHE_STATUS'},ports:[{postMessage(x){status=x;}}]});assert.equal(status.ready,true);assert.equal(status.version,buildVersion);await event('message',{data:{type:'SKIP_WAITING'}});assert.equal(skips,1);await event('activate');assert.equal(claims,1);assert.ok(!maps.has('chess-coach-old'));});
  await test('uncached offline startup is explicit and unrelated requests are untouched',async()=>{maps.get(run('CACHE')).map.clear();down=true;const r=await run(`servePage(new Request('${root}'))`);assert.equal(r.status,503);assert.match(await r.text(),/not ready offline/);down=false;for(const request of [new Request('https://other.test/icon.png'),new Request(root+'unknown'),new Request(root+'status.html'),new Request(root+'build.json'),new Request(root,{method:'POST',body:'x'})]){let intercepted=false;handlers.fetch({request,respondWith(){intercepted=true;}});assert.equal(intercepted,false);}});
+ await test('coach voice clips are cached on first play, served offline and kept across releases',async()=>{
+  const clip=root+'voice/0123abcd.mp3';let routed;handlers.fetch({request:new Request(clip),respondWith(p){routed=p;}});assert.equal((await routed).status,200);
+  assert.ok(await (await caches.open(run('VOICE_CACHE'))).match(clip));assert.ok(!run('VOICE_CACHE').startsWith('chess-coach-'));
+  down=true;assert.equal((await run(`serveVoice(new Request('${clip}'))`)).status,200);
+  assert.equal((await run(`serveVoice(new Request('${root}voice/ffffffff.mp3'))`)).status,504);down=false;
+  await event('activate');assert.ok(maps.has(run('VOICE_CACHE')));
+ });
  console.log(`${count} offline worker regressions passed`);
 })().catch(e=>{console.error(e);process.exitCode=1});
