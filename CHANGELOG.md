@@ -1,3 +1,13 @@
+# 3.0.0-rc.42 — Coach voice
+
+- The coach talks. Academy lessons, puzzles and drills read each step aloud and react to your moves in a recorded, expressive voice: calm for explanations, excited for the right move, a groan for a mistake. A Replay coach button repeats the last line.
+- In games, the live coach adds short spoken reactions to Best moves, Mistakes and Blunders, and to a checkmate, win, loss or draw. The full analysis stays on screen as text.
+- Settings → Sound has a Coach voice switch (on by default). Clips download the first time they play and stay available offline; app updates keep them.
+- Mixed practice, Review your mistake and lab exercises stay text only: their wording changes each time.
+- Redrawing a lesson (for example tapping the board) does not restart the coach. Clips are served to the audio player in byte ranges from the offline cache, which phones need.
+- Leaving Academy stops the coach. Fixed-position lessons such as Pins speak every explanation step. Lines asked for before the clip list loads still play. HTML error pages are never stored as clips.
+- Added 14 voice regressions, 4 service-worker voice-cache regressions and phone/desktop browser checks (also on WebKit). Clips are made with tools/voice (see its README).
+
 # 3.0.0-rc.41 — Personal coach checks and seventh-rank rooks
 
 - Today's practice no longer asks you to run analysis when the only unscanned games have no moves. Pressing Connect before the device archive opens now says to wait.

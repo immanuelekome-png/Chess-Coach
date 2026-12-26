@@ -44,4 +44,6 @@ Personal coach rc.40 (personal.js, personal.css): public Chess.com archives or a
 
 Privacy: the repository is public. Never commit a real Chess.com username, games, coach files, study packs or screenshots of them. Use synthetic test data. Coach files and study packs are unencrypted.
 
+Coach voice rc.42 (voice.js, voice/, tools/voice/): pre-recorded clips play for the text shown in #lessonInstructions, #lessonExplanation and #lessonFeedback and for VOICE_REACTIONS in live coaching and game results. A clip's file name is the FNV-1a hash of the exact shown text, so changing any lesson wording silences that line until it is re-recorded: run node tools/voice/collect-lines.cjs, then tools/voice/record.py (see tools/voice/README.md); npm run test:voice fails while a line has no clip. The setting is cc-voice; clips are cached in coach-voice-1, which releases must not delete.
+
 Releases: sync the version in index.html APP_VERSION, sw.js BUILD and CACHE, package.json and build.json. Add a VALIDATION-v3-rcNN.md that records only what was actually run, and list what still needs a physical iPhone. WebKit emulation is not iPhone Safari.
