@@ -36,7 +36,7 @@ if(typeof document!=='undefined'){
  // The lesson panel is rebuilt after this script runs, so watch the page and match the three areas by id.
  // Read an area's parts as sentences, skipping the on-screen step counter.
  const spokenText=el=>[...el.childNodes].filter(n=>!n.classList?.contains('lesson-count')).map(n=>n.textContent.trim()).filter(Boolean).map((t,i,all)=>i<all.length-1&&!/[.!?:]$/.test(t)?t+'.':t).join(' ');
- const AREAS=['lessonInstructions','lessonExplanation','lessonFeedback'];let changed=new Set(),pending=false;const heard={};
+ const AREAS=['lessonInstructions','lessonExplanation','lessonFeedback','lessonHint'];let changed=new Set(),pending=false;const heard={};
  const flush=()=>{pending=false;const lines=[];
   // Redraws repeat the same text on every tap: speak an area only when its text is new.
   for(const id of AREAS){if(!changed.has(id))continue;const el=document.getElementById(id),text=el?spokenText(el):'';if(text&&text!==heard[id])lines.push(text);heard[id]=text;}

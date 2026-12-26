@@ -1,23 +1,8 @@
 [
  {
-  "id": "003f2aef",
-  "text": "Sequence complete — review the idea. The knight captured the queen. Before using a fork in a real game, verify that the move is legal and the opponent cannot answer the check while saving the other target.",
-  "kind": "praise"
- },
- {
-  "id": "012406b6",
-  "text": "Good try! This exercise is teaching Ruy Lopez — Pressure. Look for e7 → e5.",
-  "kind": "hint"
- },
- {
   "id": "012ada28",
   "text": "Move 8 of 9 complete. White to move.",
   "kind": "explain"
- },
- {
-  "id": "012f3053",
-  "text": "Good try! This exercise is teaching Forks. Look for c2 → e3.",
-  "kind": "hint"
  },
  {
   "id": "01b8e01a",
@@ -25,19 +10,14 @@
   "kind": "explain"
  },
  {
-  "id": "028a4d1d",
-  "text": "Good try! This exercise is teaching Opening traps. Look for d8 → h4.",
-  "kind": "hint"
+  "id": "028edab6",
+  "text": "Tap a piece, then a highlighted square. You can also tap Show move.",
+  "kind": "explain"
  },
  {
-  "id": "02bbe2dc",
-  "text": "Good try! This exercise is teaching Italian Game — Plans. Look for g8 → f6.",
+  "id": "02b34416",
+  "text": "Hint: Establish a rival pawn.",
   "kind": "hint"
- },
- {
-  "id": "031c0d56",
-  "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. Coordinate pieces to take away all king escape squares before delivering the final check.",
-  "kind": "praise"
  },
  {
   "id": "03c046b8",
@@ -50,24 +30,14 @@
   "kind": "explain"
  },
  {
-  "id": "0450c6a6",
-  "text": "Good try! This exercise is teaching French Defence — Pawn chain. Look for e2 → e4.",
+  "id": "04cb5948",
+  "text": "Hint: A forcing knight fork.",
   "kind": "hint"
  },
  {
   "id": "05cbcc13",
   "text": "Positional reply lab · 0 / 2 example replies explored",
   "kind": "explain"
- },
- {
-  "id": "05d58632",
-  "text": "Good try! This exercise is teaching Caro-Kann — Structure. Look for d5 → e4.",
-  "kind": "hint"
- },
- {
-  "id": "05d8570f",
-  "text": "Good try! This exercise is teaching Caro-Kann — Structure. Look for c3 → e4.",
-  "kind": "hint"
  },
  {
   "id": "05f216e4",
@@ -85,13 +55,8 @@
   "kind": "explain"
  },
  {
-  "id": "06942cf0",
-  "text": "Sequence complete — review the idea. In a skewer the front valuable piece moves and exposes the piece behind. In an absolute pin, moving the front piece would expose its own king and is illegal.",
-  "kind": "praise"
- },
- {
-  "id": "07bd73f6",
-  "text": "Good try! This exercise is teaching King’s Indian — Dynamic centre. Look for g8 → f6.",
+  "id": "07dfdffe",
+  "text": "Hint: Open the queen's route.",
   "kind": "hint"
  },
  {
@@ -100,19 +65,24 @@
   "kind": "explain"
  },
  {
+  "id": "0808deea",
+  "text": "Hint: Pressure central squares.",
+  "kind": "hint"
+ },
+ {
   "id": "087c3992",
   "text": "Count the remaining moves. The pawn on d6 is two moves from promotion. Black’s king move is a demonstration reply, not a claim of best defense.",
   "kind": "explain"
  },
  {
-  "id": "09cb97e9",
-  "text": "Good try! This exercise is teaching Italian Game — Plans. Look for e7 → e5.",
-  "kind": "hint"
- },
- {
   "id": "09e4c487",
   "text": "Move 6 of 8 complete. White to move.",
   "kind": "explain"
+ },
+ {
+  "id": "0a2fcce6",
+  "text": "Hint: Open the centre.",
+  "kind": "hint"
  },
  {
   "id": "0a411b97",
@@ -125,24 +95,14 @@
   "kind": "explain"
  },
  {
-  "id": "0cc4be4b",
-  "text": "Good try! This exercise is teaching London System. Look for e2 → e3.",
-  "kind": "hint"
+  "id": "0c35c8d0",
+  "text": "In a skewer the front valuable piece moves and exposes the piece behind. In an absolute pin, moving the front piece would expose its own king and is illegal.",
+  "kind": "explain"
  },
  {
   "id": "0ded3cac",
   "text": "Select a piece and destination. Any legal move achieving the objective counts; some puzzles have more than one solution.",
   "kind": "explain"
- },
- {
-  "id": "0eaab306",
-  "text": "Good try! This exercise is teaching Scandinavian — Early queen. Look for b1 → c3.",
-  "kind": "hint"
- },
- {
-  "id": "0ecca52c",
-  "text": "Good try! This exercise is teaching Skewers. Look for c6 → d6.",
-  "kind": "hint"
  },
  {
   "id": "0fb1e073",
@@ -155,8 +115,8 @@
   "kind": "explain"
  },
  {
-  "id": "11efd7eb",
-  "text": "Good try! This exercise is teaching Passed pawns. Look for d6 → d7.",
+  "id": "10fe1d72",
+  "text": "Hint: Defend e5.",
   "kind": "hint"
  },
  {
@@ -165,29 +125,14 @@
   "kind": "explain"
  },
  {
-  "id": "12727cfd",
-  "text": "Good try! This exercise is teaching Italian Game — Plans. Look for f8 → c5.",
-  "kind": "hint"
- },
- {
   "id": "127be4db",
   "text": "When to look for pins. Look for a king or queen lined up behind another piece on a diagonal, rank, or file. Place a bishop, rook, or queen on the same line. Check that no other pieces block the attack.",
   "kind": "hint"
  },
  {
-  "id": "127c13f3",
-  "text": "Good try! This exercise is teaching Mating nets. Look for e2 → e4.",
+  "id": "12932a83",
+  "text": "Hint: Creates a mating target.",
   "kind": "hint"
- },
- {
-  "id": "12c25ef6",
-  "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. Challenge d5 with c4 and learn why central pawn tension matters.",
-  "kind": "praise"
- },
- {
-  "id": "12cfc4ce",
-  "text": "1. d4 — Establish a central foothold. White claims e5 and c5 and opens the c1 bishop's diagonal. Unlike e4 openings, the d-pawn often supports a slower, solid structure. Watch for Black's ...Nf6 and ...d5.",
-  "kind": "explain"
  },
  {
   "id": "130be845",
@@ -210,19 +155,9 @@
   "kind": "reaction"
  },
  {
-  "id": "15aab428",
-  "text": "Good try! This exercise is teaching Scandinavian — Early queen. Look for d5 → a5.",
-  "kind": "hint"
- },
- {
   "id": "15e1deda",
   "text": "Your king restricts the black king. Use your rook to finish.",
   "kind": "explain"
- },
- {
-  "id": "1635d102",
-  "text": "Good try! This exercise is teaching Caro-Kann — Structure. Look for e2 → e4.",
-  "kind": "hint"
  },
  {
   "id": "17281cac",
@@ -230,19 +165,9 @@
   "kind": "wrong"
  },
  {
-  "id": "17dd98f8",
-  "text": "Good try! This exercise is teaching Opening traps. Look for f2 → f3.",
-  "kind": "hint"
- },
- {
   "id": "187e0673",
   "text": "Challenge complete: Capture the undefended rook.",
   "kind": "praise"
- },
- {
-  "id": "196dd6a4",
-  "text": "Good try! This exercise is teaching King activity. Look for g8 → f8.",
-  "kind": "hint"
  },
  {
   "id": "1a0c78c4",
@@ -255,11 +180,6 @@
   "kind": "explain"
  },
  {
-  "id": "1ae2b042",
-  "text": "Good try! This exercise is teaching Passed pawns. Look for g8 → h7.",
-  "kind": "hint"
- },
- {
   "id": "1b850027",
   "text": "Move 5 — White builds. Protect e4 and develop.",
   "kind": "explain"
@@ -268,26 +188,6 @@
   "id": "1bdf6806",
   "text": "White has occupied the open d-file. Which legal rook reply might Black choose? Explore both to compare your plans.",
   "kind": "explain"
- },
- {
-  "id": "1d565f71",
-  "text": "Good try! This exercise is teaching Forks. Look for e1 → d1.",
-  "kind": "hint"
- },
- {
-  "id": "1d64e3c7",
-  "text": "Good try! This exercise is teaching Passed pawns. Look for d7 → d8.",
-  "kind": "hint"
- },
- {
-  "id": "1e2cfa99",
-  "text": "Good try! This exercise is teaching Caro-Kann — Structure. Look for b1 → c3.",
-  "kind": "hint"
- },
- {
-  "id": "1f470d3d",
-  "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. Black supports ...d5 with ...c6 and aims for a solid pawn structure.",
-  "kind": "praise"
  },
  {
   "id": "1fa2dae8",
@@ -310,9 +210,9 @@
   "kind": "explain"
  },
  {
-  "id": "22f32b75",
-  "text": "Find the checkmate. The queen attacks the exposed king on e1.",
-  "kind": "explain"
+  "id": "23481824",
+  "text": "Hint: Invite asymmetry.",
+  "kind": "hint"
  },
  {
   "id": "2418fd56",
@@ -335,19 +235,14 @@
   "kind": "hint"
  },
  {
+  "id": "253ff297",
+  "text": "Hint: Normal counterplay.",
+  "kind": "hint"
+ },
+ {
   "id": "254b4813",
   "text": "Move 7 of 9 complete. Black to move.",
   "kind": "explain"
- },
- {
-  "id": "25bff55d",
-  "text": "Good try! This exercise is teaching King’s Indian — Dynamic centre. Look for c2 → c4.",
-  "kind": "hint"
- },
- {
-  "id": "25df90d3",
-  "text": "Good try! This exercise is teaching Scandinavian — Early queen. Look for d2 → d4.",
-  "kind": "hint"
  },
  {
   "id": "26ddb9b5",
@@ -355,24 +250,19 @@
   "kind": "explain"
  },
  {
-  "id": "27ddf437",
-  "text": "Sequence complete — review the idea. A passed pawn needs a clear route and enough support or time. A pawn majority alone does not mean a passed pawn already exists.",
-  "kind": "praise"
- },
- {
-  "id": "28fb4653",
-  "text": "Good try! This exercise is teaching Skewers. Look for e2 → b5.",
-  "kind": "hint"
- },
- {
-  "id": "29f07052",
-  "text": "Good try! This exercise is teaching London System. Look for d2 → d4.",
+  "id": "278f2e25",
+  "text": "Hint: Put a pawn in the centre.",
   "kind": "hint"
  },
  {
   "id": "2a784004",
   "text": "Challenge complete: Promote to a knight with check.",
   "kind": "praise"
+ },
+ {
+  "id": "2c2bd6e5",
+  "text": "Hint: Add a second attacker.",
+  "kind": "hint"
  },
  {
   "id": "2ca73ba0",
@@ -395,14 +285,14 @@
   "kind": "explain"
  },
  {
-  "id": "2dbccca9",
-  "text": "Good try! This exercise is teaching English Opening — Flexible centre. Look for d7 → d5.",
-  "kind": "hint"
- },
- {
   "id": "30554096",
   "text": "A pawn with no enemy pawns ahead on its own or adjacent files can become a promotion threat. Support passed pawns from behind with a rook when possible.",
   "kind": "explain"
+ },
+ {
+  "id": "315bf2c6",
+  "text": "Hint: Add a second attacker to the weak square next to Black’s king.",
+  "kind": "hint"
  },
  {
   "id": "32bac7cb",
@@ -423,16 +313,6 @@
   "id": "36562472",
   "text": "A draw. Hard fought on both sides.",
   "kind": "reaction"
- },
- {
-  "id": "36585776",
-  "text": "Good try! This exercise is teaching Italian Game — Plans. Look for b8 → c6.",
-  "kind": "hint"
- },
- {
-  "id": "37fc7e55",
-  "text": "Good try! This exercise is teaching Mating nets. Look for h5 → f7.",
-  "kind": "hint"
  },
  {
   "id": "385a1d29",
@@ -460,16 +340,6 @@
   "kind": "praise"
  },
  {
-  "id": "3b523d8a",
-  "text": "Find the checkmate on f7. Accurate defense would prevent this trap.",
-  "kind": "explain"
- },
- {
-  "id": "3bb842f4",
-  "text": "Good try! This exercise is teaching Queen’s Gambit — Centre. Look for d7 → d5.",
-  "kind": "hint"
- },
- {
   "id": "3c80b823",
   "text": "1. d4 — Put a pawn in the centre. This pawn may become the head of a supporting chain. Pawns cannot retreat, so each pawn advance creates lasting strong and weak squares.",
   "kind": "explain"
@@ -490,8 +360,8 @@
   "kind": "explain"
  },
  {
-  "id": "3cf34083",
-  "text": "Good try! This exercise is teaching Open files. Look for a8 → d8.",
+  "id": "3cdc87cd",
+  "text": "Hint: Keep the promotion route clear.",
   "kind": "hint"
  },
  {
@@ -500,24 +370,19 @@
   "kind": "explain"
  },
  {
-  "id": "3ec84352",
-  "text": "Good try! This exercise is teaching Sicilian Defense. Look for g1 → f3.",
+  "id": "3dfaba1f",
+  "text": "Hint: Occupy the centre.",
   "kind": "hint"
  },
  {
-  "id": "3f0d1655",
-  "text": "Good try! This exercise is teaching French Defence — Pawn chain. Look for b1 → c3.",
+  "id": "3f3fef42",
+  "text": "Hint: White builds.",
   "kind": "hint"
  },
  {
   "id": "3f757527",
   "text": "Your task: Promote to queen. Think before moving.",
   "kind": "explain"
- },
- {
-  "id": "40467867",
-  "text": "Sequence complete — review the idea. White has outflanked Black and controls e6. Compare whose turn it is before relying on opposition. With pawns on the board, pawn moves can change the move order; opposition alone does not guarantee a win.",
-  "kind": "praise"
  },
  {
   "id": "4092d7dc",
@@ -560,11 +425,6 @@
   "kind": "explain"
  },
  {
-  "id": "452a02d3",
-  "text": "Good try! This exercise is teaching English Opening — Flexible centre. Look for e7 → e5.",
-  "kind": "hint"
- },
- {
   "id": "4543a733",
   "text": "Step 4 of 4. The position stays fixed so you can study it.",
   "kind": "explain"
@@ -580,18 +440,28 @@
   "kind": "explain"
  },
  {
+  "id": "4633384e",
+  "text": "...Qh4# — the queen attacks the exposed king on e1. Nothing can block, capture or escape.",
+  "kind": "explain"
+ },
+ {
   "id": "463757fb",
   "text": "A real king-and-queen endgame position. Coordinate your pieces to finish the game.",
   "kind": "explain"
  },
  {
-  "id": "4709f96e",
-  "text": "Good try! This exercise is teaching Italian Game — Plans. Look for g1 → f3.",
+  "id": "4712c9d6",
+  "text": "Move 1 of 2 complete. Black to move.",
+  "kind": "explain"
+ },
+ {
+  "id": "47180980",
+  "text": "Hint: Defend while developing.",
   "kind": "hint"
  },
  {
-  "id": "4712c9d6",
-  "text": "Move 1 of 2 complete. Black to move.",
+  "id": "473d2ed7",
+  "text": "Qxf7# — checkmate. Accurate defense would prevent this trap.",
   "kind": "explain"
  },
  {
@@ -605,6 +475,11 @@
   "kind": "explain"
  },
  {
+  "id": "48f1d16d",
+  "text": "Your move. Find the first move of this lesson. Use the hint below, or tap Show move.",
+  "kind": "hint"
+ },
+ {
   "id": "496e773c",
   "text": "Oh, I like that a lot!",
   "kind": "reaction"
@@ -615,19 +490,19 @@
   "kind": "hint"
  },
  {
-  "id": "4a3c54e2",
-  "text": "Good try! This exercise is teaching English Opening — Flexible centre. Look for b1 → c3.",
-  "kind": "hint"
- },
- {
-  "id": "4a4a9429",
-  "text": "Good try! This exercise is teaching Pawn chains. Look for d7 → d5.",
-  "kind": "hint"
- },
- {
   "id": "4a68545e",
   "text": "Move 3 — White builds. Challenge d5 with a flank pawn.",
   "kind": "explain"
+ },
+ {
+  "id": "4a7bbd42",
+  "text": "Hint: Convert the pawn.",
+  "kind": "hint"
+ },
+ {
+  "id": "4a962fda",
+  "text": "Hint: Keep e5 under control.",
+  "kind": "hint"
  },
  {
   "id": "4ac95385",
@@ -650,14 +525,9 @@
   "kind": "explain"
  },
  {
-  "id": "4ef114da",
-  "text": "Good try! This exercise is teaching Caro-Kann — Structure. Look for d7 → d5.",
+  "id": "4f5aad29",
+  "text": "Hint: Black responds.",
   "kind": "hint"
- },
- {
-  "id": "4f92a414",
-  "text": "Play Black and recognize a mating pattern after a careless pawn move. The opponent deliberately makes a mistake; learn the warning signs.",
-  "kind": "explain"
  },
  {
   "id": "4fc45006",
@@ -665,29 +535,24 @@
   "kind": "explain"
  },
  {
-  "id": "5000e33b",
-  "text": "Sequence complete — review the idea. The knight on e5 is supported by d4 and cannot be attacked by any remaining black pawn. Black may still exchange or challenge it with pieces in a fuller position. An outpost is useful when it influences meaningful targets.",
-  "kind": "praise"
- },
- {
   "id": "50c2221b",
   "text": "Tap any of the four central squares.",
   "kind": "explain"
  },
  {
-  "id": "52cdc818",
-  "text": "Sequence complete — review the idea. The king on d4 is closer to the pawns than it was on e2. King activity helps support passed pawns and attack weak pawns; it is not permission to walk into check.",
-  "kind": "praise"
- },
- {
-  "id": "530499cf",
-  "text": "Tap a piece, then a highlighted square. You can also use Show next move.",
+  "id": "52f25c7b",
+  "text": "...e5 opens the queen’s diagonal toward White’s king.",
   "kind": "explain"
  },
  {
   "id": "5347208d",
   "text": "Black plays ...Nf6?, attacking the queen but missing the mating threat.",
   "kind": "explain"
+ },
+ {
+  "id": "53aa060f",
+  "text": "Hint: Identify the passed pawn.",
+  "kind": "hint"
  },
  {
   "id": "53bb2aba",
@@ -700,14 +565,14 @@
   "kind": "explain"
  },
  {
+  "id": "54a07b06",
+  "text": "Hint: Prepare the central break.",
+  "kind": "hint"
+ },
+ {
   "id": "54ad5325",
   "text": "Move 6 — Black responds. Black develops and contests e4.",
   "kind": "explain"
- },
- {
-  "id": "54c26a4e",
-  "text": "Good try! This exercise is teaching Pawn chains. Look for g8 → f6.",
-  "kind": "hint"
  },
  {
   "id": "550603c3",
@@ -720,9 +585,9 @@
   "kind": "explain"
  },
  {
-  "id": "570140db",
-  "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. White often uses d4, Bf4, e3, Nf3, c3 and Bd3. The structure is sturdy but you still must react to Black’s threats.",
-  "kind": "praise"
+  "id": "56c22ba4",
+  "text": "Hint: Develop before e3.",
+  "kind": "hint"
  },
  {
   "id": "574274d9",
@@ -745,24 +610,19 @@
   "kind": "explain"
  },
  {
-  "id": "5b53b3b1",
-  "text": "Good try! This exercise is teaching King activity. Look for e2 → d3.",
+  "id": "5a805571",
+  "text": "Not quite. That move is legal, but it is not the lesson move. Use the hint, or tap Show move.",
+  "kind": "wrong"
+ },
+ {
+  "id": "5ab3f50f",
+  "text": "Hint: Find a supported square.",
   "kind": "hint"
  },
  {
-  "id": "5bf2f694",
-  "text": "Good try! This exercise is teaching Scandinavian — Early queen. Look for d8 → d5.",
-  "kind": "hint"
- },
- {
-  "id": "5c2ae5c1",
-  "text": "Good try! This exercise is teaching Open files. Look for a1 → d1.",
-  "kind": "hint"
- },
- {
-  "id": "5d11440c",
-  "text": "Good try! This exercise is teaching King activity. Look for d3 → d4.",
-  "kind": "hint"
+  "id": "5b98b156",
+  "text": "Not quite. That move is legal, but it is not the drill move. Use the hint, or tap Show move.",
+  "kind": "wrong"
  },
  {
   "id": "5e55adcf",
@@ -770,38 +630,13 @@
   "kind": "explain"
  },
  {
-  "id": "5e65b9c9",
-  "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. Fight for the center with pawns, develop knights and bishops, castle early, and avoid moving the same piece repeatedly without a reason.",
-  "kind": "praise"
- },
- {
-  "id": "5fb4f8fe",
-  "text": "Good try! This exercise is teaching Ruy Lopez — Pressure. Look for b5 → a4.",
+  "id": "5e8b56ad",
+  "text": "Hint: Meet the centre.",
   "kind": "hint"
  },
  {
-  "id": "603eb977",
-  "text": "Good try! This exercise is teaching Pawn chains. Look for d2 → d4.",
-  "kind": "hint"
- },
- {
-  "id": "60b3f519",
-  "text": "Good try! This exercise is teaching Skewers. Look for b5 → d7.",
-  "kind": "hint"
- },
- {
-  "id": "634ef1cf",
-  "text": "Good try! This exercise is teaching Opening traps. Look for e7 → e5.",
-  "kind": "hint"
- },
- {
-  "id": "63ced7e9",
-  "text": "Good try! This exercise is teaching King’s Indian — Dynamic centre. Look for e2 → e4.",
-  "kind": "hint"
- },
- {
-  "id": "6418624d",
-  "text": "Good try! This exercise is teaching Scandinavian — Early queen. Look for e2 → e4.",
+  "id": "61d783a5",
+  "text": "Hint: The Italian Game.",
   "kind": "hint"
  },
  {
@@ -815,18 +650,23 @@
   "kind": "explain"
  },
  {
-  "id": "66c0890c",
-  "text": "Good try! This exercise is teaching Opening principles. Look for f1 → c4.",
-  "kind": "hint"
- },
- {
   "id": "676bd0c9",
   "text": "Move 2 — Black responds. Black establishes an e5 pawn centre.",
   "kind": "explain"
  },
  {
-  "id": "6a208c59",
-  "text": "Good try! This exercise is teaching French Defence — Pawn chain. Look for g8 → f6.",
+  "id": "68a185be",
+  "text": "Hint: Expect a contest.",
+  "kind": "hint"
+ },
+ {
+  "id": "69615c18",
+  "text": "1. d4 — Establish a central foothold. White claims e5 and c5 and opens the c1 bishop's diagonal. Unlike e4 openings, the d-pawn often supports a slower, solid structure. Watch how Black claims the centre.",
+  "kind": "explain"
+ },
+ {
+  "id": "69d98d10",
+  "text": "Hint: Look for two targets.",
   "kind": "hint"
  },
  {
@@ -845,14 +685,24 @@
   "kind": "explain"
  },
  {
+  "id": "6ea868ef",
+  "text": "Finish the two-move mating pattern · Your side: Black. Opponent replies are scripted examples.",
+  "kind": "explain"
+ },
+ {
   "id": "7001f7cc",
   "text": "Move 7 — White builds. Exchange to challenge Black’s central pawn.",
   "kind": "explain"
  },
  {
-  "id": "73522e25",
-  "text": "That move is legal, but this guided combination needs another move. Look for the forcing idea described above.",
-  "kind": "wrong"
+  "id": "702c324e",
+  "text": "Bc4 aims the bishop at f7, adding a second attacker beside the queen.",
+  "kind": "explain"
+ },
+ {
+  "id": "71f20b23",
+  "text": "Hint: Open a line for your queen.",
+  "kind": "hint"
  },
  {
   "id": "7383b07a",
@@ -870,11 +720,6 @@
   "kind": "explain"
  },
  {
-  "id": "7464303a",
-  "text": "Good try! This exercise is teaching King’s Indian — Dynamic centre. Look for b1 → c3.",
-  "kind": "hint"
- },
- {
   "id": "74adcc8e",
   "text": "Move 7 — White builds. Gain space but give Black a target at d4 via ...c5.",
   "kind": "explain"
@@ -883,11 +728,6 @@
   "id": "75385f93",
   "text": "Move 5 of 7 complete. Black to move.",
   "kind": "explain"
- },
- {
-  "id": "754b1af5",
-  "text": "Good try! This exercise is teaching Opening principles. Look for b8 → c6.",
-  "kind": "hint"
  },
  {
   "id": "756c6a74",
@@ -905,29 +745,29 @@
   "kind": "praise"
  },
  {
+  "id": "76d821d7",
+  "text": "Your move. Use the hint below, or tap Show move.",
+  "kind": "hint"
+ },
+ {
   "id": "76ff9e62",
   "text": "1. e4 — Open queen and bishop diagonals. Fast attacks often target f7 or f2, which initially have only the king as defender.",
   "kind": "explain"
  },
  {
-  "id": "773031c0",
-  "text": "Good try! This exercise is teaching Ruy Lopez — Pressure. Look for e2 → e4.",
-  "kind": "hint"
- },
- {
-  "id": "78948ca8",
-  "text": "Good try! This exercise is teaching London System. Look for d7 → d5.",
-  "kind": "hint"
- },
- {
-  "id": "79d7f0cf",
-  "text": "Good try! This exercise is teaching King’s Indian — Dynamic centre. Look for d2 → d4.",
+  "id": "79962358",
+  "text": "Hint: Overlook the mating threat.",
   "kind": "hint"
  },
  {
   "id": "79eec8aa",
   "text": "Move 4 — Black responds. Protect e5 by developing a knight.",
   "kind": "explain"
+ },
+ {
+  "id": "7a0235f2",
+  "text": "Hint: Count the remaining moves.",
+  "kind": "hint"
  },
  {
   "id": "7adaebb9",
@@ -965,24 +805,19 @@
   "kind": "reaction"
  },
  {
-  "id": "7e2a31fc",
-  "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. Use Bb5 to question the defender of e5; play for long-term central control.",
-  "kind": "praise"
- },
- {
   "id": "7e4cc5fa",
   "text": "Move 1 — White builds. Control d5 from the flank.",
+  "kind": "explain"
+ },
+ {
+  "id": "7ed1b351",
+  "text": "Finish the two-move mating pattern · Your side: White. Opponent replies are scripted examples.",
   "kind": "explain"
  },
  {
   "id": "7ef2a0a4",
   "text": "Move 1 of 8 complete. Black to move.",
   "kind": "explain"
- },
- {
-  "id": "7fc69313",
-  "text": "Good try! This exercise is teaching French Defence — Pawn chain. Look for e7 → e6.",
-  "kind": "hint"
  },
  {
   "id": "7ff68791",
@@ -992,6 +827,11 @@
  {
   "id": "80219311",
   "text": "Objective achieved! The knight on g8 checks the king on f6. A queen, rook or bishop on g8 would not give this check.",
+  "kind": "explain"
+ },
+ {
+  "id": "802ed7cf",
+  "text": "The knight captured the queen. Before using a fork in a real game, verify that the move is legal and the opponent cannot answer the check while saving the other target.",
   "kind": "explain"
  },
  {
@@ -1005,24 +845,19 @@
   "kind": "explain"
  },
  {
-  "id": "8240518a",
-  "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. Understand the tension between e4 and d5, and the ...c5 pawn break.",
-  "kind": "praise"
- },
- {
   "id": "83226131",
   "text": "Move 7 — White builds. White builds a broad pawn centre.",
   "kind": "explain"
  },
  {
-  "id": "834fdb5b",
-  "text": "Good try! This exercise is teaching Queen’s Gambit — Centre. Look for b1 → c3.",
+  "id": "842dd30b",
+  "text": "Hint: Look for a check White cannot answer.",
   "kind": "hint"
  },
  {
-  "id": "854419bd",
-  "text": "Good try! This exercise is teaching Scandinavian — Early queen. Look for d7 → d5.",
-  "kind": "hint"
+  "id": "85c0b46d",
+  "text": "1... e5 — Challenge White's centre. Black mirrors White's central claim, controlling d4 and f4. Both sides can now develop naturally. The central pawns also create tactical targets: the e5 pawn will soon need defending.",
+  "kind": "explain"
  },
  {
   "id": "87338861",
@@ -1035,6 +870,16 @@
   "kind": "explain"
  },
  {
+  "id": "88fe25e2",
+  "text": "Hint: Black must yield the opposition.",
+  "kind": "hint"
+ },
+ {
+  "id": "8a163ec3",
+  "text": "Hint: Recognize an open file.",
+  "kind": "hint"
+ },
+ {
   "id": "8b5d7838",
   "text": "Move 6 of 7 complete. White to move.",
   "kind": "explain"
@@ -1045,8 +890,13 @@
   "kind": "explain"
  },
  {
-  "id": "8bc0a327",
-  "text": "Good try! This exercise is teaching Italian Game — Plans. Look for e2 → e4.",
+  "id": "8ba6a105",
+  "text": "Hint: Support the centre.",
+  "kind": "hint"
+ },
+ {
+  "id": "8c8b906b",
+  "text": "Hint: Challenge White's centre.",
   "kind": "hint"
  },
  {
@@ -1075,24 +925,14 @@
   "kind": "explain"
  },
  {
-  "id": "8ec11fd1",
-  "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. Develop quickly, castle, and prepare c3 followed by d4.",
-  "kind": "praise"
- },
- {
-  "id": "8f59ea96",
-  "text": "Good try! This exercise is teaching Queen’s Gambit — Centre. Look for d2 → d4.",
-  "kind": "hint"
- },
- {
-  "id": "8f85ac91",
-  "text": "Good try! This exercise is teaching Ruy Lopez — Pressure. Look for a7 → a6.",
-  "kind": "hint"
- },
- {
   "id": "8fbb20fd",
   "text": "Use Bb5 to question the defender of e5; play for long-term central control. The bishop on b5 attacks the knight defending e5.",
   "kind": "explain"
+ },
+ {
+  "id": "91e0faee",
+  "text": "The rooks now face each other on d1 and d8. Compare exchanges, entry squares and king safety before deciding whether to trade or double rooks.",
+  "kind": "hint"
  },
  {
   "id": "927d4de5",
@@ -1107,11 +947,6 @@
  {
   "id": "93cc8a78",
   "text": "Move 6 — Black responds. Bishop pressures the long diagonal.",
-  "kind": "explain"
- },
- {
-  "id": "941da5ec",
-  "text": "Play ...e5 to open the queen’s diagonal.",
   "kind": "explain"
  },
  {
@@ -1135,18 +970,23 @@
   "kind": "explain"
  },
  {
+  "id": "97761b8d",
+  "text": "Hint: Bring the king into the game.",
+  "kind": "hint"
+ },
+ {
   "id": "97bd93cb",
   "text": "2... Nf6 — Normal counterplay. Black develops toward the centre and prepares ...e6 or ...c5. White should not ignore threats just to complete a memorized London setup.",
   "kind": "praise"
  },
  {
-  "id": "97f68d1e",
-  "text": "Good try! This exercise is teaching Opposition. Look for e6 → d6.",
-  "kind": "hint"
- },
- {
   "id": "98129787",
   "text": "Move 3 of 9 complete. Black to move.",
+  "kind": "explain"
+ },
+ {
+  "id": "9864bd47",
+  "text": "White has outflanked Black and controls e6. Compare whose turn it is before relying on opposition. With pawns on the board, pawn moves can change the move order; opposition alone does not guarantee a win.",
   "kind": "explain"
  },
  {
@@ -1190,13 +1030,18 @@
   "kind": "explain"
  },
  {
-  "id": "a0444dcc",
-  "text": "Good try! This exercise is teaching Caro-Kann — Structure. Look for d2 → d4.",
+  "id": "9ee979c0",
+  "text": "Hint: Open queen and bishop diagonals.",
   "kind": "hint"
  },
  {
-  "id": "a0aa3f47",
-  "text": "Good try! This exercise is teaching Italian Game — Plans. Look for f1 → c4.",
+  "id": "9fd63497",
+  "text": "A passed pawn needs a clear route and enough support or time. A pawn majority alone does not mean a passed pawn already exists.",
+  "kind": "explain"
+ },
+ {
+  "id": "a021076c",
+  "text": "Hint: Use the space Black gives you.",
   "kind": "hint"
  },
  {
@@ -1210,28 +1055,18 @@
   "kind": "explain"
  },
  {
-  "id": "a39bc348",
-  "text": "Good try! This exercise is teaching Passed pawns. Look for h7 → g6.",
-  "kind": "hint"
+  "id": "a418e9d9",
+  "text": "1. e4 — Invite asymmetry. White occupies central space. Against a flank reply, White often aims for d4 and a lead in development; this is why Sicilian games can become sharp.",
+  "kind": "explain"
  },
  {
-  "id": "a4ac4ded",
-  "text": "Good try! This exercise is teaching Scandinavian — Early queen. Look for e4 → d5.",
-  "kind": "hint"
+  "id": "a4489d5b",
+  "text": "The knight on e5 is supported by d4 and cannot be attacked by any remaining black pawn. Black may still exchange or challenge it with pieces in a fuller position. An outpost is useful when it influences meaningful targets.",
+  "kind": "explain"
  },
  {
   "id": "a5999321",
   "text": "Move 4 of 8 complete. White to move.",
-  "kind": "explain"
- },
- {
-  "id": "a60af0d1",
-  "text": "Good try! This exercise is teaching French Defence — Pawn chain. Look for e4 → e5.",
-  "kind": "hint"
- },
- {
-  "id": "a6550fda",
-  "text": "1. e4 — Occupy the centre. The e-pawn claims d5 and f5 and opens diagonals for your queen and f1 bishop. You are not trying to win a pawn immediately: you are buying space and rapid development. Watch whether Black answers with ...e5, ...c5, or ...e6.",
   "kind": "explain"
  },
  {
@@ -1240,19 +1075,9 @@
   "kind": "explain"
  },
  {
-  "id": "a7c920bb",
-  "text": "Good try! This exercise is teaching London System. Look for g8 → f6.",
-  "kind": "hint"
- },
- {
   "id": "a7d6f058",
   "text": "Step 1 of 4. The position stays fixed so you can study it.",
   "kind": "explain"
- },
- {
-  "id": "a89fffa2",
-  "text": "Good try! This exercise is teaching Opening principles. Look for e7 → e5.",
-  "kind": "hint"
  },
  {
   "id": "a9239a93",
@@ -1280,23 +1105,23 @@
   "kind": "explain"
  },
  {
+  "id": "aa71144a",
+  "text": "Hint: Establish a central foothold.",
+  "kind": "hint"
+ },
+ {
   "id": "aaa5cc30",
   "text": "Plans for both sides. White seeks activity and a correctly timed d5 break after the blockader is removed. Black seeks pressure on d4, a blockade and favorable piece exchanges. Do not push d4 blindly into the occupied d5 square.",
   "kind": "praise"
  },
  {
-  "id": "ab080cb6",
-  "text": "Good try! This exercise is teaching Ruy Lopez — Pressure. Look for f1 → b5.",
+  "id": "aca60a58",
+  "text": "Hint: Both kings are active pieces.",
   "kind": "hint"
  },
  {
-  "id": "acabd835",
-  "text": "Good try! This exercise is teaching Mating nets. Look for d1 → h5.",
-  "kind": "hint"
- },
- {
-  "id": "acd34b68",
-  "text": "Good try! This exercise is teaching Queen’s Gambit — Centre. Look for c1 → g5.",
+  "id": "ad39a271",
+  "text": "Hint: Look for a check Black cannot answer.",
   "kind": "hint"
  },
  {
@@ -1310,24 +1135,9 @@
   "kind": "explain"
  },
  {
-  "id": "adcc677b",
-  "text": "Good try! This exercise is teaching Mating nets. Look for f1 → c4.",
-  "kind": "hint"
- },
- {
   "id": "ade6dbe5",
   "text": "Move 6 — Black responds. Exchange the central d-pawn for e4.",
   "kind": "explain"
- },
- {
-  "id": "adfdd210",
-  "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. Black permits White space, then attacks with ...e5 or ...c5.",
-  "kind": "praise"
- },
- {
-  "id": "ae07fbf6",
-  "text": "Good try! This exercise is teaching French Defence — Pawn chain. Look for d7 → d5.",
-  "kind": "hint"
  },
  {
   "id": "aeefba8c",
@@ -1345,16 +1155,6 @@
   "kind": "hint"
  },
  {
-  "id": "b0c3e0be",
-  "text": "Good try! This exercise is teaching London System. Look for c1 → f4.",
-  "kind": "hint"
- },
- {
-  "id": "b16dfc4d",
-  "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. Use 1.c4 to control d5 and choose between flank and central structures.",
-  "kind": "praise"
- },
- {
   "id": "b19783d1",
   "text": "Wait, wait! That changes everything. Let us look at it.",
   "kind": "reaction"
@@ -1363,16 +1163,6 @@
   "id": "b35a098d",
   "text": "Correct. Now play the scripted opponent reply.",
   "kind": "praise"
- },
- {
-  "id": "b384dfae",
-  "text": "Good try! This exercise is teaching English Opening — Flexible centre. Look for g2 → g3.",
-  "kind": "hint"
- },
- {
-  "id": "b46cb7aa",
-  "text": "Good try! This exercise is teaching Pawn chains. Look for e2 → e3.",
-  "kind": "hint"
  },
  {
   "id": "b47d6e1f",
@@ -1390,6 +1180,11 @@
   "kind": "explain"
  },
  {
+  "id": "b721d43a",
+  "text": "Hint: Weakens the king.",
+  "kind": "hint"
+ },
+ {
   "id": "b78bf03b",
   "text": "Move 6 — Black responds. Ask the bishop to decide where it belongs.",
   "kind": "explain"
@@ -1405,14 +1200,14 @@
   "kind": "explain"
  },
  {
+  "id": "b89f2fa8",
+  "text": "Hint: Develop with a threat.",
+  "kind": "hint"
+ },
+ {
   "id": "b8ad3720",
   "text": "Moving one piece reveals an attack by another piece behind it. If the moving piece also gives check, the opponent may have no time to defend.",
   "kind": "explain"
- },
- {
-  "id": "b8c91c96",
-  "text": "Good try! This exercise is teaching King’s Indian — Dynamic centre. Look for d7 → d6.",
-  "kind": "hint"
  },
  {
   "id": "b98fa809",
@@ -1420,9 +1215,14 @@
   "kind": "explain"
  },
  {
-  "id": "b9e64fc5",
-  "text": "Good try! This exercise is teaching English Opening — Flexible centre. Look for c2 → c4.",
+  "id": "ba68f16c",
+  "text": "Hint: Advance safely.",
   "kind": "hint"
+ },
+ {
+  "id": "bae70a85",
+  "text": "3... Nf6?? — Overlook the mating threat. The knight attacks White's queen but does not stop White's mating threat. Black needed to answer the queen and bishop aimed at the same weak square.",
+  "kind": "explain"
  },
  {
   "id": "bb1b5645",
@@ -1440,19 +1240,9 @@
   "kind": "explain"
  },
  {
-  "id": "be44f6bd",
-  "text": "Good try! This exercise is teaching Queen’s Gambit — Centre. Look for e7 → e6.",
-  "kind": "hint"
- },
- {
   "id": "bec7e26b",
   "text": "Move 2 of 8 complete. White to move.",
   "kind": "explain"
- },
- {
-  "id": "beefba0e",
-  "text": "Sequence complete — review the idea. The rooks now face each other on d1 and d8. Compare exchanges, entry squares and king safety before deciding whether to trade or double rooks.",
-  "kind": "praise"
  },
  {
   "id": "bf494f1d",
@@ -1465,29 +1255,9 @@
   "kind": "explain"
  },
  {
-  "id": "bfe8d672",
-  "text": "Completed! This pattern only works because the opponent made an avoidable mistake.",
-  "kind": "praise"
- },
- {
   "id": "c003829f",
   "text": "Move 6 — Black responds. Black strikes in the centre before White completes development.",
   "kind": "praise"
- },
- {
-  "id": "c03322e0",
-  "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. Before every move, check checks, captures and threats for both sides.",
-  "kind": "praise"
- },
- {
-  "id": "c0a2c60d",
-  "text": "Good try! This exercise is teaching Opening principles. Look for g1 → f3.",
-  "kind": "hint"
- },
- {
-  "id": "c1b6e701",
-  "text": "Good try! This exercise is teaching Ruy Lopez — Pressure. Look for b8 → c6.",
-  "kind": "hint"
  },
  {
   "id": "c1b771d1",
@@ -1498,6 +1268,11 @@
   "id": "c298b9c0",
   "text": "2. e3 — Support d4. White's e3 pawn protects d4 diagonally. This is a small pawn chain: e3 is the base, d4 the head. If e3 is weakened, d4 may become vulnerable.",
   "kind": "explain"
+ },
+ {
+  "id": "c2a767ae",
+  "text": "Hint: Symmetrical central control.",
+  "kind": "hint"
  },
  {
   "id": "c3ee2eaa",
@@ -1515,23 +1290,33 @@
   "kind": "explain"
  },
  {
+  "id": "c4d593af",
+  "text": "Hint: The valuable piece moves first.",
+  "kind": "hint"
+ },
+ {
+  "id": "c504b478",
+  "text": "The king on d4 is closer to the pawns than it was on e2. King activity helps support passed pawns and attack weak pawns; it is not permission to walk into check.",
+  "kind": "explain"
+ },
+ {
+  "id": "c73f6873",
+  "text": "Hint: Checkmate.",
+  "kind": "hint"
+ },
+ {
   "id": "c748bad4",
   "text": "Move 7 — White builds. Keep the bishop pair option and the diagonal.",
   "kind": "explain"
  },
  {
-  "id": "c76791e4",
-  "text": "Good try! This exercise is teaching Opening principles. Look for e2 → e4.",
+  "id": "c7a614f6",
+  "text": "Hint: Line up the targets.",
   "kind": "hint"
  },
  {
-  "id": "ca3b1f02",
-  "text": "Develop the bishop to c4 to target f7 with the queen.",
-  "kind": "explain"
- },
- {
-  "id": "ca85ba1b",
-  "text": "Good try! This exercise is teaching Ruy Lopez — Pressure. Look for g8 → f6.",
+  "id": "c988bcda",
+  "text": "Hint: Threaten f7, but expose the queen.",
   "kind": "hint"
  },
  {
@@ -1540,9 +1325,9 @@
   "kind": "explain"
  },
  {
-  "id": "cacbf500",
-  "text": "Good try! This exercise is teaching French Defence — Pawn chain. Look for d2 → d4.",
-  "kind": "hint"
+  "id": "cb93704b",
+  "text": "Find the next move.",
+  "kind": "explain"
  },
  {
   "id": "cbb78b8d",
@@ -1550,34 +1335,14 @@
   "kind": "explain"
  },
  {
-  "id": "ccee5692",
-  "text": "Good try! This exercise is teaching Mating nets. Look for b8 → c6.",
-  "kind": "hint"
- },
- {
-  "id": "cd3f11d9",
-  "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. Learn why Black’s queen moves early and how White gains tempos.",
-  "kind": "praise"
- },
- {
   "id": "cd61a8c8",
   "text": "Black must yield the opposition. The kings on e4 and e6 face each other with e5 between them. Black is to move. Neither king can move onto e5 because the other king controls it. Black must give ground or step aside.",
   "kind": "explain"
  },
  {
-  "id": "cd9a9dc3",
-  "text": "Good try! This exercise is teaching Passed pawns. Look for d5 → d6.",
-  "kind": "hint"
- },
- {
   "id": "cdd0a79f",
   "text": "Move 5 — White builds. Develop and support e4.",
   "kind": "explain"
- },
- {
-  "id": "ce724504",
-  "text": "Good try! This exercise is teaching Queen’s Gambit — Centre. Look for c2 → c4.",
-  "kind": "hint"
  },
  {
   "id": "ce89fe86",
@@ -1610,19 +1375,14 @@
   "kind": "explain"
  },
  {
-  "id": "d350e591",
-  "text": "Good try! This exercise is teaching Sicilian Defense. Look for d2 → d4.",
-  "kind": "hint"
- },
- {
   "id": "d364d08a",
   "text": "You won! Great game.",
   "kind": "reaction"
  },
  {
-  "id": "d38e353d",
-  "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. After 1.e4 c5, Black fights for d4 from the flank, often creating asymmetric pawn structures and counterplay.",
-  "kind": "praise"
+  "id": "d3af0361",
+  "text": "After Bc4, the rook on e1 attacks the queen on e7 along an open line. Bc4 also checks the king on g8 along c4–d5–e6–f7–g8. Black must answer that check first; an ordinary queen retreat cannot ignore it. After a king move such as ...Kh7, Rxe7 wins the queen. This is a discovered attack with check, not double check: the rook attacks the queen, not the king.",
+  "kind": "explain"
  },
  {
   "id": "d3b6d566",
@@ -1660,9 +1420,9 @@
   "kind": "explain"
  },
  {
-  "id": "d8b20a0f",
-  "text": "Good try! This exercise is teaching Caro-Kann — Structure. Look for c7 → c6.",
-  "kind": "hint"
+  "id": "d8068318",
+  "text": "1. e4 — Occupy the centre. The e-pawn claims d5 and f5 and opens diagonals for your queen and f1 bishop. You are not trying to win a pawn immediately: you are buying space and rapid development. Watch how Black answers in the centre.",
+  "kind": "explain"
  },
  {
   "id": "d8d2685a",
@@ -1675,11 +1435,6 @@
   "kind": "explain"
  },
  {
-  "id": "da3fbd81",
-  "text": "Sequence complete — review the idea. After Bc4, the rook on e1 attacks the queen on e7 along an open line. Bc4 also checks the king on g8 along c4–d5–e6–f7–g8. Black must answer that check first; an ordinary queen retreat cannot ignore it. After a king move such as ...Kh7, Rxe7 wins the queen. This is a discovered attack with check, not double check: the rook attacks the queen, not the king.",
-  "kind": "praise"
- },
- {
   "id": "da7aeacb",
   "text": "A forcing knight fork. ...Nc2+ checks the king and attacks the queen. White must answer the check; Kd1 is the demonstration reply.",
   "kind": "explain"
@@ -1690,19 +1445,14 @@
   "kind": "explain"
  },
  {
+  "id": "dab4e752",
+  "text": "Hint: Prepare promotion.",
+  "kind": "hint"
+ },
+ {
   "id": "dbdcf134",
   "text": "Move 2 of 7 complete. White to move.",
   "kind": "explain"
- },
- {
-  "id": "dc9b11d0",
-  "text": "Good try! This exercise is teaching King’s Indian — Dynamic centre. Look for g7 → g6.",
-  "kind": "hint"
- },
- {
-  "id": "df3ba4e1",
-  "text": "Good try! This exercise is teaching Ruy Lopez — Pressure. Look for g1 → f3.",
-  "kind": "hint"
  },
  {
   "id": "dff058fb",
@@ -1730,19 +1480,9 @@
   "kind": "explain"
  },
  {
-  "id": "e0fe7c23",
-  "text": "Good try! This exercise is teaching Sicilian Defense. Look for e2 → e4.",
-  "kind": "hint"
- },
- {
   "id": "e1120487",
   "text": "2... Nc6 — Defend while developing. The knight protects e5 and controls d4. Black avoids wasting a queen move just to defend the pawn. Notice how each side is building coordination rather than chasing material.",
   "kind": "explain"
- },
- {
-  "id": "e18abace",
-  "text": "Good try! This exercise is teaching English Opening — Flexible centre. Look for g8 → f6.",
-  "kind": "hint"
  },
  {
   "id": "e1e5fc3e",
@@ -1760,14 +1500,19 @@
   "kind": "explain"
  },
  {
-  "id": "e249267c",
-  "text": "Coordinate queen and bishop to attack f7 after a defensive mistake. Practice the threat and the finishing move, not a reliable opening repertoire.",
-  "kind": "explain"
- },
- {
   "id": "e2e70495",
   "text": "Move 5 of 9 complete. Black to move.",
   "kind": "explain"
+ },
+ {
+  "id": "e30f260b",
+  "text": "Hint: Fight for d4 from the side.",
+  "kind": "hint"
+ },
+ {
+  "id": "e450fd37",
+  "text": "Hint: Support d4.",
+  "kind": "hint"
  },
  {
   "id": "e47374f5",
@@ -1815,19 +1560,14 @@
   "kind": "explain"
  },
  {
-  "id": "ea522c35",
-  "text": "Good try! This exercise is teaching King’s Indian — Dynamic centre. Look for f8 → g7.",
+  "id": "ea68f4cd",
+  "text": "Hint: Fool's Mate.",
   "kind": "hint"
  },
  {
   "id": "eaa287c6",
   "text": "Move 2 of 9 complete. White to move.",
   "kind": "explain"
- },
- {
-  "id": "eb86b2a7",
-  "text": "Good try! This exercise is teaching Outposts. Look for f3 → e5.",
-  "kind": "hint"
  },
  {
   "id": "ebed9caf",
@@ -1840,34 +1580,9 @@
   "kind": "explain"
  },
  {
-  "id": "ed10495d",
-  "text": "Good try! This exercise is teaching Mating nets. Look for e7 → e5.",
-  "kind": "hint"
- },
- {
   "id": "ed8517b2",
   "text": "Convert the pawn. d8=Q creates a queen. Always check for stalemate, checks and safer promotion choices in other positions.",
   "kind": "explain"
- },
- {
-  "id": "edde3f86",
-  "text": "Good try! This exercise is teaching Ruy Lopez — Pressure. Look for e1 → g1.",
-  "kind": "hint"
- },
- {
-  "id": "ee5fa8c1",
-  "text": "Good try! This exercise is teaching Forks. Look for d4 → c2.",
-  "kind": "hint"
- },
- {
-  "id": "eee32600",
-  "text": "Good try! This exercise is teaching Italian Game — Plans. Look for c2 → c3.",
-  "kind": "hint"
- },
- {
-  "id": "ef3e71dc",
-  "text": "Good try! This exercise is teaching Discovered attacks. Look for e2 → c4.",
-  "kind": "hint"
  },
  {
   "id": "f1741d9d",
@@ -1885,28 +1600,18 @@
   "kind": "explain"
  },
  {
-  "id": "f37a102f",
-  "text": "Good try! This exercise is teaching Queen’s Gambit — Centre. Look for g8 → f6.",
-  "kind": "hint"
- },
- {
   "id": "f3f98caf",
   "text": "Step 1 of 3. The position stays fixed so you can study it.",
   "kind": "explain"
  },
  {
+  "id": "f4570e4c",
+  "text": "Hint: Expand, but create weaknesses.",
+  "kind": "hint"
+ },
+ {
   "id": "f4748d44",
   "text": "Tap any square on a file with no pawns of either color.",
-  "kind": "explain"
- },
- {
-  "id": "f5a1c30c",
-  "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. A chain is a diagonal line of pawns supporting one another. Its base is often the most vulnerable point.",
-  "kind": "praise"
- },
- {
-  "id": "f5c7bb16",
-  "text": "1... e5 — Challenge White's centre. Black mirrors White's central claim, controlling d4 and f4. Both sides can now develop naturally. The central pawns also create tactical targets: after Nf3, e5 will be attacked.",
   "kind": "explain"
  },
  {
@@ -1915,18 +1620,13 @@
   "kind": "explain"
  },
  {
-  "id": "f6455c24",
-  "text": "Good try! This exercise is teaching Sicilian Defense. Look for d7 → d6.",
+  "id": "f84228dc",
+  "text": "Play each move of this lesson. A hint sits under the explanation, and Show move plays it for you.",
   "kind": "hint"
  },
  {
-  "id": "f6cdc981",
-  "text": "Good try! This exercise is teaching Sicilian Defense. Look for c7 → c5.",
-  "kind": "hint"
- },
- {
-  "id": "f6d4de1f",
-  "text": "Good try! This exercise is teaching Pawn chains. Look for f2 → f4.",
+  "id": "f96a5b0e",
+  "text": "Hint: Take the exposed piece.",
   "kind": "hint"
  },
  {
@@ -1940,11 +1640,6 @@
   "kind": "explain"
  },
  {
-  "id": "f9de24d0",
-  "text": "3... Nf6?? — Overlook the mating threat. The knight attacks White's queen but does not prevent Qxf7#. Black needed to respond to the threat against f7.",
-  "kind": "explain"
- },
- {
   "id": "fa05c578",
   "text": "Both kings are active pieces. Black can also approach with ...Kf8. In a pawn ending, compare king routes and pawn threats on every turn.",
   "kind": "explain"
@@ -1955,14 +1650,9 @@
   "kind": "reaction"
  },
  {
-  "id": "fb37ef21",
-  "text": "Good try! This exercise is teaching Opening traps. Look for g2 → g4.",
+  "id": "fb73d1f4",
+  "text": "Hint: Collect the second target.",
   "kind": "hint"
- },
- {
-  "id": "fb587418",
-  "text": "1. e4 — Invite asymmetry. White occupies central space. Against ...c5, White often aims for d4 and a lead in development; this is why Sicilian games can become sharp.",
-  "kind": "explain"
  },
  {
   "id": "fb74f2fa",
@@ -1975,19 +1665,9 @@
   "kind": "explain"
  },
  {
-  "id": "fd72d3e8",
-  "text": "Good try! This exercise is teaching Mating nets. Look for g8 → f6.",
-  "kind": "hint"
- },
- {
   "id": "fde47af0",
   "text": "The opposing queen is undefended. Find the direct capture.",
   "kind": "explain"
- },
- {
-  "id": "fe252af9",
-  "text": "Good try! This exercise is teaching Opposition. Look for e4 → f5.",
-  "kind": "hint"
  },
  {
   "id": "fe68b3b3",
@@ -1995,19 +1675,9 @@
   "kind": "hint"
  },
  {
-  "id": "fe79da75",
-  "text": "Good try! This exercise is teaching Italian Game — Plans. Look for d2 → d4.",
-  "kind": "hint"
- },
- {
   "id": "fef26b28",
   "text": "Move 7 — White builds. Pin the knight against the queen; evaluate ...Be7.",
   "kind": "explain"
- },
- {
-  "id": "ff823d1f",
-  "text": "Good try! This exercise is teaching English Opening — Flexible centre. Look for c4 → d5.",
-  "kind": "hint"
  },
  {
   "id": "ff935455",
@@ -2018,5 +1688,10 @@
   "id": "ff9da663",
   "text": "Victory! I am proud of that one.",
   "kind": "reaction"
+ },
+ {
+  "id": "fffd487a",
+  "text": "Hint: Find the hidden line.",
+  "kind": "hint"
  }
 ]

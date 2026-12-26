@@ -7,9 +7,9 @@ dialog.id='personalCoach';
 dialog.innerHTML='<header><div><small>PERSONAL COACH</small><h2 id="pcName">Your Chess.com games</h2></div><button id="pcClose">Close</button></header>'+
 '<div id="pcBody"><details id="pcConnect" open><summary>Connect or update</summary><p>Read completed public games by username. This browser checks for new games while open, up to twice daily. No password needed.</p><form id="pcForm"><input id="pcUser" aria-label="Chess.com username" placeholder="Chess.com username" maxlength="50" autocomplete="off" autocapitalize="none" required><button id="pcSync">Connect</button></form>'+
 '<p>Have a coach file? Choose it below to load your completed scans, including when the browser blocks direct updates. This adds games for the same username and keeps completed scans.</p><input type="file" id="pcFile" aria-label="Coach file" accept=".json,application/json"><div class="pcRow"><button id="pcDiagnostic">Check this device</button><button id="pcExport">Export coach file</button><button id="pcClear">Disconnect</button></div><p id="pcCheck" role="status"></p><small>Files are unencrypted. Your archive and analysis stay in this browser until you export them. Disconnect removes this archive, keeping drills and saved copies.</small></details>'+
-'<p id="pcStatus" role="status"></p><div id="pcContent" hidden><div id="pcTabs" class="pcRow"></div><section id="pcScore"></section>'+
+'<p id="pcStatus" role="status"></p><div id="pcContent" hidden><div id="pcTabs" class="pcRow"></div><section id="pcScore"></section><section id="pcPlan"></section>'+
 '<section id="pcAsk" aria-labelledby="pcAskTitle"><h3 id="pcAskTitle">Ask my coach</h3><div id="pcPrompts" role="group" aria-label="Suggested questions"></div><form id="pcAskForm"><input id="pcQuestion" aria-label="Ask about your games" placeholder="Ask about your games" maxlength="300" autocomplete="off" enterkeyhint="send" required><button id="pcAskSend">Ask</button></form><div id="pcAnswer" aria-live="polite"></div></section>'+
-'<div class="pcRow"><button id="pcAnalyze">Analyze games</button><span id="pcProgress"></span></div><label id="pcAutoLabel"><input type="checkbox" id="pcAuto"> Analyze new games automatically while this screen is open</label><section id="pcPlan"></section><section id="pcPatterns"></section><details><summary>Opening results</summary><div id="pcOpenings"></div></details>'+
+'<div class="pcRow"><button id="pcAnalyze">Analyze games</button><span id="pcProgress"></span></div><label id="pcAutoLabel"><input type="checkbox" id="pcAuto"> Analyze new games automatically while this screen is open</label><section id="pcPatterns"></section><details><summary>Opening results</summary><div id="pcOpenings"></div></details>'+
 '<h3>Game library</h3><input id="pcQuery" aria-label="Find opponent or opening" placeholder="Opponent or opening"><select id="pcTopic" aria-label="Turning point"><option value="">All games</option></select><div id="pcGames"></div><button id="pcMore">More games</button></div></div>';
 document.body.append(dialog);
 const entry=studyNode('button','♞  Personal coach · Connect Chess.com',open);
@@ -183,8 +183,20 @@ function progress(){
  el('pcAnalyze').textContent=running?'Pause':n&&n===total?'Analysis complete':n?'Continue analysis':'Analyze newest first';
  el('pcAnalyze').disabled=!running&&(busy||n===total);
 }
+// Newest turning points join Academy practice on their own, leaving room for game-review positions.
+function queueTurningPoints(){
+ try{
+  const cards=studyCards(),keys=new Set(cards.map(studyKey)),dismissed=new Set(JSON.parse(localStorage.getItem(DISMISSED_KEY)||'[]')),now=Date.now(),add=[];
+  for(const g of games){
+   if(cards.length+add.length>=30)break;
+   const w=g.scan?.worst;if(!w||keys.has(studyKey(w))||dismissed.has(studyKey(w)))continue;
+   try{add.push(validStudyCard({...w,tries:0,hits:0,streak:0,updated:now,due:now}));keys.add(studyKey(w))}catch{}
+  }
+  if(add.length)localStorage.setItem(STUDY_KEY,JSON.stringify([...cards,...add]));
+ }catch{}
+}
 function refresh(){
- games.sort((a,b)=>b.time-a.time);
+ games.sort((a,b)=>b.time-a.time);if(user)queueTurningPoints();
  el('pcContent').hidden=!user;el('pcExport').hidden=el('pcClear').hidden=!user;el('pcClear').hidden=!user||connector;
  el('pcUser').readOnly=!!user||connector;el('pcSync').textContent=user?'Refresh':'Connect';
  el('pcName').textContent=user?user+' · '+games.length+' games':'Your Chess.com games';
@@ -220,9 +232,11 @@ function paint(){
  const fresh=available.filter(g=>!dismissed.has(id(g))&&!history.some(c=>studyKey(c)===id(g))).sort((a,b)=>Number(missed.has(b.scan.worst.category))-Number(missed.has(a.scan.worst.category)));
  for(const g of [...due,...fresh]){
   const w=g.scan.worst;if(seen.has(w.category))continue;seen.add(w.category);
-  plan.append(text('p',tips[w.category]),button((due.includes(g)?'Revisit':'Practice')+' · '+g.opponent+' · move '+w.number,()=>practice(g)));
+  plan.append(text('p',tips[w.category]),button((history.some(c=>studyKey(c)===id(g)&&c.tries)?'Revisit':'Practice')+' · '+g.opponent+' · move '+w.number,()=>practice(g)));
   if(seen.size===3)break;
  }
+ const dueCount=(()=>{try{return studyCards().filter(c=>c.due<=now).length}catch{return 0}})();
+ if(dueCount)plan.append(button('Practice all in Academy · '+dueCount+' due',()=>{stop();dialog.close();el('navAcademy').click();showAcademy('challenges');el('studyQueue')?.scrollIntoView({block:'start'})}));
  if(history.length>=60)plan.append(text('small','Practice queue full. New positions are unscored until you remove a position in Academy.'));
  if(!seen.size)plan.append(text('p',list.some(g=>g.moves&&!g.scan)?'Run analysis to build drills from your games. Keep this screen open.':'No new drills due. Review a game below.'));
  const openings=new Map();for(const g of list){if(!openings.has(g.opening))openings.set(g.opening,[]);openings.get(g.opening).push(g)}
@@ -244,14 +258,14 @@ function library(){
  el('pcMore').hidden=list.length<=limit;
 }
 function practice(g){
- if(running){say('Pause analysis first.');return}
+ stop();
  const w=g.scan.worst,now=Date.now(),card=validStudyCard({...w,tries:0,hits:0,streak:0,updated:now,due:now});
  const cards=studyCards();
  if(cards.length<60&&!cards.some(c=>studyKey(c)===studyKey(card))&&!JSON.parse(localStorage.getItem(DISMISSED_KEY)||'[]').includes(studyKey(card)))localStorage.setItem(STUDY_KEY,JSON.stringify([...cards,card]));
  dialog.close();beginStudy(studyEntry(card));
 }
 function review(g){
- if(running){say('Pause analysis first.');return}
+ stop();
  const p=parseImportedPgn(g.pgn),key='cc-archive-copy:'+g.url;
  let id=localStorage.getItem(key);
  if(!id||!localStorage.getItem('cc-game:'+id)){
@@ -443,7 +457,7 @@ function ask(raw){
 // A manual Pause holds automatic analysis until the user continues or ticks the option again.
 let held=false;
 function autoScan(){if(el('pcAuto').checked&&!held&&dialog.open&&!document.hidden&&!busy&&!running&&games.some(g=>g.moves&&!g.scan))analyze()}
-try{el('pcAuto').checked=localStorage.getItem('cc-coach-auto')==='1'}catch{}
+try{el('pcAuto').checked=localStorage.getItem('cc-coach-auto')!=='0'}catch{}
 el('pcAuto').onchange=e=>{
  try{localStorage.setItem('cc-coach-auto',e.target.checked?'1':'0')}catch{say('Storage unavailable. This choice lasts until you reload.')}
  if(e.target.checked){held=false;autoScan()}
