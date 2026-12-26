@@ -1499,12 +1499,15 @@ function saveGameResult(){
  const commit=()=>{try{
   const existing=localStorage.getItem(key);if(existing!==null){notice(existing===value?'This game’s result was already recorded; it was counted once.':'This game already has a recorded result. Its original outcome was kept.');return false;}
   const raw=localStorage.getItem('cc-game:'+id);if(!raw)throw Error('The finished game could not be verified in saved games.');const decoded=decodeSavedGame(raw),saved=decoded.saved,verified=gameOutcome(decoded.position,decoded.states.slice(0,saved.cursor));
-  if(saved.id!==id||saved.revision!==revision||saved.watchMode||saved.importedSource||saved.playerSide!==side||fen(decoded.position)!==position||verified.code!==outcome.code||verified.code==='*'){if(currentGameId===id){saveConflict=true;$('saveGameCopy').classList.remove('hidden');}throw Error('The saved game changed before its result could be recorded.');}
-  localStorage.setItem(key,value);notice('');globalThis.voiceReaction?.(outcome.reason==='Checkmate'&&value==='wins'?'checkmate':{wins:'win',losses:'loss',draws:'draw'}[value]);return true;
+  // A newer revision this same tab wrote (Undo after the finish) still belongs to the finished game.
+  const ownLaterSave=saved.id===id&&currentGameId===id&&saved.revision!==revision&&saved.revision===lastSavedRevision&&!saved.watchMode&&!saved.importedSource&&saved.playerSide===side;
+  if(!ownLaterSave&&(saved.id!==id||saved.revision!==revision||saved.watchMode||saved.importedSource||saved.playerSide!==side||fen(decoded.position)!==position||verified.code!==outcome.code||verified.code==='*')){if(currentGameId===id){saveConflict=true;$('saveGameCopy').classList.remove('hidden');}throw Error('The saved game changed before its result could be recorded.');}
+  localStorage.setItem(key,value);notice('');if(currentGameId===id)globalThis.voiceReaction?.(outcome.reason==='Checkmate'&&value==='wins'?'checkmate':{wins:'win',losses:'loss',draws:'draw'}[value]);return true;
  }catch(e){notice('Result not recorded: '+e.message+' Your board and review remain available.');return false;}};
  const locks=typeof navigator!=='undefined'&&navigator.locks;return locks?.request?locks.request(key,commit).catch(()=>{notice('Result could not be recorded because this browser could not acquire its game lock.');return false;}):commit();
 }
-function finish(){if(result(game)){cancelCoach();busy=false;if(!game.over){game.over=true;if(gameOutcome(game).winner===null)void playCue('finish');saveGameResult();$('gameOver').classList.remove('hidden');$('gameOverTitle').textContent=gameOutcome(game).reason;$('gameOverSummary').textContent='Preparing your accuracy and move breakdown…';startReview();$('gameOver').scrollIntoView({behavior:'auto',block:'start'});}render()}}
+function finish(){if(result(game)){cancelCoach();busy=false;if(!game.over){game.over=true;if(gameOutcome(game).winner===null)void playCue('finish');saveGameResult();showGameOver();}render()}}
+function showGameOver(review=true){$('gameOver').classList.remove('hidden');$('gameOverTitle').textContent=gameOutcome(game).reason;$('gameOverSummary').textContent=review?'Preparing your accuracy and move breakdown…':'Open the review for accuracy and every move.';if(review)startReview();$('gameOver').scrollIntoView?.({behavior:'auto',block:'start'});}
 function capturesFromHistory(entries){
  const captured={w:[],b:[]};for(const {before,m} of entries){const victim=before.b[m.ep?m.t+(before.turn==='w'?8:-8):m.t];if(victim&&victim!=='.'&&color(victim)===enemy(before.turn)&&victim.toLowerCase()!=='k')captured[before.turn].push(victim);}for(const side of ['w','b'])captured[side].sort((a,b)=>(value[b.toLowerCase()]||0)-(value[a.toLowerCase()]||0));return captured;
 }
@@ -1853,7 +1856,7 @@ function restoreSavedGame(id){
 }
 function navigateHistory(){hintLevel=0;moveSupportKnown=false;clearCoaching();clearReview();$('analysis').classList.add('hidden');$('gameOver').classList.add('hidden');$('promotion').classList.add('hidden');promote=null;uciEpoch++;clearTimeout(watchTimer);clearAnimation();historyPaused=true;if(watchMode)watchPaused=true;selected=-1;}
 function undoOne(){if(!game||!history.length||busy)return;navigateHistory();redoStates.push({after:game,entry:gameStates.pop()});game=history.pop();render();}
-function redoOne(){if(!game||!redoStates.length||busy)return;navigateHistory();const item=redoStates.pop();history.push(game);game=item.after;gameStates.push(item.entry);render();}
+function redoOne(){if(!game||!redoStates.length||busy)return;navigateHistory();const item=redoStates.pop();history.push(game);game=item.after;gameStates.push(item.entry);render();if(result(game)){let recorded=true;try{recorded=localStorage.getItem('cc-result:'+currentGameId)!==null}catch{}if(!recorded)saveGameResult();showGameOver(false);}}
 let appView='home',sidebarSelection='coach';
 function sanMove(before,m,after=make(before,m)){
  let text;if(m.castle)text=m.t>m.f?'O-O':'O-O-O';else{
