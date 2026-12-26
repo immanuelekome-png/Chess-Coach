@@ -28,6 +28,13 @@ async function run(){
    await press('#lessonReplay');
    await page.waitForFunction(n=>window.__played.length>n,before);
    assert.equal(await page.evaluate(()=>window.__played.at(-1)),clip,label+': replay plays the instruction clip again');
+   // The explanation box shows a step counter; the voice reads the heading and body, not the counter.
+   const spoken=await page.evaluate(async()=>{const heard=[],real=window.speak;window.speak=l=>{heard.push(...l);real(l);};
+    const t=Object.values(lessons).flat().find(x=>academyLines[x[0]]?.length&&![academyDrills,academyPuzzles,academyPositions,academyLabs,academyReplyLabs].some(t=>t[x[0]])&&x[0]!=='Pins');openLesson(...t);await new Promise(ok=>setTimeout(ok,0));window.speak=real;
+    return {heard,shown:document.getElementById('lessonExplanation').textContent};});
+   assert.match(spoken.shown,/EXPLANATION 1 \//);
+   const read=spoken.heard.find(l=>spoken.shown.includes(l.split('. ')[0]))||spoken.heard.join(' | ');
+   assert.ok(spoken.heard.length&&!spoken.heard.some(l=>/EXPLANATION \d/.test(l)),label+': counter is not read: '+read);
    await press('#navSettings');
    const box=page.locator('#voiceEnabled');assert.equal(await box.isChecked(),true,label+': voice is on by default');
    const pausedBefore=await page.evaluate(()=>window.__paused);

@@ -33,15 +33,17 @@ function voiceReaction(kind){const lines=VOICE_REACTIONS[kind];if(lines)speak([l
 if(typeof document!=='undefined'){
  // Speak Academy text in reading order, once per render, whenever the lesson panel changes it.
  // The lesson panel is rebuilt after this script runs, so watch the page and match the three areas by id.
+ // Read an area's parts as sentences, skipping the on-screen step counter.
+ const spokenText=el=>[...el.childNodes].filter(n=>!n.classList?.contains('lesson-count')).map(n=>n.textContent.trim()).filter(Boolean).map((t,i,all)=>i<all.length-1&&!/[.!?:]$/.test(t)?t+'.':t).join(' ');
  const AREAS=['lessonInstructions','lessonExplanation','lessonFeedback'];let changed=new Set(),pending=false;
- const flush=()=>{pending=false;const lines=AREAS.filter(id=>changed.has(id)).map(id=>document.getElementById(id)?.textContent.trim()).filter(Boolean);changed=new Set();if(lines.length)speak(lines);};
+ const flush=()=>{pending=false;const lines=AREAS.filter(id=>changed.has(id)).map(id=>document.getElementById(id)).filter(Boolean).map(spokenText).filter(Boolean);changed=new Set();if(lines.length)globalThis.speak(lines);};
  if(typeof MutationObserver!=='undefined')new MutationObserver(records=>{for(const r of records){const area=(r.target.nodeType===1?r.target:r.target.parentElement)?.closest?.('#'+AREAS.join(',#'));if(area){changed.add(area.id);if(!pending){pending=true;queueMicrotask(flush);}}}}).observe(document.body,{childList:true,characterData:true,subtree:true});
  const box=document.getElementById('voiceEnabled');if(box)box.checked=enabled;
  document.addEventListener('change',e=>{if(e.target?.id==='voiceEnabled')setVoiceEnabled(e.target.checked);});
  document.addEventListener('click',e=>{if(e.target?.closest?.('#lessonReplay'))replayVoice();});
 }
 fetch('voice/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(Array.isArray(m?.ids))ids=new Set(m.ids);}).catch(()=>{});
-Object.assign(globalThis,{voiceId,speak,stopVoice,setVoiceEnabled,voiceEnabled,replayVoice,voiceReaction});
+Object.assign(globalThis,{voiceId,speak,stopVoice,setVoiceEnabled,voiceEnabled,replayVoice,voiceReaction,VOICE_REACTIONS});
 // Dependency-free Node regressions define this hook; browsers never do.
 if(typeof ccVoiceTestHook==='function')ccVoiceTestHook({voiceId,speak,stopVoice,setVoiceEnabled,voiceEnabled,replayVoice,voiceReaction,VOICE_REACTIONS,state:()=>({queue,current})});
 })();
