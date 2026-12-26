@@ -1,3 +1,12 @@
+# 3.0.0-rc.43 — Tester pass: hints first, Chess.com training, safer results
+
+- Guided lessons no longer give the answer away. Before each move you get a short hint (for example "Hint: Occupy the centre."); after the move, the box explains the move you just played. Show move plays it for you. A wrong move gets the hint instead of the answer squares, and the move list in the description appears only at the end.
+- A finished lesson ignores further moves. The two drills (Fool's Mate, Scholar's Mate) give hints before your moves, explain after, and offer Show move.
+- Chess.com: connecting now analyzes your games by itself (you can switch this off). Turning points go straight into Academy → Your positions (up to 30), Today's practice sits at the top with a Practice all in Academy button, and practice or review pauses analysis instead of refusing. Practicing an imported game from Game Review scores the same Academy card.
+- Games: a new Resign button (in the ••• menu on phones) records one verified loss. Pressing Undo while a finished game's result is being saved no longer loses the result. Redo back to the final move brings the game-over panel back. A reaction from a game you already left no longer plays in the new one.
+- A move losing exactly 60 cp now counts as an inaccuracy in practice too, matching review labels. Leaving a lesson stops the coach voice.
+- Found by a Claude + Codex play-test. Added 13 guided-hint, 5 result, 1 personal coach and browser regressions; new hint and feedback lines are recorded in the coach voice.
+
 # 3.0.0-rc.42 — Coach voice
 
 - The coach talks. Academy lessons, puzzles and drills read each step aloud and react to your moves in a recorded, expressive voice: calm for explanations, excited for the right move, a groan for a mistake. A Replay coach button repeats the last line.
