@@ -2,6 +2,8 @@ const assert=require('node:assert/strict');const {run}=require('./core-regressio
 function test(name,fn){fn();count++;console.log('PASS '+name);}
 // The fixture's replaceChildren keeps children, so the box text is joined from them.
 const explained=()=>run(`(()=>{const e=$('lessonExplanation');return e.children.length?e.children.filter(c=>c.className!=='lesson-count').map(c=>c.textContent).join(' | '):e.textContent})()`);
+// Drills set plain textContent, which the fixture does not mirror into children.
+const drillText=()=>run(`$('lessonExplanation').textContent`);
 const hint=()=>run(`$('lessonHint').textContent`),feedback=()=>run(`$('lessonFeedback').textContent`);
 const play=u=>run(`submitLessonMove(academyState,lessonMove(academyState.states[academyState.step],'${u}'))`);
 const open=t=>run(`openLesson(${JSON.stringify(t)},'','')`);
@@ -49,4 +51,34 @@ test('Back shows the explanation for the move that is now on the board',()=>{
  assert.match(explained(),/^1\. e4 — Occupy the centre/);
 });
 test('no hint in any guided lesson names the square its move lands on',()=>run(`for(const [title,s,e] of Object.values(lessons).flat()){if(title===MIXED_PRACTICE_TITLE||title==='Review your mistake')continue;openLesson(title,s,e);const a=academyState;if(!a.line||a.pin||a.study||a.puzzle||a.drill||a.reviewPractice||a.lab||a.replyLab)continue;for(let i=0;i<a.line.length;i++){if(academyState!==a)break;const h=$('lessonHint').textContent;if(h.includes(a.line[i].slice(2,4)))throw Error(title+' step '+i+': '+h);lessonAdvance(lessonMove(a.states[a.step],a.line[a.step]));}}`));
+test('the lesson description does not print the move sequence until the end',()=>{
+ run(`openLesson('Opening principles','Summary text.','1.e4 e5 2.Nf3 Nc6 3.Bc4')`);
+ assert.doesNotMatch(run(`$('lessonInstructions').textContent`),/1\.e4/);
+ for(const u of ['e2e4','e7e5','g1f3','b8c6','f1c4'])play(u);
+ assert.match(run(`$('lessonInstructions').textContent`),/1\.e4 e5/);
+});
+test('a finished lesson ignores further moves',()=>{
+ play('e8e7');
+ assert.equal(run('academyState.step'),5);
+ assert.equal(run('academyState.states.length'),6);
+});
+const fool='Fool’s Mate — two-move trap';
+test('a drill gives a hint, not the move, before each of the learner moves',()=>{
+ open(fool);
+ assert.doesNotMatch(drillText()+' '+run(`$('lessonInstructions').textContent`)+' '+feedback(),/e5|Qh4|h4/);
+ assert.match(hint(),/^Hint: /);assert.doesNotMatch(hint(),/e5/);
+ play('e7e5');assert.match(drillText(),/e5/);
+ run('drillAutoReply()');assert.equal(run('academyState.step'),2);
+ assert.match(hint(),/^Hint: /);assert.doesNotMatch(hint()+drillText(),/h4/);
+});
+test('a drill offers Show move on the learner turn',()=>{
+ assert.equal(run(`$('lessonNext').disabled`),false);
+ assert.equal(run(`$('lessonNext').textContent`),'Show move →');
+ run('drillAutoReply()');assert.equal(run('academyState.step'),3);
+ assert.match(drillText(),/Qh4#/);assert.equal(hint(),'');
+});
+test('a drill reply after Back replaces the later moves instead of stacking them',()=>{
+ open(fool);play('e7e5');run('academyState.step--;renderLesson();drillAutoReply()');
+ assert.equal(run('academyState.states.length'),2);
+});
 console.log(`${count} guided hint regressions passed`);
