@@ -70,4 +70,14 @@ test('replay repeats the last spoken lines',async()=>{
  assert.deepEqual(log.played,['voice/'+ids('Hello')+'.mp3','voice/'+ids('Hello')+'.mp3']);
 });
 
+test('voiceReaction speaks one recorded line of the requested kind and ignores unknown kinds',async()=>{
+ reset();const {api,release}=load({manifest:{ids:[]}});const all=Object.values(api.VOICE_REACTIONS).flat();
+ const loaded=load({manifest:{ids:all.map(ids)}});loaded.release();await settle();
+ for(const kind of ['best','mistake','blunder','checkmate','win','loss','draw'])assert.equal(api.VOICE_REACTIONS[kind].length,3,kind);
+ assert.ok(all.every(line=>!/[a-h][1-8]/.test(line)),'reaction lines contain no squares');
+ loaded.api.voiceReaction('blunder');await settle();
+ assert.equal(log.played.length,1);assert.ok(loaded.api.VOICE_REACTIONS.blunder.map(l=>'voice/'+ids(l)+'.mp3').includes(log.played[0]));
+ loaded.api.voiceReaction('nonsense');await settle();assert.equal(log.played.length,1);release();
+});
+
 (async()=>{let count=0;for(const [name,fn] of tests){await fn();count++;console.log('PASS '+name)}console.log(count+' coach voice regressions passed');})().catch(e=>{console.error(e);process.exitCode=1});

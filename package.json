@@ -4,8 +4,8 @@
   "version": "3.0.0-rc.41",
   "description": "End-to-end local browser tests for Chess Coach",
   "scripts": {
-    "test": "node tests/run-tests.cjs && node tests/run-tests.cjs --desktop && node tests/study-browser.cjs && node tests/personal-browser.cjs",
-    "test:webkit": "node tests/run-tests.cjs --webkit && node tests/personal-browser.cjs --webkit",
+    "test": "node tests/run-tests.cjs && node tests/run-tests.cjs --desktop && node tests/study-browser.cjs && node tests/personal-browser.cjs && node tests/voice-browser.cjs",
+    "test:webkit": "node tests/run-tests.cjs --webkit && node tests/personal-browser.cjs --webkit && node tests/voice-browser.cjs --webkit",
     "test:regression": "node tests/run-regressions.cjs",
     "test:core": "node tests/core-regressions.cjs",
     "test:personal": "node tests/personal-coach-regressions.cjs",

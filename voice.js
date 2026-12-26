@@ -20,8 +20,28 @@ function setVoiceEnabled(on){enabled=!!on;localStorage.setItem('cc-voice',enable
 const voiceEnabled=()=>enabled;
 const replayVoice=()=>speak(last);
 audio.addEventListener('ended',()=>{if(current)next();});
+const VOICE_REACTIONS={
+ best:['Yes! That is the move.','Beautiful. Exactly what the position wanted.','Oh, I like that a lot!'],
+ mistake:['Hmm, careful. That one gives something away.','Not quite. There was something better there.','Oof, that lets your opponent back in.'],
+ blunder:['Oh no! That one really hurts.','Ouch! Something just got left hanging.','Wait, wait! That changes everything. Let us look at it.'],
+ checkmate:['Checkmate! You did it!','Yes! Checkmate! What a finish!','That is mate! Brilliant work!'],
+ win:['You won! Great game.','A win! That was well played.','Victory! I am proud of that one.'],
+ loss:['That one got away. We will learn from it.','A tough loss. Let us review what happened.','Not this time. Every loss teaches something.'],
+ draw:['A draw. Hard fought on both sides.','Honors even. That was a battle.','A draw. Not bad at all.']
+};
+function voiceReaction(kind){const lines=VOICE_REACTIONS[kind];if(lines)speak([lines[Math.floor(Math.random()*lines.length)]]);}
+if(typeof document!=='undefined'){
+ // Speak Academy text in reading order, once per render, whenever the lesson panel changes it.
+ // The lesson panel is rebuilt after this script runs, so watch the page and match the three areas by id.
+ const AREAS=['lessonInstructions','lessonExplanation','lessonFeedback'];let changed=new Set(),pending=false;
+ const flush=()=>{pending=false;const lines=AREAS.filter(id=>changed.has(id)).map(id=>document.getElementById(id)?.textContent.trim()).filter(Boolean);changed=new Set();if(lines.length)speak(lines);};
+ if(typeof MutationObserver!=='undefined')new MutationObserver(records=>{for(const r of records){const area=(r.target.nodeType===1?r.target:r.target.parentElement)?.closest?.('#'+AREAS.join(',#'));if(area){changed.add(area.id);if(!pending){pending=true;queueMicrotask(flush);}}}}).observe(document.body,{childList:true,characterData:true,subtree:true});
+ const box=document.getElementById('voiceEnabled');if(box)box.checked=enabled;
+ document.addEventListener('change',e=>{if(e.target?.id==='voiceEnabled')setVoiceEnabled(e.target.checked);});
+ document.addEventListener('click',e=>{if(e.target?.closest?.('#lessonReplay'))replayVoice();});
+}
 fetch('voice/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(Array.isArray(m?.ids))ids=new Set(m.ids);}).catch(()=>{});
-Object.assign(globalThis,{voiceId,speak,stopVoice,setVoiceEnabled,voiceEnabled,replayVoice});
+Object.assign(globalThis,{voiceId,speak,stopVoice,setVoiceEnabled,voiceEnabled,replayVoice,voiceReaction});
 // Dependency-free Node regressions define this hook; browsers never do.
-if(typeof ccVoiceTestHook==='function')ccVoiceTestHook({voiceId,speak,stopVoice,setVoiceEnabled,voiceEnabled,replayVoice,state:()=>({queue,current})});
+if(typeof ccVoiceTestHook==='function')ccVoiceTestHook({voiceId,speak,stopVoice,setVoiceEnabled,voiceEnabled,replayVoice,voiceReaction,VOICE_REACTIONS,state:()=>({queue,current})});
 })();
