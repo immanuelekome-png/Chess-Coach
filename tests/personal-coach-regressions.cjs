@@ -172,6 +172,11 @@ test('small opening and color samples are not ranked or compared',()=>{
 test('king safety counts mates from termination headers and flags a single scan',()=>{
  said('Is my king safe?',/checkmated in 0 of 0 losses and gave checkmate in 1 of 1 win\..*Only 1 game scanned so far\. This is an early look, not a pattern\./);
 });
+test('scanned Chess.com turning points go straight into Academy practice',()=>{
+ const queue=JSON.parse(storage.get('cc-personal-practice-v1')||'[]');
+ assert.ok(queue.some(c=>c.fen===missScan.worst.fen&&c.move==='b8c6'),'turning point not queued');
+ assert.ok(queue.every(c=>!('loss' in c)),'cards keep only schedule fields');
+});
 test('mistake and practice answers use the scanned turning point',()=>{
  const a=said('What should I work on?',/Most common turning point: missed mate, in 1 of 1 scanned game\./);
  assert.deepEqual([a.practice,a.review,a.needsScan],[drill.url,drill.url,true]);

@@ -61,6 +61,8 @@ async function run(){
   const kept=()=>page.evaluate(()=>({cards:studyCards().length,copies:Object.keys(localStorage).filter(k=>k.startsWith('cc-game:')).length}));
   const statsUntouched=async()=>assert.deepEqual(await page.evaluate(()=>[loadStats(),Object.keys(localStorage).filter(k=>k.startsWith('cc-result:')).length]),[{wins:2,losses:1,draws:0},0]);
 
+  // This walk-through drives analysis by hand; automatic analysis is checked at the end.
+  await page.addInitScript(()=>localStorage.setItem('cc-coach-auto','0'));
   await page.goto(url);
   await page.evaluate(()=>localStorage.setItem('cc-stats','{"wins":2,"losses":1,"draws":0}'));
   // Connect is ignored until the archive opens; its first refresh hides Export.
@@ -168,6 +170,25 @@ async function run(){
   assert.deepEqual(await kept(),{cards:1,copies:1});await statsUntouched();
   assert.deepEqual(errors,[]);
   console.log('PASS disconnect, restore from file and final disconnect with no page errors');
+
+  // A first-time player: connecting starts analysis by itself and Academy gets the turning point.
+  const fresh=await (await browser.newContext({...(safari?devices['iPhone 14']:{viewport:{width:1440,height:900}}),serviceWorkers:'block'}));
+  await fresh.route(u=>u.protocol.startsWith('http')&&u.hostname!=='127.0.0.1',route=>route.abort());
+  await fresh.route('https://api.chess.com/**',route=>{const part=new URL(route.request().url()).pathname.replace(API,'');
+   const body=part==='archives'?{archives:Object.keys(months).sort().map(m=>'https://api.chess.com'+API+m)}:months[part]&&{games:months[part]};
+   return route.fulfill({status:body?200:404,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(body||{})});});
+  const p2=await fresh.newPage();p2.setDefaultTimeout(10000);p2.on('pageerror',e=>errors.push(e.message));
+  await p2.goto(url);await p2.waitForFunction(()=>document.querySelector('#pcExport').hidden);
+  await (safari?p2.locator('#pcOpen').tap():p2.locator('#pcOpen').click());await p2.fill('#pcUser',USER);
+  await (safari?p2.locator('#pcSync').tap():p2.locator('#pcSync').click());
+  await p2.waitForFunction(()=>/^Analysis complete\./.test(document.querySelector('#pcStatus').textContent),null,{timeout:120000});
+  assert.deepEqual(await p2.evaluate(()=>studyCards().map(c=>c.move)),['b8c6']);
+  const all=p2.locator('#pcPlan button',{hasText:'Practice all in Academy · 1 due'});
+  await (safari?all.tap():all.click());
+  await p2.waitForFunction(()=>!document.querySelector('#personalCoach').open&&!document.querySelector('#academy').classList.contains('hidden'));
+  assert.match(await p2.locator('#studyQueue').textContent(),/Your positions · 1 due/);
+  assert.deepEqual(errors,[]);
+  console.log('PASS connecting analyzes by itself and sends turning points to Academy');
  }finally{await browser?.close();server.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});
