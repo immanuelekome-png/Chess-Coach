@@ -38,10 +38,12 @@ async function run(){
    // The explanation box shows a step counter; the voice reads the heading and body, not the counter.
    const spoken=await page.evaluate(async()=>{const heard=[],real=window.speak;window.speak=l=>{heard.push(...l);real(l);};
     const t=Object.values(lessons).flat().find(x=>academyLines[x[0]]?.length&&![academyDrills,academyPuzzles,academyPositions,academyLabs,academyReplyLabs].some(t=>t[x[0]])&&x[0]!=='Pins');openLesson(...t);await new Promise(ok=>setTimeout(ok,0));window.speak=real;
-    return {heard,shown:document.getElementById('lessonExplanation').textContent};});
-   assert.match(spoken.shown,/EXPLANATION 1 \//);
+    const hint=document.getElementById('lessonHint');return {heard,shown:document.getElementById('lessonExplanation').textContent,hintPlaced:hint.previousElementSibling?.id==='lessonExplanation'&&hint.getBoundingClientRect().height>0};});
+   assert.ok(spoken.hintPlaced,label+': the hint sits right under the explanation');
+   assert.match(spoken.shown,/MOVE 0 \//);
+   assert.ok(spoken.heard.some(l=>/^Hint: /.test(l)),label+': the hint line is spoken');
    const read=spoken.heard.find(l=>spoken.shown.includes(l.split('. ')[0]))||spoken.heard.join(' | ');
-   assert.ok(spoken.heard.length&&!spoken.heard.some(l=>/EXPLANATION \d/.test(l)),label+': counter is not read: '+read);
+   assert.ok(spoken.heard.length&&!spoken.heard.some(l=>/MOVE \d/.test(l)),label+': counter is not read: '+read);
    await press('#navSettings');
    const box=page.locator('#voiceEnabled');assert.equal(await box.isChecked(),true,label+': voice is on by default');
    const pausedBefore=await page.evaluate(()=>window.__paused);
