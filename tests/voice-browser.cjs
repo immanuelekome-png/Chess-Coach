@@ -28,6 +28,10 @@ async function run(){
    await press('#lessonReplay');
    await page.waitForFunction(n=>window.__played.length>n,before);
    assert.equal(await page.evaluate(()=>window.__played.at(-1)),clip,label+': replay plays the instruction clip again');
+   // Leaving Academy for another screen stops the coach mid-sentence.
+   const pausedAtLeave=await page.evaluate(()=>window.__paused);await press(mobile?'#navPlay':'#closeAcademy');
+   assert.ok(await page.evaluate(n=>window.__paused>n,pausedAtLeave),label+': leaving Academy stops the voice');
+   await press(mobile?'#navAcademy':'#openAcademy');await press('[data-topic="challenges"]');await page.locator('#academyContent .lesson-card',{hasText:'Mate in one'}).first().click();
    // Tapping the board redraws the panel with the same text; the coach must not start over.
    const repeats=await page.evaluate(async()=>{const heard=[],real=window.speak;window.speak=l=>{heard.push(l);real(l);};renderLesson();await new Promise(ok=>setTimeout(ok,0));renderLesson();await new Promise(ok=>setTimeout(ok,0));window.speak=real;return heard;});
    assert.deepEqual(repeats,[],label+': unchanged lesson text is not spoken again');

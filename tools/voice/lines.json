@@ -170,6 +170,11 @@
   "kind": "hint"
  },
  {
+  "id": "127be4db",
+  "text": "When to look for pins. Look for a king or queen lined up behind another piece on a diagonal, rank, or file. Place a bishop, rook, or queen on the same line. Check that no other pieces block the attack.",
+  "kind": "hint"
+ },
+ {
   "id": "127c13f3",
   "text": "Good try! This exercise is teaching Mating nets. Look for e2 → e4.",
   "kind": "hint"
@@ -560,6 +565,11 @@
   "kind": "hint"
  },
  {
+  "id": "4543a733",
+  "text": "Step 4 of 4. The position stays fixed so you can study it.",
+  "kind": "explain"
+ },
+ {
   "id": "45911653",
   "text": "Legal move, but it does not meet the challenge objective. Try another.",
   "kind": "wrong"
@@ -600,6 +610,11 @@
   "kind": "reaction"
  },
  {
+  "id": "4a15d9fd",
+  "text": "Practice recognizing it. Tap the black knight on c6 and see that it cannot legally move. In a real game, Black may try to block the line, challenge your bishop, or move the king to break the pin.",
+  "kind": "hint"
+ },
+ {
   "id": "4a3c54e2",
   "text": "Good try! This exercise is teaching English Opening — Flexible centre. Look for b1 → c3.",
   "kind": "hint"
@@ -627,6 +642,11 @@
  {
   "id": "4c68b550",
   "text": "1... e5 — Meet the centre. Black develops central influence but must still watch the weak f7 square.",
+  "kind": "explain"
+ },
+ {
+  "id": "4e540a63",
+  "text": "Activity versus a target. White can use active pieces, the open c-file and the half-open e-file. The d4 pawn cannot be defended by another pawn, so it may need piece protection.",
   "kind": "explain"
  },
  {
@@ -703,6 +723,11 @@
   "id": "570140db",
   "text": "Sequence complete — review the idea. You have completed the guided moves. Use Back to examine a specific decision, or Restart to try the sequence again. White often uses d4, Bf4, e3, Nf3, c3 and Bd3. The structure is sturdy but you still must react to Black’s threats.",
   "kind": "praise"
+ },
+ {
+  "id": "574274d9",
+  "text": "Step 2 of 4. The position stays fixed so you can study it.",
+  "kind": "explain"
  },
  {
   "id": "57658f28",
@@ -782,6 +807,11 @@
  {
   "id": "64c92db1",
   "text": "The opposing king has no legal escape after the rook controls the back rank.",
+  "kind": "explain"
+ },
+ {
+  "id": "65f8fe2e",
+  "text": "Step 2 of 3. The position stays fixed so you can study it.",
   "kind": "explain"
  },
  {
@@ -1035,6 +1065,11 @@
   "kind": "explain"
  },
  {
+  "id": "8ea52e4c",
+  "text": "Answer the checkpoint to save completion.",
+  "kind": "explain"
+ },
+ {
   "id": "8eaaa3f9",
   "text": "Move 3 — White builds. Gain space and support d5.",
   "kind": "explain"
@@ -1062,6 +1097,11 @@
  {
   "id": "927d4de5",
   "text": "White plays g4?, weakening the diagonal to e1.",
+  "kind": "explain"
+ },
+ {
+  "id": "92af03da",
+  "text": "Step 3 of 4. The position stays fixed so you can study it.",
   "kind": "explain"
  },
  {
@@ -1240,6 +1280,11 @@
   "kind": "explain"
  },
  {
+  "id": "aaa5cc30",
+  "text": "Plans for both sides. White seeks activity and a correctly timed d5 break after the blockader is removed. Black seeks pressure on d4, a blockade and favorable piece exchanges. Do not push d4 blindly into the occupied d5 square.",
+  "kind": "praise"
+ },
+ {
   "id": "ab080cb6",
   "text": "Good try! This exercise is teaching Ruy Lopez — Pressure. Look for f1 → b5.",
   "kind": "hint"
@@ -1410,6 +1455,11 @@
   "kind": "praise"
  },
  {
+  "id": "bf494f1d",
+  "text": "Use the rook actively. A rook behind a passed pawn can support its advance without repeatedly moving out of its way. Here a black pawn on a7 remains ahead on the same file, so White’s a5 pawn is not yet passed.",
+  "kind": "explain"
+ },
+ {
   "id": "bf84a14e",
   "text": "A chain is a diagonal line of pawns supporting one another. Its base is often the most vulnerable point. Attack the base of the chain; avoid moving pawns that leave backward or isolated weaknesses.",
   "kind": "explain"
@@ -1575,6 +1625,11 @@
   "kind": "praise"
  },
  {
+  "id": "d3b6d566",
+  "text": "Compare plans, not slogans. Check pawn breaks, checks and king activity before moving. An active rook may be more useful than a rook tied to passive defense; the right choice depends on concrete threats.",
+  "kind": "explain"
+ },
+ {
   "id": "d565e683",
   "text": "Expect a contest. Black can play ...Rd8 to oppose White’s rook. An open file is an avenue for activity, not an automatic advantage.",
   "kind": "explain"
@@ -1700,6 +1755,11 @@
   "kind": "explain"
  },
  {
+  "id": "e23068dd",
+  "text": "Step 3 of 3. The position stays fixed so you can study it.",
+  "kind": "explain"
+ },
+ {
   "id": "e249267c",
   "text": "Coordinate queen and bishop to attack f7 after a defensive mistake. Practice the threat and the finishing move, not a reliable opening repertoire.",
   "kind": "explain"
@@ -1713,6 +1773,11 @@
   "id": "e47374f5",
   "text": "That one got away. We will learn from it.",
   "kind": "reaction"
+ },
+ {
+  "id": "e578c5f0",
+  "text": "Why this is a pin. The knight on c6 cannot legally move away because your bishop would then attack the king on e8. This is an ABSOLUTE PIN. It is useful because it restricts the knight’s mobility.",
+  "kind": "explain"
  },
  {
   "id": "e58e590d",

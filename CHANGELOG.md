@@ -5,7 +5,8 @@
 - Settings → Sound has a Coach voice switch (on by default). Clips download the first time they play and stay available offline; app updates keep them.
 - Mixed practice, Review your mistake and lab exercises stay text only: their wording changes each time.
 - Redrawing a lesson (for example tapping the board) does not restart the coach. Clips are served to the audio player in byte ranges from the offline cache, which phones need.
-- Added 11 voice regressions, 2 service-worker voice-cache regressions and phone/desktop browser checks (also on WebKit). Clips are made with tools/voice (see its README).
+- Leaving Academy stops the coach. Fixed-position lessons such as Pins speak every explanation step. Lines asked for before the clip list loads still play. HTML error pages are never stored as clips.
+- Added 14 voice regressions, 4 service-worker voice-cache regressions and phone/desktop browser checks (also on WebKit). Clips are made with tools/voice (see its README).
 
 # 3.0.0-rc.41 — Personal coach checks and seventh-rank rooks
 

@@ -1,22 +1,23 @@
 // Coach voice: plays pre-recorded clips (voice/<id>.mp3) for text the coach shows. See tools/voice/README.md.
 (()=>{
-let ids=null,queue=[],current=null,last=[],enabled=localStorage.getItem('cc-voice')!=='0';
+let ids=null,queue=[],current=null,last=[],waiting=null,generation=0,unlocked=false,enabled=localStorage.getItem('cc-voice')!=='0';
 const audio=new Audio();
 function voiceId(text){
  let h=0x811c9dc5;for(const b of new TextEncoder().encode(String(text).trim().replace(/\s+/g,' '))){h^=b;h=Math.imul(h,0x01000193)>>>0;}
  return h.toString(16).padStart(8,'0');
 }
-function stopVoice(){queue=[];if(current){current=null;audio.pause();}}
+function stopVoice(){generation++;queue=[];waiting=null;current=null;audio.pause();}
 function next(){
  current=queue.shift()||null;if(!current)return;
  audio.src='voice/'+current+'.mp3';
- audio.play().catch(()=>{queue=[];current=null;});
+ const g=generation;audio.play().catch(()=>{if(g===generation){queue=[];current=null;}});// a stale clip's rejection must not cancel newer lines
 }
 function speak(lines){
- stopVoice();if(!enabled||!ids)return;
- last=lines;queue=lines.map(voiceId).filter(id=>ids.has(id));next();
+ stopVoice();if(!enabled)return;last=lines;
+ if(!ids){waiting=lines;return;}// played when the manifest arrives
+ queue=lines.map(voiceId).filter(id=>ids.has(id));next();
 }
-function setVoiceEnabled(on){enabled=!!on;localStorage.setItem('cc-voice',enabled?'1':'0');if(!enabled)stopVoice();}
+function setVoiceEnabled(on){enabled=!!on;if(!enabled)stopVoice();try{localStorage.setItem('cc-voice',enabled?'1':'0');}catch{}}
 const voiceEnabled=()=>enabled;
 const replayVoice=()=>speak(last);
 audio.addEventListener('ended',()=>{if(current)next();});
@@ -44,11 +45,11 @@ if(typeof document!=='undefined'){
  const box=document.getElementById('voiceEnabled');if(box)box.checked=enabled;
  document.addEventListener('change',e=>{if(e.target?.id==='voiceEnabled')setVoiceEnabled(e.target.checked);});
  document.addEventListener('click',e=>{if(e.target?.closest?.('#lessonReplay'))replayVoice();});
- // iPhone only lets an audio element play later (after Stockfish answers) once a tap has played it.
+ // iPhone only lets an audio element play later (after Stockfish answers) once a tap has played it; retry until one works.
  const SILENCE='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
- document.addEventListener('pointerdown',()=>{if(current)return;audio.src=SILENCE;audio.play().catch(()=>{});},{once:true,capture:true});
+ document.addEventListener('pointerdown',()=>{if(unlocked||current)return;audio.src=SILENCE;audio.play().then(()=>{unlocked=true;},()=>{});},{capture:true});
 }
-fetch('voice/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(Array.isArray(m?.ids))ids=new Set(m.ids);}).catch(()=>{});
+fetch('voice/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(Array.isArray(m?.ids)){ids=new Set(m.ids);if(waiting)speak(waiting);}}).catch(()=>{});
 Object.assign(globalThis,{voiceId,speak,stopVoice,setVoiceEnabled,voiceEnabled,replayVoice,voiceReaction,VOICE_REACTIONS});
 // Dependency-free Node regressions define this hook; browsers never do.
 if(typeof ccVoiceTestHook==='function')ccVoiceTestHook({voiceId,speak,stopVoice,setVoiceEnabled,voiceEnabled,replayVoice,voiceReaction,VOICE_REACTIONS,state:()=>({queue,current})});

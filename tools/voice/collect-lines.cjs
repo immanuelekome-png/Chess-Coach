@@ -31,6 +31,11 @@ const kindOf=text=>/^(Move|Step) \d+ of \d+/.test(text)?'explain'
       submitLessonMove(a,lessonMove(a.states[a.step],want));await settle();
       if(academyState.step===step){lessonAdvance(lessonMove(a.states[a.step],want));await settle();}
      }
+     // Fixed positions (Pins, study lessons) advance with Next instead of moves.
+     for(let guard=0;guard<30&&academyState&&(academyState.pin||academyState.study)&&!academyState.finished;guard++){
+      const before=academyState.step;document.getElementById('lessonNext').click();await settle();
+      if(academyState.step===before&&!academyState.finished)break;
+     }
     }catch(e){skipped.push(title+' ('+e.message+')');}
    }
    return {lines:[...seen],reactions:Object.values(VOICE_REACTIONS).flat(),skipped};
@@ -44,6 +49,9 @@ const kindOf=text=>/^(Move|Step) \d+ of \d+/.test(text)?'explain'
   const notes=await page.evaluate(()=>Object.values(academyPuzzles).map(p=>p.note));
   const texts=list.map(r=>r.text).join('\n');
   for(const note of notes)if(!texts.includes(note.trim().replace(/\s+/g,' ')))throw Error('Puzzle note never shown: '+note);
+  // Fixed-position lessons step through explanations, not moves: every step's heading must be heard.
+  const headings=await page.evaluate(()=>[...pinLessonSteps.map(x=>x.title),...Object.values(academyPositions).filter(d=>!d.line.length).flatMap(d=>d.notes.map(n=>n[0]))]);
+  for(const h of headings)if(!texts.includes(h.trim().replace(/\s+/g,' ')))throw Error('Study step never shown: '+h);
   fs.writeFileSync(out,JSON.stringify(list,null,1)+'\n');
   console.log(list.length+' lines, '+list.reduce((n,r)=>n+r.text.length,0)+' characters → '+path.relative(process.cwd(),out));
   if(skipped.length)console.log('Skipped: '+skipped.join('; '));

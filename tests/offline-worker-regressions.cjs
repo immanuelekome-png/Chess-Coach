@@ -2,7 +2,7 @@ const buildVersion=require('node:fs').readFileSync(require('node:path').join(__d
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const root='https://example.test/Chess-Coach/',maps=new Map(),handlers={};let down=false,badPath='',wrongBuild=false,quota=false,skips=0,claims=0,count=0;
 const key=x=>typeof x==='string'?x:x.url;
-async function network(request){if(down)throw Error('offline');if(typeof request!=='string'&&request.headers?.get('range'))return new Response('as',{status:206});const u=new URL(key(request));if(u.pathname===badPath)return new Response('unavailable',{status:503});return new Response(u.pathname.endsWith('/')||u.pathname.endsWith('/index.html')?'<script>const APP_VERSION="'+(wrongBuild?'old':buildVersion)+'";</script>':'asset',{status:200});}
+async function network(request){if(down)throw Error('offline');if(typeof request!=='string'&&request.headers?.get('range'))return new Response('as',{status:206});const u=new URL(key(request));if(u.pathname===badPath)return new Response('unavailable',{status:503});if(u.pathname.endsWith('/voice/0fa11bac.mp3'))return new Response('<!doctype html>Not found',{status:200,headers:{'Content-Type':'text/html'}});if(u.pathname.endsWith('.mp3'))return new Response('asset',{status:200,headers:{'Content-Type':'audio/mpeg'}});return new Response(u.pathname.endsWith('/')||u.pathname.endsWith('/index.html')?'<script>const APP_VERSION="'+(wrongBuild?'old':buildVersion)+'";</script>':'asset',{status:200});}
 class Cache{constructor(){this.map=new Map();}async match(k){return this.map.get(key(k))?.clone();}async put(k,r){if(quota)throw Error('quota');if(r.status===206)throw TypeError('Partial response is unsupported');this.map.set(key(k),r.clone());}async addAll(requests){const responses=await Promise.all(requests.map(network));if(responses.some(r=>!r.ok))throw Error('download failed');for(let i=0;i<requests.length;i++)await this.put(requests[i],responses[i]);}}
 const caches={async open(n){if(!maps.has(n))maps.set(n,new Cache());return maps.get(n);},async keys(){return [...maps.keys()];},async delete(n){return maps.delete(n);}};
 const context=vm.createContext({Request,Response,URL,AbortController,setTimeout,clearTimeout,caches,fetch:network,self:{location:{href:root+'sw.js',origin:new URL(root).origin},clients:{async claim(){claims++;}},async skipWaiting(){skips++;},addEventListener(type,handler){handlers[type]=handler;}}});
@@ -32,6 +32,15 @@ const test=async(name,fn)=>{await fn();count++;console.log('PASS '+name);};
   down=true;const part=await run('serveVoice')(new Request(clip,{headers:{Range:'bytes=1-3'}}));
   assert.equal(part.status,206);assert.equal(part.headers.get('Content-Range'),'bytes 1-3/5');assert.equal(await part.text(),'sse');
   const whole=await run('serveVoice')(new Request(clip));assert.equal(whole.status,200);down=false;
+ });
+ await test('an HTML page answered for a clip is never cached as audio',async()=>{
+  const clip=root+'voice/0fa11bac.mp3';await run('serveVoice')(new Request(clip));
+  assert.equal(await (await caches.open(run('VOICE_CACHE'))).match(clip),undefined);
+ });
+ await test('suffix and differently cased byte ranges are answered with partial content',async()=>{
+  const clip=root+'voice/0badc0de.mp3';down=true;
+  const tail=await run('serveVoice')(new Request(clip,{headers:{Range:'bytes=-2'}}));assert.equal(tail.status,206);assert.equal(tail.headers.get('Content-Range'),'bytes 3-4/5');assert.equal(await tail.text(),'et');
+  const cased=await run('serveVoice')(new Request(clip,{headers:{Range:'Bytes=0-1'}}));assert.equal(cased.status,206);assert.equal(await cased.text(),'as');down=false;
  });
  console.log(`${count} offline worker regressions passed`);
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -28,11 +28,13 @@ async function serveAsset(request){
 // Media elements ask for byte ranges: fetch and cache the whole clip, then answer the range from it.
 async function serveVoice(request){
  const cache=await caches.open(VOICE_CACHE);let whole=await cache.match(request.url);
- if(!whole?.ok){try{whole=await fetch(request.url);}catch{return new Response('',{status:504});}if(!whole.ok)return whole;try{await cache.put(request.url,whole.clone());}catch{}}
- const range=/^bytes=(\d+)-(\d*)$/.exec(request.headers.get('range')||'');if(!range)return whole;
- const body=await whole.arrayBuffer(),start=Number(range[1]),end=Math.min(range[2]?Number(range[2]):body.byteLength-1,body.byteLength-1);
- if(start>end)return new Response('',{status:416,headers:{'Content-Range':'bytes */'+body.byteLength}});
- return new Response(body.slice(start,end+1),{status:206,headers:{'Content-Type':whole.headers.get('Content-Type')||'audio/mpeg','Content-Range':'bytes '+start+'-'+end+'/'+body.byteLength,'Content-Length':String(end-start+1)}});
+ if(!whole?.ok){try{whole=await fetch(request.url);}catch{return new Response('',{status:504});}
+  // Only real audio is kept: an HTML error page answered with 200 must not live in the release-proof cache.
+  if(!whole.ok||!/^audio\//i.test(whole.headers.get('Content-Type')||''))return whole;try{await cache.put(request.url,whole.clone());}catch{}}
+ const range=/^bytes=(\d*)-(\d*)$/i.exec((request.headers.get('range')||'').trim());if(!range||!range[1]&&!range[2])return whole;
+ const body=await whole.arrayBuffer(),size=body.byteLength,start=range[1]?Number(range[1]):Math.max(0,size-Number(range[2])),end=range[1]&&range[2]?Math.min(Number(range[2]),size-1):size-1;
+ if(start>end)return new Response('',{status:416,headers:{'Content-Range':'bytes */'+size}});
+ return new Response(body.slice(start,end+1),{status:206,headers:{'Content-Type':whole.headers.get('Content-Type')||'audio/mpeg','Content-Range':'bytes '+start+'-'+end+'/'+size,'Content-Length':String(end-start+1)}});
 }
 self.addEventListener('install',event=>event.waitUntil(cacheAppFiles()));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('chess-coach-')&&k!==CACHE).map(k=>caches.delete(k))))])));

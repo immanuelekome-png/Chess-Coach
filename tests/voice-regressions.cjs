@@ -1,26 +1,26 @@
 // Dependency-free coach voice regressions: voice.js runs in a VM with a fake Audio element.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const source=fs.readFileSync(path.join(__dirname,'../voice.js'),'utf8');
-const log={played:[],paused:0};let rejectNext=false;
+const log={played:[],paused:0};let rejectNext=false,held=null;
 class FakeAudio{
  constructor(){this.listeners={};FakeAudio.last=this;}
  addEventListener(type,fn){this.listeners[type]=fn;}
- play(){if(rejectNext){rejectNext=false;return Promise.reject(Object.assign(Error('blocked'),{name:'NotAllowedError'}));}log.played.push(this.src);return Promise.resolve();}
+ play(){if(held){log.played.push(this.src);return new Promise((ok,no)=>held.push({ok,no}));}if(rejectNext){rejectNext=false;return Promise.reject(Object.assign(Error('blocked'),{name:'NotAllowedError'}));}log.played.push(this.src);return Promise.resolve();}
  pause(){log.paused++;}
  end(){this.listeners.ended?.();}
 }
-function load({manifest,fetchFails=false,stored=null,document}={}){
+function load({manifest,fetchFails=false,stored=null,document,storageFails=false}={}){
  const storage=new Map(stored?Object.entries(stored):[]);let api,release;
  const manifestReady=new Promise(ok=>release=ok);
  const ctx=vm.createContext({console,Audio:FakeAudio,TextEncoder,Promise,setTimeout,queueMicrotask,
-  localStorage:{getItem:k=>storage.has(k)?storage.get(k):null,setItem:(k,v)=>storage.set(k,String(v))},
+  localStorage:{getItem:k=>storage.has(k)?storage.get(k):null,setItem:(k,v)=>{if(storageFails)throw Error('quota');storage.set(k,String(v));}},
   fetch:async()=>{await manifestReady;if(fetchFails)throw TypeError('offline');return {ok:true,json:async()=>manifest};},
   ccVoiceTestHook:x=>api=x,...(document?{document}:{})});
  vm.runInContext(source,ctx);
  return {api,storage,release};
 }
 const settle=()=>new Promise(ok=>setTimeout(ok,0));
-const reset=()=>{log.played=[];log.paused=0;rejectNext=false;};
+const reset=()=>{log.played=[];log.paused=0;rejectNext=false;held=null;};
 const tests=[];const test=(name,fn)=>tests.push([name,fn]);
 let ids;
 
@@ -60,8 +60,8 @@ test('a blocked play is ignored without throwing',async()=>{
  rejectNext=true;api.speak(['Hello','Second line']);await settle();await settle();
  assert.equal(log.played.length,0);assert.equal(api.state().queue.length,0);
 });
-test('nothing plays before the manifest loads or when it cannot load',async()=>{
- reset();const early=load({manifest:{ids:[ids('Hello')]}});early.api.speak(['Hello']);early.release();await settle();assert.equal(log.played.length,0);
+test('nothing plays when the manifest cannot load',async()=>{
+ reset();
  const broken=load({fetchFails:true});broken.release();await settle();broken.api.speak(['Hello']);await settle();assert.equal(log.played.length,0);
 });
 test('replay repeats the last spoken lines',async()=>{
@@ -88,11 +88,30 @@ test('every collected coach line has a recorded clip listed in the manifest',()=
  for(const l of lines)assert.equal(ids(l.text),l.id,'collected id matches voiceId: '+l.text);
 });
 
-test('the first tap plays a silent sound once so later reactions may play on iPhone',async()=>{
+test('a tap plays a silent sound until one succeeds, so later reactions may play on iPhone',async()=>{
  reset();const listeners={};const document={body:{},getElementById:()=>null,addEventListener(type,fn,opts){(listeners[type]??=[]).push([fn,opts]);}};
  const {release}=load({manifest:{ids:[]},document});release();await settle();
- const taps=listeners.pointerdown||[];assert.equal(taps.length,1);assert.equal(taps[0][1].once,true);
- taps[0][0]();await settle();assert.equal(log.played.length,1);assert.match(log.played[0],/^data:audio\/wav;base64,/);
+ const tap=listeners.pointerdown[0][0];
+ rejectNext=true;tap();await settle();assert.equal(log.played.length,0,'blocked attempt');
+ tap();await settle();assert.equal(log.played.length,1);assert.match(log.played[0],/^data:audio\/wav;base64,/);
+ tap();await settle();assert.equal(log.played.length,1,'no more unlock attempts after one worked');
+});
+test('a late rejection from an earlier clip does not cancel the newer line',async()=>{
+ reset();const {api,release}=load({manifest:{ids:[ids('Hello'),ids('Second line'),ids('Third')]}});release();await settle();
+ held=[];api.speak(['Hello']);await settle();api.speak(['Second line','Third']);await settle();
+ held[0].no(Object.assign(Error('aborted'),{name:'AbortError'}));await settle();
+ assert.equal(api.state().current,ids('Second line'));assert.deepEqual(api.state().queue,[ids('Third')]);
+ const paused=log.paused;api.setVoiceEnabled(false);assert.ok(log.paused>paused,'switching off pauses the newer clip');
+});
+test('a line requested before the manifest loads plays once it arrives and can be replayed',async()=>{
+ reset();const {api,release}=load({manifest:{ids:[ids('Hello')]}});api.speak(['Hello']);await settle();assert.equal(log.played.length,0);
+ release();await settle();await settle();assert.deepEqual(log.played,['voice/'+ids('Hello')+'.mp3']);
+ FakeAudio.last.end();api.replayVoice();await settle();assert.equal(log.played.length,2);
+});
+test('switching voice off stops playback even when saving the setting fails',async()=>{
+ reset();const {api,release}=load({manifest:{ids:[ids('Hello')]},storageFails:true});release();await settle();
+ api.speak(['Hello']);await settle();const paused=log.paused;
+ assert.doesNotThrow(()=>api.setVoiceEnabled(false));assert.ok(log.paused>paused);assert.equal(api.voiceEnabled(),false);
 });
 
 (async()=>{let count=0;for(const [name,fn] of tests){await fn();count++;console.log('PASS '+name)}console.log(count+' coach voice regressions passed');})().catch(e=>{console.error(e);process.exitCode=1});
