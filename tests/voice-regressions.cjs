@@ -1,0 +1,73 @@
+// Dependency-free coach voice regressions: voice.js runs in a VM with a fake Audio element.
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(path.join(__dirname,'../voice.js'),'utf8');
+const log={played:[],paused:0};let rejectNext=false;
+class FakeAudio{
+ constructor(){this.listeners={};FakeAudio.last=this;}
+ addEventListener(type,fn){this.listeners[type]=fn;}
+ play(){if(rejectNext){rejectNext=false;return Promise.reject(Object.assign(Error('blocked'),{name:'NotAllowedError'}));}log.played.push(this.src);return Promise.resolve();}
+ pause(){log.paused++;}
+ end(){this.listeners.ended?.();}
+}
+function load({manifest,fetchFails=false,stored=null}={}){
+ const storage=new Map(stored?Object.entries(stored):[]);let api,release;
+ const manifestReady=new Promise(ok=>release=ok);
+ const ctx=vm.createContext({console,Audio:FakeAudio,TextEncoder,Promise,setTimeout,queueMicrotask,
+  localStorage:{getItem:k=>storage.has(k)?storage.get(k):null,setItem:(k,v)=>storage.set(k,String(v))},
+  fetch:async()=>{await manifestReady;if(fetchFails)throw TypeError('offline');return {ok:true,json:async()=>manifest};},
+  ccVoiceTestHook:x=>api=x});
+ vm.runInContext(source,ctx);
+ return {api,storage,release};
+}
+const settle=()=>new Promise(ok=>setTimeout(ok,0));
+const reset=()=>{log.played=[];log.paused=0;rejectNext=false;};
+const tests=[];const test=(name,fn)=>tests.push([name,fn]);
+let ids;
+
+test('voiceId is FNV-1a over UTF-8 and ignores spacing differences',()=>{
+ const {api}=load();ids=id=>api.voiceId(id);
+ assert.equal(api.voiceId(''),'811c9dc5');assert.equal(api.voiceId('a'),'e40c292c');
+ assert.equal(api.voiceId('  Hello   world '),api.voiceId('Hello world'));
+ assert.notEqual(api.voiceId('Fool’s Mate'),api.voiceId("Fool's Mate"));
+});
+test('speak plays listed lines in order and skips unknown text',async()=>{
+ reset();const {api,release}=load({manifest:{ids:[ids('Hello'),ids('Second line')]}});release();await settle();
+ api.speak(['Hello','Unknown','Second line']);await settle();
+ assert.deepEqual(log.played,['voice/'+ids('Hello')+'.mp3']);
+ FakeAudio.last.end();await settle();
+ assert.deepEqual(log.played,['voice/'+ids('Hello')+'.mp3','voice/'+ids('Second line')+'.mp3']);
+ FakeAudio.last.end();await settle();assert.equal(log.played.length,2);
+});
+test('a new line stops the current clip and drops the old queue',async()=>{
+ reset();const {api,release}=load({manifest:{ids:[ids('Hello'),ids('Second line')]}});release();await settle();
+ api.speak(['Hello','Hello']);await settle();api.speak(['Second line']);await settle();
+ assert.ok(log.paused>=1);assert.equal(log.played.at(-1),'voice/'+ids('Second line')+'.mp3');
+ FakeAudio.last.end();await settle();assert.equal(log.played.length,2);
+});
+test('switching voice off stops playback, saves the choice and silences later lines',async()=>{
+ reset();const {api,storage,release}=load({manifest:{ids:[ids('Hello'),ids('Second line')]}});release();await settle();
+ api.speak(['Hello','Second line']);await settle();api.setVoiceEnabled(false);
+ assert.ok(log.paused>=1);assert.equal(storage.get('cc-voice'),'0');assert.equal(api.voiceEnabled(),false);
+ FakeAudio.last.end();api.speak(['Hello']);await settle();assert.equal(log.played.length,1);
+ api.setVoiceEnabled(true);assert.equal(storage.get('cc-voice'),'1');
+});
+test('a saved off choice is respected at start',async()=>{
+ reset();const {api,release}=load({manifest:{ids:[ids('Hello')]},stored:{'cc-voice':'0'}});release();await settle();
+ assert.equal(api.voiceEnabled(),false);api.speak(['Hello']);await settle();assert.equal(log.played.length,0);
+});
+test('a blocked play is ignored without throwing',async()=>{
+ reset();const {api,release}=load({manifest:{ids:[ids('Hello'),ids('Second line')]}});release();await settle();
+ rejectNext=true;api.speak(['Hello','Second line']);await settle();await settle();
+ assert.equal(log.played.length,0);assert.equal(api.state().queue.length,0);
+});
+test('nothing plays before the manifest loads or when it cannot load',async()=>{
+ reset();const early=load({manifest:{ids:[ids('Hello')]}});early.api.speak(['Hello']);early.release();await settle();assert.equal(log.played.length,0);
+ const broken=load({fetchFails:true});broken.release();await settle();broken.api.speak(['Hello']);await settle();assert.equal(log.played.length,0);
+});
+test('replay repeats the last spoken lines',async()=>{
+ reset();const {api,release}=load({manifest:{ids:[ids('Hello')]}});release();await settle();
+ api.speak(['Hello']);await settle();FakeAudio.last.end();api.replayVoice();await settle();
+ assert.deepEqual(log.played,['voice/'+ids('Hello')+'.mp3','voice/'+ids('Hello')+'.mp3']);
+});
+
+(async()=>{let count=0;for(const [name,fn] of tests){await fn();count++;console.log('PASS '+name)}console.log(count+' coach voice regressions passed');})().catch(e=>{console.error(e);process.exitCode=1});
