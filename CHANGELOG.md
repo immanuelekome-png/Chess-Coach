@@ -4,7 +4,8 @@
 - In games, the live coach adds short spoken reactions to Best moves, Mistakes and Blunders, and to a checkmate, win, loss or draw. The full analysis stays on screen as text.
 - Settings → Sound has a Coach voice switch (on by default). Clips download the first time they play and stay available offline; app updates keep them.
 - Mixed practice, Review your mistake and lab exercises stay text only: their wording changes each time.
-- Added 10 voice regressions, a service-worker voice-cache regression and phone/desktop browser checks (also on WebKit). Clips are made with tools/voice (see its README).
+- Redrawing a lesson (for example tapping the board) does not restart the coach. Clips are served to the audio player in byte ranges from the offline cache, which phones need.
+- Added 11 voice regressions, 2 service-worker voice-cache regressions and phone/desktop browser checks (also on WebKit). Clips are made with tools/voice (see its README).
 
 # 3.0.0-rc.41 — Personal coach checks and seventh-rank rooks
 

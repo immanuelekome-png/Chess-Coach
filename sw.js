@@ -25,9 +25,14 @@ async function serveAsset(request){
  const url=new URL(request.url);url.search='';const cache=await caches.open(CACHE),cached=await cache.match(url.href);if(cached?.ok)return cached;
  const response=await fetch(new Request(request,{cache:'no-cache'}));if(response.ok){try{await cache.put(url.href,response.clone());}catch{}}return response;
 }
+// Media elements ask for byte ranges: fetch and cache the whole clip, then answer the range from it.
 async function serveVoice(request){
- const cache=await caches.open(VOICE_CACHE),cached=await cache.match(request.url);if(cached?.ok)return cached;
- try{const response=await fetch(request);if(response.ok){try{await cache.put(request.url,response.clone());}catch{}}return response;}catch{return new Response('',{status:504});}
+ const cache=await caches.open(VOICE_CACHE);let whole=await cache.match(request.url);
+ if(!whole?.ok){try{whole=await fetch(request.url);}catch{return new Response('',{status:504});}if(!whole.ok)return whole;try{await cache.put(request.url,whole.clone());}catch{}}
+ const range=/^bytes=(\d+)-(\d*)$/.exec(request.headers.get('range')||'');if(!range)return whole;
+ const body=await whole.arrayBuffer(),start=Number(range[1]),end=Math.min(range[2]?Number(range[2]):body.byteLength-1,body.byteLength-1);
+ if(start>end)return new Response('',{status:416,headers:{'Content-Range':'bytes */'+body.byteLength}});
+ return new Response(body.slice(start,end+1),{status:206,headers:{'Content-Type':whole.headers.get('Content-Type')||'audio/mpeg','Content-Range':'bytes '+start+'-'+end+'/'+body.byteLength,'Content-Length':String(end-start+1)}});
 }
 self.addEventListener('install',event=>event.waitUntil(cacheAppFiles()));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('chess-coach-')&&k!==CACHE).map(k=>caches.delete(k))))])));

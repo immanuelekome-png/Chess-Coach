@@ -9,13 +9,13 @@ class FakeAudio{
  pause(){log.paused++;}
  end(){this.listeners.ended?.();}
 }
-function load({manifest,fetchFails=false,stored=null}={}){
+function load({manifest,fetchFails=false,stored=null,document}={}){
  const storage=new Map(stored?Object.entries(stored):[]);let api,release;
  const manifestReady=new Promise(ok=>release=ok);
  const ctx=vm.createContext({console,Audio:FakeAudio,TextEncoder,Promise,setTimeout,queueMicrotask,
   localStorage:{getItem:k=>storage.has(k)?storage.get(k):null,setItem:(k,v)=>storage.set(k,String(v))},
   fetch:async()=>{await manifestReady;if(fetchFails)throw TypeError('offline');return {ok:true,json:async()=>manifest};},
-  ccVoiceTestHook:x=>api=x});
+  ccVoiceTestHook:x=>api=x,...(document?{document}:{})});
  vm.runInContext(source,ctx);
  return {api,storage,release};
 }
@@ -86,6 +86,13 @@ test('every collected coach line has a recorded clip listed in the manifest',()=
  const missing=lines.filter(l=>!listed.has(l.id)||!fs.existsSync(path.join(__dirname,'../voice',l.id+'.mp3')));
  assert.equal(missing.length,0,missing.length+' of '+lines.length+' lines have no clip; run tools/voice/record.py');
  for(const l of lines)assert.equal(ids(l.text),l.id,'collected id matches voiceId: '+l.text);
+});
+
+test('the first tap plays a silent sound once so later reactions may play on iPhone',async()=>{
+ reset();const listeners={};const document={body:{},getElementById:()=>null,addEventListener(type,fn,opts){(listeners[type]??=[]).push([fn,opts]);}};
+ const {release}=load({manifest:{ids:[]},document});release();await settle();
+ const taps=listeners.pointerdown||[];assert.equal(taps.length,1);assert.equal(taps[0][1].once,true);
+ taps[0][0]();await settle();assert.equal(log.played.length,1);assert.match(log.played[0],/^data:audio\/wav;base64,/);
 });
 
 (async()=>{let count=0;for(const [name,fn] of tests){await fn();count++;console.log('PASS '+name)}console.log(count+' coach voice regressions passed');})().catch(e=>{console.error(e);process.exitCode=1});
