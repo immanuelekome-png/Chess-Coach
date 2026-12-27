@@ -643,12 +643,41 @@ function chooseLessonPromotion(piece){
  const a=academyState,pending=a?.pendingPromotion;if(!pending||pending.step!==a.step)return;
  const m=pending.moves.find(m=>m.promo===piece);if(!m)return;a.pendingPromotion=null;submitLessonMove(a,m);
 }
+function mateFeedback(after){
+ if(!inCheck(after,after.turn))return 'That move does not give check. Try again.';
+ const reply=legal(after)[0];
+ if(!reply){
+  const king=after.b.indexOf(after.turn==='w'?'K':'k');
+  const checker=after.b.findIndex((p,i)=>color(p)===enemy(after.turn)&&pieceAttacksSquare(after,i,king));
+  return 'The '+pieceName(after.b[checker])+' gives checkmate because the king cannot escape and no piece can capture or block.';
+ }
+ const defender=pieceName(after.b[reply.f]),square=coord(reply.t);
+ if(after.b[reply.t]!=='.'||reply.ep)return 'That is check, but the '+defender+' can capture on '+square+'.';
+ return 'That is check, but the '+(defender==='king'?'king can escape to ':defender+' can block on ')+square+'.';
+}
+function lessonLoss(before,m,after,reply){
+ const victim=reply.ep?'p':after.b[reply.t];
+ if(victim==='.')return '';
+ const gain=(m.ep?100:value[before.b[m.t].toLowerCase()]||0)+(m.promo?value[m.promo]-100:0);
+ const next=make(after,reply);
+ const recapture=legal(next).some(r=>r.t===reply.t);
+ const cost=recapture?value[next.b[reply.t].toLowerCase()]:0;
+ return value[victim.toLowerCase()]>gain+cost+20?pieceName(victim):'';
+}
+function wrongLessonMove(s,m,fallback){
+ const after=make(s,m);
+ for(const reply of legal(after)){
+  const lost=lessonLoss(s,m,after,reply);
+  if(lost)return 'Your opponent can take your '+lost+' and win material. Look again, or tap Show move.';
+ }
+ return fallback;
+}
 function submitLessonMove(a,m){
  if(academyState!==a||!m)return;const s=a.states[a.step],wanted=a.line[a.step];if(!a.puzzle&&!a.reviewPractice&&a.line&&a.step>=a.line.length){a.selected=-1;renderLesson();return;}
  const u=coord(m.f)+coord(m.t)+(m.promo||'');
- if(a.drill){const expected=a.line[a.step];if(u!==expected){recordDrillAttempt(a.title,false);a.selected=-1;renderLesson();$('lessonFeedback').textContent='Not quite. That move is legal, but it is not the drill move. Use the hint, or tap Show move.';return;}recordDrillAttempt(a.title,true);lessonAdvance(m);if(a.step>=a.line.length){const after=a.states[a.step];$('lessonFeedback').textContent=legal(after).length===0&&inCheck(after,after.turn)?'Checkmate! Combination completed.':'Sequence completed.';}else $('lessonFeedback').textContent='Correct. Now play the scripted opponent reply.';return;}
- if(a.puzzle){const after=make(s,m);if(a.reviewPractice){evaluatePracticeMove(a,m,after);return;}const success=academyObjective(academyPuzzles[a.title],s,after,m);const underpromotion=academyPuzzles[a.title].type==='knightPromotionCheck';const feedback=success?(underpromotion?'Objective achieved! The knight on g8 checks the king on f6. A queen, rook or bishop on g8 would not give this check.':'Objective achieved! Well done.'):(underpromotion?'That promotion is legal, but it does not give the required knight check. From g8, a knight attacks f6. The pawn stays on g7 so you can try again.':'Legal move, but it does not meet the challenge objective. Try another.');if(success){lessonAdvance(m);$('lessonFeedback').textContent=feedback;}else{a.selected=-1;renderLesson();$('lessonFeedback').textContent=feedback;}return;}
- if(wanted&&u!==wanted){a.selected=-1;renderLesson();$('lessonFeedback').textContent='Not quite. That move is legal, but it is not the lesson move. Look again, or tap Show move.';return;}
+ if(a.drill){const expected=a.line[a.step];if(u!==expected){recordDrillAttempt(a.title,false);a.selected=-1;renderLesson();$('lessonFeedback').textContent=wrongLessonMove(s,m,'Not quite. That move is legal, but it is not the drill move. Use the hint, or tap Show move.');return;}recordDrillAttempt(a.title,true);lessonAdvance(m);if(a.step>=a.line.length){const after=a.states[a.step];$('lessonFeedback').textContent=legal(after).length===0&&inCheck(after,after.turn)?'Checkmate! Combination completed.':'Sequence completed.';}else $('lessonFeedback').textContent='Correct. Now play the scripted opponent reply.';return;}
+ if(a.puzzle){const after=make(s,m);if(a.reviewPractice){evaluatePracticeMove(a,m,after);return;}const success=academyObjective(academyPuzzles[a.title],s,after,m);const underpromotion=academyPuzzles[a.title].type==='knightPromotionCheck';const feedback=(academyPuzzles[a.title].type==='mate'||a.title==='Mate in one')?mateFeedback(after):success?(underpromotion?'Objective achieved! The knight on g8 checks the king on f6. A queen, rook or bishop on g8 would not give this check.':'Objective achieved! Well done.'):(underpromotion?'That promotion is legal, but it does not give the required knight check. From g8, a knight attacks f6. The pawn stays on g7 so you can try again.':'Legal move, but it does not meet the challenge objective. Try another.');if(success){lessonAdvance(m);$('lessonFeedback').textContent=feedback;}else{a.selected=-1;renderLesson();$('lessonFeedback').textContent=feedback;}return;}
+ if(wanted&&u!==wanted){a.selected=-1;renderLesson();$('lessonFeedback').textContent=wrongLessonMove(s,m,'Not quite. That move is legal, but it is not the lesson move. Look again, or tap Show move.');return;}
  lessonAdvance(m);
 }
 function cancelPracticeAnalysis(){practiceRequest++;try{practiceWorker?.terminate()}catch{}practiceWorker=null;}
@@ -1370,7 +1399,7 @@ function lossText(entry){
  if(entry.beforeAnalysis?.mate!==null&&entry.beforeAnalysis?.mate!==undefined||entry.afterAnalysis?.mate!==null&&entry.afterAnalysis?.mate!==undefined)return `${evaluationText(entry.beforeAnalysis,entry.before)} → ${evaluationText(entry.afterAnalysis,entry.after)}`;
  return Math.round(entry.loss)+' cp loss';
 }
-function tacticalExplanation(entry){
+function tacticalExplanation(entry,live=false){
  const {before,m,after}=entry;
  if(!legal(after).length)return explainMove(before,m,after);
  const reply=legal(after).find(x=>uciMove(x)===entry.afterAnalysis?.best);
@@ -1382,6 +1411,7 @@ function tacticalExplanation(entry){
    const victim=reply.ep?'p':after.b[reply.t];
    if(value[victim.toLowerCase()]>=300||entry.loss>=60){
     const wasAttacked=before.b[reply.t]===after.b[reply.t]&&attacked(before,reply.t,after.turn);
+    if(live)return side+' can take your '+pieceName(victim)+' on '+coord(reply.ep?reply.t+(after.turn==='w'?8:-8):reply.t)+'.'+(wasAttacked?' It was already under attack.':'');
     punishment.push(`${wasAttacked?'Your '+pieceName(victim)+' on '+coord(reply.t)+' was already attacked. ':''}Stockfish’s reply is ${moveText(reply)}, capturing your ${pieceName(victim)} on ${coord(reply.t)}.`);
    }
   }
@@ -1398,15 +1428,20 @@ function clearCoaching(){cancelCoach();$('coaching').textContent='';$('coaching'
 function notifyCoach(message){if(!message||hideLiveReview&&game&&!result(game))return;const el=$('coaching');renderTeaching(el,message);el.classList.remove('hidden');el.setAttribute('role','status');if(!/analyzing|finding a hint|unavailable|could not/i.test(message)&&/estimate|⚠/.test(message))coachAlert();refreshMobileControls();
  if(isMobileLayout()&&/^Hint /i.test(message)&&!$('mobileGameSheet').open)$('mobileCoachPeek').scrollIntoView({block:'nearest'});
 }
+function coachPreview(text){
+ if(/^Hint /i.test(text))return text.replace(/ \u00b7 Stockfish depth [0-9]+ estimate:/,':');
+ if(text.length<=100)return text;
+ return text.match(/^.{0,99}[.!?](?=\s|$)/)?.[0]||'Open Coach for the full explanation.';
+}
 function coachingMessage(entry,lvl){
- const detail=tacticalExplanation(entry),label=entry.label,profile=coachingProfile();
+ const detail=tacticalExplanation(entry,true),label=entry.label,profile=coachingProfile();
  if(lvl===0)return '';
  if(lvl===1)return entry.loss>=60?`⚠ ${label}: ${detail}`:'';
  const source=`Stockfish depth ${ANALYSIS_DEPTH} estimate`;
  const plan=learnerPlan(entry.before,entry.m,entry.after,profile),context=difficultyTeaching(entry.after,entry.afterAnalysis,profile);
- if(lvl===2)return `${label} · ${source}: ${detail} ${plan} ${continuationTeaching(entry.after,entry.afterAnalysis,1,false)} ${context}`;
+ if(lvl===2)return `${detail} ${label}. ${plan} ${continuationTeaching(entry.after,entry.afterAnalysis,1,false)} ${context} ${source}.`;
  const alternative=entry.best&&uciMove(entry.best)!==uciMove(entry.m)?` Alternative: ${moveText(entry.best)}. ${explainMove(entry.before,entry.best,make(entry.before,entry.best))} ${learnerPlan(entry.before,entry.best,make(entry.before,entry.best),profile)}`:'';
- return `${label} · ${source}: ${detail} ${plan} ${continuationTeaching(entry.after,entry.afterAnalysis,profile.lineLength,false)} ${context}${alternative}${lvl===4?' Evaluation: '+evaluationText(entry.afterAnalysis,entry.after)+'; '+lossText(entry)+'.':''}`;
+ return `${detail} ${label}. ${plan} ${continuationTeaching(entry.after,entry.afterAnalysis,profile.lineLength,false)} ${context}${alternative}${lvl===4?' Evaluation: '+evaluationText(entry.afterAnalysis,entry.after)+'; '+lossText(entry)+'.':''} ${source}.`;
 }
 async function afterPlayerMove(before,m,after){
  if(hideLiveReview||watchMode||!$('interrupt').checked||Number($('help').value)===0)return;
@@ -1419,11 +1454,36 @@ async function afterPlayerMove(before,m,after){
   if(request!==coachRequest||epoch!==uciEpoch||!game||!$('interrupt').checked||result(game))return;
   const loss=evaluationLoss(beforeAnalysis,afterAnalysis,before,after),best=legal(before).find(x=>uciMove(x)===beforeAnalysis.best);
   const label=qualityLabel(loss),message=coachingMessage({before,m,after,best,loss,label,beforeAnalysis,afterAnalysis},lvl);
-  if(message){notifyCoach(message);if(!hideLiveReview)globalThis.voiceReaction?.({Best:'best',Mistake:'mistake',Blunder:'blunder'}[label]);}else {$('coaching').textContent='';$('coaching').classList.add('hidden');}
- }catch(err){if(request===coachRequest&&epoch===uciEpoch&&!result(game))notifyCoach('Live Stockfish analysis unavailable: '+err.message+'. No heuristic engine score was substituted.');}
+  feedbackByPosition.set(after,message);
+  const feedback=withLossHabit(message,after);
+  if(feedback){notifyCoach(feedback);if(message&&!hideLiveReview)globalThis.voiceReaction?.({Best:'best',Mistake:'mistake',Blunder:'blunder'}[label]);}else {$('coaching').textContent='';$('coaching').classList.add('hidden');}
+ }catch(err){if(request===coachRequest&&epoch===uciEpoch&&!result(game))notifyCoach(withLossHabit('Live Stockfish analysis unavailable: '+err.message+'. No heuristic engine score was substituted.',after));}
  finally{worker.terminate();if(coachWorker===worker)coachWorker=null;}
 }
 
+const habitGames=new Set(),habitByPosition=new WeakMap(),feedbackByPosition=new WeakMap();
+function withLossHabit(message,position){
+ return [message,habitByPosition.get(position)].filter(Boolean).join(' ');
+}
+function lossHabit(){
+ if(habitGames.has(currentGameId))return '';
+ function lost(i){
+  const prev=gameStates[i-1],reply=gameStates[i];
+  if(!prev||prev.before.turn!==playerSide||reply.m.ep)return false;
+  const target=reply.m.t;
+  return reply.before.b[target]!=='.'&&prev.m.t!==target&&prev.before.b[target]===reply.before.b[target]&&
+   attacked(prev.before,target,reply.before.turn)&&lessonLoss(prev.before,prev.m,reply.before,reply.m);
+ }
+ const last=gameStates.length-1;
+ if(!lost(last))return '';
+ let count=1;
+ for(let i=last-2;i>0;i-=2)if(lost(i))count++;
+ if(count!==2)return '';
+ habitGames.add(currentGameId);
+ const habit='That is the second piece lost while it was under attack. Before each move, check what your opponent can take.';
+ habitByPosition.set(gameStates[last].before,habit);
+ return habit;
+}
 async function botMove(){
  if(importedSource||!game||result(game)||historyPaused||(watchMode?watchPaused:game.turn===playerSide))return;
  if(!uciReady){if(watchMode){watchPaused=true;updateWatchButtons()}else busy=false;$('status').textContent='Stockfish is not ready. Return to setup and press Restart Stockfish. '+uciError;return;}
@@ -1447,6 +1507,10 @@ async function botMove(){
  const previous=game;redoStates=[];history.push(game);game=make(game,choice.m);
  gameStates.push({before:previous,m:choice.m,after:game});moveSupportKnown=true;selected=-1;busy=false;
  render();playMoveSound(previous,choice.m);animateMove(previous,choice.m);finish();
+ if(!watchMode&&!hideLiveReview&&$('interrupt').checked&&Number($('help').value)>0){
+  const habit=lossHabit();
+  if(habit)notifyCoach(withLossHabit(feedbackByPosition.get(previous),previous));
+ }
  if(watchMode&&!watchPaused&&!result(game))scheduleWatch();
 }
 function scheduleWatch(){clearTimeout(watchTimer);if(watchMode&&!watchPaused&&!result(game))watchTimer=setTimeout(botMove,Number($('liveWatchSpeed').value))}
@@ -1924,7 +1988,7 @@ function refreshMobileControls(){
   $('mobileBack').hidden=!paused||watchMode||game.turn===playerSide||!history.length;
   $('mobileClaim').hidden=$('claimDraw').classList.contains('hidden')||busy;
   $('mobileRecovery').hidden=!paused&&$('mobileClaim').hidden;
-  const text=!hideLiveReview&&!$('coaching').classList.contains('hidden')?($('coaching').querySelector('p')?.textContent||''):'';$('mobileCoachPeek').hidden=!text;$('mobileCoachText').textContent=/^Hint /i.test(text)?text.replace(/ · Stockfish depth [0-9]+ estimate:/,':'):text.length>100?text.slice(0,97)+'…':text;
+  const text=!hideLiveReview&&!$('coaching').classList.contains('hidden')?($('coaching').querySelector('p')?.textContent||''):'';$('mobileCoachPeek').hidden=!text;$('mobileCoachText').textContent=coachPreview(text);
  }
  if(appView!=='home')return;try{const records=listSavedGames().records,record=records.find(s=>!s.importedSource)||records[0];mobileResumeId=record?.id||null;$('mobileResume').hidden=!record;if(record){$('mobileResumeName').textContent=savedGameTitle(record);$('mobileResumeMeta').textContent=record.cursor+' half-moves · Open';}}catch{$('mobileResume').hidden=true;}
 }
