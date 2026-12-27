@@ -1,10 +1,5 @@
 [
  {
-  "id": "012ada28",
-  "text": "Move 8 of 9 complete. White to move.",
-  "kind": "explain"
- },
- {
   "id": "013b1c52",
   "text": "That is check, but the king can escape to g8.",
   "kind": "explain"
@@ -97,11 +92,6 @@
  {
   "id": "087c3992",
   "text": "Count the remaining moves. The pawn on d6 is two moves from promotion. Black’s king move is a demonstration reply, not a claim of best defense.",
-  "kind": "explain"
- },
- {
-  "id": "09e4c487",
-  "text": "Move 6 of 8 complete. White to move.",
   "kind": "explain"
  },
  {
@@ -220,23 +210,8 @@
   "kind": "explain"
  },
  {
-  "id": "1fa2dae8",
-  "text": "Move 1 of 4 complete. Black to move.",
-  "kind": "explain"
- },
- {
   "id": "2071b811",
   "text": "Advance safely. Kd4 gives White more influence over central squares. Check pawn attacks as well as the opposing king before moving.",
-  "kind": "explain"
- },
- {
-  "id": "207e9c32",
-  "text": "Move 6 of 9 complete. White to move.",
-  "kind": "explain"
- },
- {
-  "id": "20ddf502",
-  "text": "Move 2 of 5 complete. White to move.",
   "kind": "explain"
  },
  {
@@ -255,11 +230,6 @@
   "kind": "explain"
  },
  {
-  "id": "2418fd56",
-  "text": "Move 3 of 4 complete. Black to move.",
-  "kind": "explain"
- },
- {
   "id": "24201a12",
   "text": "Tap a central square your king could work toward.",
   "kind": "explain"
@@ -268,11 +238,6 @@
   "id": "24ae21ba",
   "text": "White can checkmate immediately. Look for a queen move that covers the eighth rank.",
   "kind": "hint"
- },
- {
-  "id": "254b4813",
-  "text": "Move 7 of 9 complete. Black to move.",
-  "kind": "explain"
  },
  {
   "id": "26ddb9b5",
@@ -390,18 +355,8 @@
   "kind": "praise"
  },
  {
-  "id": "38d4c1d7",
-  "text": "Move 2 of 4 complete. White to move.",
-  "kind": "explain"
- },
- {
   "id": "3a82be28",
   "text": "Defend d5 but block the light-squared bishop.",
-  "kind": "explain"
- },
- {
-  "id": "3a9d2a4a",
-  "text": "Move 3 of 8 complete. Black to move.",
   "kind": "explain"
  },
  {
@@ -537,11 +492,6 @@
  {
   "id": "463757fb",
   "text": "A real king-and-queen endgame position. Coordinate your pieces to finish the game.",
-  "kind": "explain"
- },
- {
-  "id": "4712c9d6",
-  "text": "Move 1 of 2 complete. Black to move.",
   "kind": "explain"
  },
  {
@@ -685,11 +635,6 @@
   "kind": "explain"
  },
  {
-  "id": "57f4d8a3",
-  "text": "Move 3 of 5 complete. Black to move.",
-  "kind": "explain"
- },
- {
   "id": "59c10edb",
   "text": "Defend e5 and control d4.",
   "kind": "explain"
@@ -735,6 +680,11 @@
   "kind": "explain"
  },
  {
+  "id": "6751a4c8",
+  "text": "Black to move.",
+  "kind": "explain"
+ },
+ {
   "id": "69615c18",
   "text": "1. d4 — Establish a central foothold. White claims e5 and c5 and opens the c1 bishop's diagonal. Unlike e4 openings, the d-pawn often supports a slower, solid structure. Watch how Black claims the centre.",
   "kind": "explain"
@@ -753,11 +703,6 @@
   "id": "6d378138",
   "text": "Yes! Checkmate! What a finish!",
   "kind": "reaction"
- },
- {
-  "id": "6de2a57e",
-  "text": "Move 4 of 7 complete. White to move.",
-  "kind": "explain"
  },
  {
   "id": "6ea868ef",
@@ -790,11 +735,6 @@
   "kind": "explain"
  },
  {
-  "id": "75385f93",
-  "text": "Move 5 of 7 complete. Black to move.",
-  "kind": "explain"
- },
- {
   "id": "756c6a74",
   "text": "Not this time. Every loss teaches something.",
   "kind": "reaction"
@@ -823,16 +763,6 @@
   "id": "7a0235f2",
   "text": "Hint: Count the remaining moves.",
   "kind": "hint"
- },
- {
-  "id": "7adaebb9",
-  "text": "Move 1 of 3 complete. White to move.",
-  "kind": "explain"
- },
- {
-  "id": "7aeea523",
-  "text": "Move 1 of 3 complete. Black to move.",
-  "kind": "explain"
  },
  {
   "id": "7b514367",
@@ -872,11 +802,6 @@
  {
   "id": "7ed1b351",
   "text": "Finish the two-move mating pattern · Your side: White. Opponent replies are scripted examples.",
-  "kind": "explain"
- },
- {
-  "id": "7ef2a0a4",
-  "text": "Move 1 of 8 complete. Black to move.",
   "kind": "explain"
  },
  {
@@ -920,19 +845,9 @@
   "kind": "explain"
  },
  {
-  "id": "88dca8af",
-  "text": "Move 1 of 7 complete. Black to move.",
-  "kind": "explain"
- },
- {
   "id": "8a163ec3",
   "text": "Hint: Recognize an open file.",
   "kind": "hint"
- },
- {
-  "id": "8b5d7838",
-  "text": "Move 6 of 7 complete. White to move.",
-  "kind": "explain"
  },
  {
   "id": "8ba6a105",
@@ -1030,11 +945,6 @@
   "kind": "praise"
  },
  {
-  "id": "98129787",
-  "text": "Move 3 of 9 complete. Black to move.",
-  "kind": "explain"
- },
- {
   "id": "9864bd47",
   "text": "White has outflanked Black and controls e6. Compare whose turn it is before relying on opposition. With pawns on the board, pawn moves can change the move order; opposition alone does not guarantee a win.",
   "kind": "explain"
@@ -1048,11 +958,6 @@
   "id": "99e40a64",
   "text": "Challenge complete: Resolve check with a legal move.",
   "kind": "praise"
- },
- {
-  "id": "9a8b87dc",
-  "text": "Move 4 of 9 complete. White to move.",
-  "kind": "explain"
  },
  {
   "id": "9ab9cf62",
@@ -1125,16 +1030,6 @@
   "kind": "explain"
  },
  {
-  "id": "a5999321",
-  "text": "Move 4 of 8 complete. White to move.",
-  "kind": "explain"
- },
- {
-  "id": "a727d3f1",
-  "text": "Move 3 of 7 complete. Black to move.",
-  "kind": "explain"
- },
- {
   "id": "a73072bb",
   "text": "Challenge e4 directly.",
   "kind": "explain"
@@ -1155,11 +1050,6 @@
   "kind": "praise"
  },
  {
-  "id": "aa608830",
-  "text": "Move 2 of 3 complete. White to move.",
-  "kind": "explain"
- },
- {
   "id": "aa71144a",
   "text": "Hint: Establish a central foothold.",
   "kind": "hint"
@@ -1173,11 +1063,6 @@
   "id": "ad39a271",
   "text": "Hint: Look for a check Black cannot answer.",
   "kind": "hint"
- },
- {
-  "id": "ad5e7f2d",
-  "text": "Move 1 of 5 complete. Black to move.",
-  "kind": "explain"
  },
  {
   "id": "ad7b56ab",
@@ -1212,16 +1097,6 @@
  {
   "id": "b65876cb",
   "text": "Develop with tempo against the queen.",
-  "kind": "explain"
- },
- {
-  "id": "b69621d0",
-  "text": "Move 5 of 8 complete. Black to move.",
-  "kind": "explain"
- },
- {
-  "id": "b80951a9",
-  "text": "Move 1 of 9 complete. Black to move.",
   "kind": "explain"
  },
  {
@@ -1277,16 +1152,6 @@
  {
   "id": "bc24f10b",
   "text": "Pressure the knight supporting e5; not an immediate pawn win.",
-  "kind": "explain"
- },
- {
-  "id": "bd129274",
-  "text": "Move 1 of 2 complete. White to move.",
-  "kind": "explain"
- },
- {
-  "id": "bec7e26b",
-  "text": "Move 2 of 8 complete. White to move.",
   "kind": "explain"
  },
  {
@@ -1372,11 +1237,6 @@
  {
   "id": "ce2dd1c6",
   "text": "Sound alternatives are accepted; a clear improvement may still need work.",
-  "kind": "explain"
- },
- {
-  "id": "ce89fe86",
-  "text": "Move 7 of 8 complete. Black to move.",
   "kind": "explain"
  },
  {
@@ -1470,11 +1330,6 @@
   "kind": "hint"
  },
  {
-  "id": "dbdcf134",
-  "text": "Move 2 of 7 complete. White to move.",
-  "kind": "explain"
- },
- {
   "id": "ddd6eaa0",
   "text": "Establish a broad pawn centre.",
   "kind": "explain"
@@ -1487,11 +1342,6 @@
  {
   "id": "dff058fb",
   "text": "Black supports ...d5 with ...c6 and aims for a solid pawn structure. Watch the light-squared bishop and the central pawn exchanges.",
-  "kind": "explain"
- },
- {
-  "id": "dff267a0",
-  "text": "Move 4 of 5 complete. White to move.",
   "kind": "explain"
  },
  {
@@ -1517,11 +1367,6 @@
  {
   "id": "e2160d53",
   "text": "Reply lab · 0 / 2 example replies explored",
-  "kind": "explain"
- },
- {
-  "id": "e2e70495",
-  "text": "Move 5 of 9 complete. Black to move.",
   "kind": "explain"
  },
  {
@@ -1583,11 +1428,6 @@
   "id": "e8bd1ae6",
   "text": "Challenge complete: Promote to queen.",
   "kind": "praise"
- },
- {
-  "id": "eaa287c6",
-  "text": "Move 2 of 9 complete. White to move.",
-  "kind": "explain"
  },
  {
   "id": "ebed9caf",
@@ -1655,6 +1495,11 @@
   "kind": "explain"
  },
  {
+  "id": "f656de6e",
+  "text": "White to move.",
+  "kind": "explain"
+ },
+ {
   "id": "f6ad6d67",
   "text": "Ask the bishop to decide where it belongs.",
   "kind": "explain"
@@ -1663,11 +1508,6 @@
   "id": "f96a5b0e",
   "text": "Hint: Take the exposed piece.",
   "kind": "hint"
- },
- {
-  "id": "f9761d32",
-  "text": "Move 2 of 3 complete. Black to move.",
-  "kind": "explain"
  },
  {
   "id": "f9db514e",

@@ -593,7 +593,7 @@ function renderLesson(){$('lessonHint').textContent='';
  $('lessonExplanation').append(heading,body);
  }
  if(!a.pin&&!a.study&&!a.puzzle&&!a.drill)$('lessonInstructions').textContent=a.step>=a.line.length?a.summary+' '+a.example:'Play each move of this lesson. If you are stuck, tap Show move.';
- if(!a.pin&&!a.study&&!a.puzzle&&!a.drill)$('lessonFeedback').textContent=a.step===0?'Tap a piece, then a highlighted square. You can also tap Show move.':a.step>=a.line.length?(a.positionLesson&&(a.notes||[]).length>a.line.length?a.notes[a.line.length][1]:'Guided sequence complete! You can replay it, or choose another lesson.'):`Move ${a.step} of ${a.line.length} complete. ${state.turn==='w'?'White':'Black'} to move.`;
+ if(!a.pin&&!a.study&&!a.puzzle&&!a.drill)$('lessonFeedback').textContent=a.step===0?'Tap a piece, then a highlighted square. You can also tap Show move.':a.step>=a.line.length?(a.positionLesson&&(a.notes||[]).length>a.line.length?a.notes[a.line.length][1]:'Guided sequence complete! You can replay it, or choose another lesson.'):`${state.turn==='w'?'White':'Black'} to move.`;
  const board=$('lessonBoard'),blackPractice=!!a.reviewPractice&&a.practiceSide==='b';board.innerHTML='';board.classList.toggle('flipped',blackPractice);board.classList.toggle('show-coordinates',$('academyCoordinates').checked);
  renderLessonPromotion(a);
  const choices=legal(state);
@@ -662,6 +662,7 @@ function lessonLoss(before,m,after,reply){
  if(victim==='.')return '';
  const gain=(m.ep?100:value[before.b[m.t].toLowerCase()]||0)+(m.promo?value[m.promo]-100:0);
  const next=make(after,reply);
+ if(legal(next).some(r=>{const x=make(next,r);return inCheck(x,x.turn)&&!legal(x).length;}))return '';// taking allows mate: not a free piece
  const recapture=legal(next).some(r=>r.t===reply.t);
  const cost=recapture?value[next.b[reply.t].toLowerCase()]:0;
  return value[victim.toLowerCase()]>gain+cost+20?pieceName(victim):'';
@@ -1412,7 +1413,7 @@ function tacticalExplanation(entry,live=false){
   else if(after.b[reply.t]!=='.'||reply.ep){
    const victim=reply.ep?'p':after.b[reply.t];
    if(value[victim.toLowerCase()]>=300||entry.loss>=60){
-    const wasAttacked=before.b[reply.t]===after.b[reply.t]&&attacked(before,reply.t,after.turn);
+    const wasAttacked=!reply.ep&&before.b[reply.t]===after.b[reply.t]&&attacked(before,reply.t,after.turn);
     if(live)return side+' can take your '+pieceName(victim)+' on '+coord(reply.ep?reply.t+(after.turn==='w'?8:-8):reply.t)+'.'+(wasAttacked?' It was already under attack.':'');
     punishment.push(`${wasAttacked?'Your '+pieceName(victim)+' on '+coord(reply.t)+' was already attacked. ':''}Stockfish’s reply is ${moveText(reply)}, capturing your ${pieceName(victim)} on ${coord(reply.t)}.`);
    }
@@ -1619,7 +1620,7 @@ function validMoveSupport(s){return !!s&&typeof s==='object'&&s.schema===1&&type
 function moveSupportCategory(s){if(!validMoveSupport(s))return 'unknown';if(s.hints>0)return 'hint';if(!s.known)return 'unknown';return s.help===0||s.hidden?'independent':'enabled';}
 const MOVE_SUPPORT_LABELS={unknown:'Not recorded',hint:'Hint requested',independent:'Independent setting',enabled:'Assistance enabled'};
 function reviewSupportCounts(entries,side){const counts={independent:0,enabled:0,hint:0,unknown:0};for(const e of entries)if(e.before.turn===side)counts[moveSupportCategory(e.support)]++;return counts;}
-function reviewSupportText(entries,side,sourceImported=false,spectator=false){if(spectator)return 'Spectator review is not evidence of your playing skill.';if(sourceImported)return 'Assistance context is unavailable for imported games.';const c=reviewSupportCounts(entries,side);if(!Object.values(c).some(Boolean))return 'No reviewed moves for your selected side yet.';return [c.hint&&'You asked for '+c.hint+(c.hint===1?' hint.':' hints.'),c.enabled&&'Coaching was on for '+c.enabled+(c.enabled===1?' move.':' moves.'),!c.hint&&!c.enabled&&!c.unknown&&'You played without coaching.',c.unknown&&c.unknown+(c.unknown===1?' move has':' moves have')+' no record of help.',(c.hint||c.enabled)&&'Accuracy includes moves made with help.'].filter(Boolean).join(' ');}
+function reviewSupportText(entries,side,sourceImported=false,spectator=false){if(spectator)return 'Spectator review is not evidence of your playing skill.';if(sourceImported)return 'Assistance context is unavailable for imported games.';const c=reviewSupportCounts(entries,side);if(!Object.values(c).some(Boolean))return 'No reviewed moves for your selected side yet.';c.hint=entries.reduce((n,e)=>n+(e.before?.turn===side&&validMoveSupport(e.support)&&e.support.hints>0?e.support.hints:0),0)||c.hint;return [c.hint&&'You asked for '+c.hint+(c.hint===1?' hint.':' hints.'),c.enabled&&'Coaching was on for '+c.enabled+(c.enabled===1?' move.':' moves.'),!c.hint&&!c.enabled&&!c.unknown&&'You played without coaching.',c.unknown&&c.unknown+(c.unknown===1?' move has':' moves have')+' no record of help.',(c.hint||c.enabled)&&'Accuracy includes moves made with help.'].filter(Boolean).join(' ');}
 async function coach(){
  if(!game||watchMode||game.turn!==playerSide||result(game))return;
  const lvl=Number($('help').value);
@@ -1955,7 +1956,7 @@ function renderToday(){
  box.append(studyNode('strong','Today'));
  const n=Math.min(3,due.length);
  box.append(studyNode('p','Retry '+n+(n===1?' position':' positions')+' from your games, about '+n*2+' minutes. Then play a game.'),
-  studyNode('button','Start practice',()=>{$('navAcademy').click();showAcademy('challenges');beginStudy(studyEntry(due[0]));}));
+  studyNode('button','Start practice',()=>{let entry;try{entry=studyEntry(due[0]);}catch{box.replaceChildren(studyNode('strong','Today'),studyNode('p','That saved position could not be opened. Open Academy to practise the others.'));return;}$('navAcademy').click();showAcademy('challenges');beginStudy(entry);}));
 }
 function updateAppLayout(){if(appView==='home')renderToday();
  if(appView==='game'&&!game)appView='home';if(watchMode&&appView!=='game'&&!watchPaused){watchPaused=true;clearTimeout(watchTimer);uciEpoch++;updateWatchButtons();}const playing=!!game&&appView==='game';if(!playing)cancelBoardGesture();$('setup').classList.toggle('hidden',appView!=='home');$('game').classList.toggle('hidden',!playing);$('savedPanel')?.classList.toggle('hidden',!['home','saved'].includes(appView));if(appView!=='academy'){if($('academy').classList.contains?.('hidden')===false)globalThis.stopVoice?.();$('academy').classList.add('hidden');}document.body?.classList.toggle('playing',playing);
