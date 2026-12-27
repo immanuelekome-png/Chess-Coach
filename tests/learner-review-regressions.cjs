@@ -21,4 +21,10 @@ test('the turning point names the move and offers Retry my mistake first',()=>{
  assert.match(out.head,/move 14/);assert.match(out.head,/d3/);
  const retry=out.texts.indexOf('Retry my mistake');assert.ok(retry>0&&retry<out.texts.indexOf('Inspect move'),out.texts.join(' | '));
 });
+test('home shows today\'s plan: up to three due positions, never the whole backlog',()=>{
+ const out=run(`(()=>{const now=Date.now(),card=i=>({id:'c'+i,due:now-1000*i,tries:0,hits:0});studyCards=()=>Array.from({length:9},(_,i)=>card(i));renderToday();const box=$('todayPlan');return {hidden:box.hidden,text:box.children.map(c=>c.textContent).join(' | ')};})()`);
+ assert.equal(out.hidden,false);assert.match(out.text,/3 positions/);assert.doesNotMatch(out.text,/9/);assert.match(out.text,/Start practice/);
+ const none=run(`(()=>{studyCards=()=>[];renderToday();return $('todayPlan').children.map(c=>c.textContent).join(' | ');})()`);
+ assert.match(none,/Play a game/);assert.doesNotMatch(none,/Start practice/);
+});
 console.log(`${count} learner review regressions passed`);

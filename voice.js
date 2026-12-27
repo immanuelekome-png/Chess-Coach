@@ -13,7 +13,7 @@ function next(){
  const g=generation;audio.play().catch(()=>{if(g===generation){queue=[];current=null;}});// a stale clip's rejection must not cancel newer lines
 }
 // A line with game moves in it has no clip of its own: play the recorded sentences inside it instead.
-const sentences=t=>String(t).trim().split(/\s+·\s+|(?<=[.!?…])\s+/).map(s=>/[.!?…:;]$/.test(s)?s:s+'.');
+const sentences=t=>String(t).trim().replace(/([.!?…])\s+/g,'$1\n').split(/\n|\s+·\s+/).map(s=>/[.!?…:;]$/.test(s)?s:s+'.');
 function clipsFor(line){const id=voiceId(line);return ids.has(id)?[id]:sentences(line).map(voiceId).filter(x=>ids.has(x));}
 function speak(lines){
  stopVoice();if(!enabled)return;last=lines;
