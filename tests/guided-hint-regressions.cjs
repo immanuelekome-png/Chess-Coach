@@ -88,4 +88,22 @@ test('the lesson summary, which can list the moves, waits until the end',()=>{
  for(const u of run('academyState.line'))play(u);
  assert.match(run(`$('lessonInstructions').textContent`),/Bf4/);
 });
+test('hints that only describe the move are left out',()=>{
+ for(const tag of ['Black responds','White builds','Normal counterplay','The Italian Game','Checkmate','Black must yield the opposition'])assert.equal(run(`lessonHint(${JSON.stringify('1. x — '+tag)})`),'',tag);
+ assert.equal(run(`lessonHint('1. e4 — Occupy the centre')`),'Occupy the centre');
+ open('Scandinavian — Early queen');assert.equal(hint(),'');play('e2e4');
+ assert.equal(hint(),'','Black responds is not a hint');assert.doesNotMatch(explained(),/Move \d|White builds|Black responds/);
+});
+test('the guided lesson box shows no move counter',()=>{
+ open('Opening principles');play('e2e4');
+ assert.ok(!run(`$('lessonExplanation').children.some(c=>c.className==='lesson-count')`));
+ assert.doesNotMatch(run(`$('lessonExplanation').children.map(c=>c.textContent).join(' ')`),/MOVE \d/);
+});
+test('a lesson without a hint never points the learner to one',()=>{
+ open('Opening principles');play('a2a3');
+ assert.doesNotMatch(feedback()+explained()+run(`$('lessonInstructions').textContent`),/hint/i);
+});
+test('study lessons do not count steps out loud',()=>{
+ open('Pins');assert.doesNotMatch(feedback(),/Step \d+ of/);
+});
 console.log(`${count} guided hint regressions passed`);

@@ -12,10 +12,13 @@ function next(){
  audio.src='voice/'+current+'.mp3';
  const g=generation;audio.play().catch(()=>{if(g===generation){queue=[];current=null;}});// a stale clip's rejection must not cancel newer lines
 }
+// A line with game moves in it has no clip of its own: play the recorded sentences inside it instead.
+const sentences=t=>String(t).trim().split(/\s+·\s+|(?<=[.!?…])\s+/).map(s=>/[.!?…:;]$/.test(s)?s:s+'.');
+function clipsFor(line){const id=voiceId(line);return ids.has(id)?[id]:sentences(line).map(voiceId).filter(x=>ids.has(x));}
 function speak(lines){
  stopVoice();if(!enabled)return;last=lines;
  if(!ids){waiting=lines;return;}// played when the manifest arrives
- queue=lines.map(voiceId).filter(id=>ids.has(id));next();
+ queue=lines.flatMap(clipsFor);next();
 }
 function setVoiceEnabled(on){enabled=!!on;if(!enabled)stopVoice();try{localStorage.setItem('cc-voice',enabled?'1':'0');}catch{}}
 const voiceEnabled=()=>enabled;

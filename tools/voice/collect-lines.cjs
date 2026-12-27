@@ -43,6 +43,7 @@ const kindOf=text=>/^(Move|Step) \d+ of \d+/.test(text)?'explain'
   const rows=new Map();
   for(const text of lines)rows.set(await page.evaluate(t=>voiceId(t),text),{text:text.trim().replace(/\s+/g,' '),kind:kindOf(text)});
   for(const text of reactions)rows.set(await page.evaluate(t=>voiceId(t),text),{text,kind:'reaction'});
+  for(const text of require('./practice-lines.cjs').PRACTICE_LINES)rows.set(await page.evaluate(t=>voiceId(t),text),{text,kind:kindOf(text)});
   const list=[...rows].map(([id,r])=>({id,...r})).sort((a,b)=>a.id.localeCompare(b.id));
   // Self-check: every kind is present and every puzzle note was heard.
   for(const kind of ['explain','hint','praise','wrong','reaction'])if(!list.some(r=>r.kind===kind))throw Error('No '+kind+' lines collected');

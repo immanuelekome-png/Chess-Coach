@@ -25,7 +25,7 @@
 .board .moving-piece{pointer-events:none;z-index:20;will-change:transform;transition:transform 225ms cubic-bezier(.2,.65,.25,1)}
 .board .moving-piece img.piece-svg{width:91%;height:91%;object-fit:contain}
 .lesson-explain{font-size:14px;line-height:1.6}
-.lesson-explain .lesson-count{display:block;color:#9de5c9;font-size:12px;font-weight:700;letter-spacing:.03em;margin-bottom:6px}
+
 .bot-vs-heading{margin:16px 0 7px;padding:9px 12px;background:#1c4544;border-left:4px solid #80d4b4;border-radius:5px;font-weight:800;letter-spacing:.04em}#secondBot{padding:8px 2px 12px}#secondBot select{margin-bottom:9px}.hidden#claimDraw{display:none!important}#claimDraw{background:#285a50;color:white;border:1px solid #68ac9b;margin:6px 0}
 
 .accuracy-card{background:#10232b;border:1px solid #43606a;border-radius:12px;padding:14px;text-align:center;flex:1;min-width:120px}.accuracy-card strong{display:block;font-size:32px;color:#8ce3c2}.quality-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}.quality-table th,.quality-table td{padding:7px;border-bottom:1px solid #35505a;text-align:center}.quality-table th:first-child{text-align:left}.quality-filter{padding:4px 8px;background:transparent;border:0;text-align:left}.quality-tag{font-weight:700}.quality-brilliant{color:#52d9d0}.quality-great{color:#8fb9ff}.quality-best{color:#92db88}.quality-good{color:#b8dcac}.quality-book{color:#d3b48a}.quality-miss,.quality-mistake{color:#ffab67}.quality-inaccuracy{color:#f0d267}.quality-blunder{color:#ff8686}#gameOver{border:1px solid #65c7a3}#reviewList button{border-left-width:4px}summary{cursor:pointer}
@@ -520,7 +520,7 @@ const expandedOpenings=[
 ];
 for(const [title,summary,example,moves,notes] of expandedOpenings){
  lessons.openings.push([title,summary,example]);academyLines[title]=moves;
- academyMoveTeaching[title]=notes.map((body,i)=>['Move '+(i+1)+' — '+(i%2?'Black responds':'White builds'),body]);
+ academyMoveTeaching[title]=notes.map(body=>['',body]);// no filler heading such as 'Move 3 — White builds'
 }
 
 const academyPuzzles={
@@ -569,27 +569,28 @@ function openLesson(title,summary,example){
  academyState={title,summary,example,conceptBaseline:readConceptRecord(title)?.revision||null,line,states:[initial()],step:0,selected:-1,free:false};
  $('academyContent').classList.add('hidden');$('academyPractice').classList.remove('hidden');$('lessonTitle').textContent=title;renderLesson();
 }
-function lessonHint(tag){return String(tag).split(' — ').pop().replace(/[.!?]+$/,'');}
+// Only tags that tell the learner what to aim for make a hint; descriptions like 'Black responds' are left out.
+const ACTIONABLE_HINT=/^(A forcing|Add|Advance|Bring|Challenge|Collect|Convert|Count|Defend|Develop|Establish|Expand|Fight|Find|Identify|Keep|Line up|Look|Meet|Occupy|Open|Prepare|Pressure|Put|Recognize|Support|Take|Threaten|Use)\b/;
+function lessonHint(tag){const t=String(tag).split(' — ').pop().replace(/[.!?]+$/,'');return ACTIONABLE_HINT.test(t)?t:'';}
 function renderLesson(){$('lessonHint').textContent='';
  const a=academyState;if(!a)return;if(a.replyLab){renderReplyLab();return;}if(a.lab){renderPlanLab();return;}$('lessonBack').classList.remove('hidden');$('lessonNext').classList.remove('hidden');const state=a.pin||a.study?a.states[0]:a.states[a.step],next=a.line[a.step],suggest=next?lessonMove(state,next):null;
  if(a.reviewPractice){renderPracticeStatus(a);}else if(a.drill){const d=academyDrills[a.title],turn=state.turn,finished=a.step>=d.line.length; $('lessonInstructions').textContent=d.goal+' · Your side: '+(d.side==='w'?'White':'Black')+'. Opponent replies are scripted examples.';$('lessonExplanation').textContent=a.step?d.notes[a.step-1]:'Your move. Use the hint below, or tap Show move.';$('lessonHint').textContent=!finished&&turn===d.side?'Hint: '+d.hints[d.line.slice(0,a.step).filter((u,i)=>a.states[i].turn===d.side).length]+'.':'';$('lessonFeedback').textContent=finished?'Drill complete. This pattern only works because the opponent made an avoidable mistake.':turn!==d.side?'Opponent reply is ready — tap Play opponent reply.':'Find the next move.';}else if(a.puzzle){const puzzle=a.reviewPractice?null:academyPuzzles[a.title];$('lessonInstructions').textContent=a.reviewPractice?'This is the position from your game, before your selected move. Find an improvement over '+moveText(a.practiceData.m)+'.':puzzle.note;$('lessonExplanation').textContent=a.step?(a.reviewPractice?'Move played. Compare it with the engine recommendation: '+moveText(a.practiceData.best)+'.': 'Challenge complete: '+puzzle.goal+'.'):(a.reviewPractice?'Your original move was '+moveText(a.practiceData.m)+'. Find a stronger move. Multiple sound alternatives may be accepted after engine evaluation.': 'Your task: '+puzzle.goal+'. Think before moving.');$('lessonFeedback').textContent=a.step?'Use Restart lesson to try again.':'Select a piece and destination. Any legal move achieving the objective counts; some puzzles have more than one solution.';}else if(a.pin||a.study){
  const steps=a.pin?pinLessonSteps:a.notes.map(x=>({title:x[0],body:x[1]}));
  const item=steps[a.step];$('lessonInstructions').textContent=a.pin?'An absolute pin: bishop → knight → king':a.summary+' · Fixed study position.';
  $('lessonExplanation').innerHTML='<strong>'+item.title+'</strong>'+item.body;
- $('lessonFeedback').textContent='Step '+(a.step+1)+' of '+steps.length+'. The position stays fixed so you can study it.';
+ $('lessonFeedback').textContent='The position stays fixed so you can study it.';
  }else{
  // Explain the move now on the board; hint at the next one without naming it.
  const notes=a.notes||academyMoveTeaching[a.title]||[],shown=a.step?notes[Math.min(a.step-1,notes.length-1)]:null,next=a.step<a.line.length?notes[a.step]:null;
  const tag=shown?shown[0]:a.step?'Why this move?':'Your move';
- const detail=shown?shown[1]:a.step?a.summary:'Find the first move of this lesson. Use the hint below, or tap Show move.';
+ const detail=shown?shown[1]:a.step?a.summary:'Find the first move of this lesson. If you are stuck, tap Show move.';
  $('lessonExplanation').replaceChildren();
- const counter=document.createElement('span');counter.className='lesson-count';counter.textContent='MOVE '+a.step+' / '+a.line.length;
  const heading=document.createElement('strong');heading.textContent=tag;
  const body=document.createElement('span');body.textContent=detail;
- $('lessonHint').textContent=next?'Hint: '+lessonHint(next[0])+'.':'';
- $('lessonExplanation').append(counter,heading,body);
+ const tip=next&&lessonHint(next[0]);$('lessonHint').textContent=tip?'Hint: '+tip+'.':'';
+ $('lessonExplanation').append(heading,body);
  }
- if(!a.pin&&!a.study&&!a.puzzle&&!a.drill)$('lessonInstructions').textContent=a.step>=a.line.length?a.summary+' '+a.example:'Play each move of this lesson. A hint sits under the explanation, and Show move plays it for you.';
+ if(!a.pin&&!a.study&&!a.puzzle&&!a.drill)$('lessonInstructions').textContent=a.step>=a.line.length?a.summary+' '+a.example:'Play each move of this lesson. If you are stuck, tap Show move.';
  if(!a.pin&&!a.study&&!a.puzzle&&!a.drill)$('lessonFeedback').textContent=a.step===0?'Tap a piece, then a highlighted square. You can also tap Show move.':a.step>=a.line.length?(a.positionLesson&&(a.notes||[]).length>a.line.length?a.notes[a.line.length][1]:'Guided sequence complete! You can replay it, or choose another lesson.'):`Move ${a.step} of ${a.line.length} complete. ${state.turn==='w'?'White':'Black'} to move.`;
  const board=$('lessonBoard'),blackPractice=!!a.reviewPractice&&a.practiceSide==='b';board.innerHTML='';board.classList.toggle('flipped',blackPractice);board.classList.toggle('show-coordinates',$('academyCoordinates').checked);
  renderLessonPromotion(a);
@@ -647,7 +648,7 @@ function submitLessonMove(a,m){
  const u=coord(m.f)+coord(m.t)+(m.promo||'');
  if(a.drill){const expected=a.line[a.step];if(u!==expected){recordDrillAttempt(a.title,false);a.selected=-1;renderLesson();$('lessonFeedback').textContent='Not quite. That move is legal, but it is not the drill move. Use the hint, or tap Show move.';return;}recordDrillAttempt(a.title,true);lessonAdvance(m);if(a.step>=a.line.length){const after=a.states[a.step];$('lessonFeedback').textContent=legal(after).length===0&&inCheck(after,after.turn)?'Checkmate! Combination completed.':'Sequence completed.';}else $('lessonFeedback').textContent='Correct. Now play the scripted opponent reply.';return;}
  if(a.puzzle){const after=make(s,m);if(a.reviewPractice){evaluatePracticeMove(a,m,after);return;}const success=academyObjective(academyPuzzles[a.title],s,after,m);const underpromotion=academyPuzzles[a.title].type==='knightPromotionCheck';const feedback=success?(underpromotion?'Objective achieved! The knight on g8 checks the king on f6. A queen, rook or bishop on g8 would not give this check.':'Objective achieved! Well done.'):(underpromotion?'That promotion is legal, but it does not give the required knight check. From g8, a knight attacks f6. The pawn stays on g7 so you can try again.':'Legal move, but it does not meet the challenge objective. Try another.');if(success){lessonAdvance(m);$('lessonFeedback').textContent=feedback;}else{a.selected=-1;renderLesson();$('lessonFeedback').textContent=feedback;}return;}
- if(wanted&&u!==wanted){a.selected=-1;renderLesson();$('lessonFeedback').textContent='Not quite. That move is legal, but it is not the lesson move. Use the hint, or tap Show move.';return;}
+ if(wanted&&u!==wanted){a.selected=-1;renderLesson();$('lessonFeedback').textContent='Not quite. That move is legal, but it is not the lesson move. Look again, or tap Show move.';return;}
  lessonAdvance(m);
 }
 function cancelPracticeAnalysis(){practiceRequest++;try{practiceWorker?.terminate()}catch{}practiceWorker=null;}
@@ -688,12 +689,12 @@ function predictionPrompt(a){
  }
 }
 function renderPracticeStatus(a){
- $('lessonInstructions').textContent=`Practice your own game · You are ${a.practiceSide==='w'?'White':'Black'} · ${a.acceptedMoves.length}/${a.targetMoves} decisions completed. Stockfish replies at depth ${ANALYSIS_DEPTH}.`;
+ $('lessonInstructions').textContent=`Practice your own game · ${a.practiceSide==='w'?'You are White':'You are Black'} · ${a.acceptedMoves.length}/${a.targetMoves} decisions completed. Stockfish replies at depth ${ANALYSIS_DEPTH}.`;
  $('lessonExplanation').textContent=a.finished?a.practiceSummary:a.step===0?'Your original move was '+moveText(a.practiceData.m)+'. Find an improvement. Sound alternatives are accepted; a clear improvement may still need work.':'Continue from your improved position. Recheck the opponent’s threats before following your plan.';
  $('lessonFeedback').textContent=(a.practiceMessage||'Choose your next move.')+(a.studySaveFailed?' Progress could not be saved.':'');
  if(!a.step&&!a.practiceAttempts&&!a.finished){
   const d=a.practiceData;
-  $('lessonExplanation').textContent='After '+sanMove(d.before,d.m,d.after)+', what could your opponent do? Look for checks, captures and threats. Play a better move before seeing the answer.';
+  $('lessonExplanation').textContent='Your original move was '+sanMove(d.before,d.m,d.after)+'. What could your opponent do after that move? Look for checks, captures and threats. Play a better move before seeing the answer.';
  }
  if(!a.finished&&a.acceptedMoves.length<=1)predictionPrompt(a);
 }
