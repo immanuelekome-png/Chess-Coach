@@ -1949,10 +1949,10 @@ function renderLiveMoves(){
 }
 // Today's plan keeps practice short: at most three due positions, so missed days never turn into a pile.
 function renderToday(){
- const box=$('todayPlan');if(!box)return;box.replaceChildren();box.hidden=false;
+ const box=$('todayPlan');if(!box)return;box.replaceChildren();
  let due=[];try{due=studyCards().filter(c=>c.due<=Date.now());}catch{}
+ box.hidden=!due.length;if(!due.length)return;// nothing due: Start game is the next step
  box.append(studyNode('strong','Today'));
- if(!due.length){box.append(studyNode('p','Play a game. Afterwards, retry your biggest mistake. It is saved to Academy for you.'));return;}
  const n=Math.min(3,due.length);
  box.append(studyNode('p','Retry '+n+(n===1?' position':' positions')+' from your games, about '+n*2+' minutes. Then play a game.'),
   studyNode('button','Start practice',()=>{$('navAcademy').click();showAcademy('challenges');beginStudy(studyEntry(due[0]));}));
@@ -2037,7 +2037,7 @@ function organizeInterface(){
  document.querySelector('header').after($('engineStatus'),$('retryEngine'));
  const setup=$('setup'),grid=document.createElement('div'),bots=document.createElement('div'),options=document.createElement('div');grid.className='setup-grid';bots.className='bot-selection';options.className='match-options';
  const h=document.createElement('h2');h.textContent='Choose your opponent';bots.appendChild(h);for(const node of [setup.querySelector(':scope > .tabs'),$('browse'),$('custom')])bots.appendChild(node);
- const saved=$('savedGamesList').closest('section');saved.id='savedPanel';setup.after(saved);const optsTitle=document.createElement('h2');optsTitle.textContent='New game';options.appendChild(optsTitle);while(setup.firstChild)options.appendChild(setup.firstChild);grid.append(bots,options);setup.appendChild(grid);
+ const saved=$('savedGamesList').closest('section');saved.id='savedPanel';setup.after(saved);const optsTitle=document.createElement('h2');optsTitle.textContent='New game';options.appendChild(optsTitle);while(setup.firstChild)options.appendChild(setup.firstChild);grid.append(bots,options);setup.appendChild(grid);setup.prepend($('todayPlan'));
  const g=$('game'),layout=document.createElement('div'),boardColumn=document.createElement('div'),sidebar=document.createElement('aside'),tabs=document.createElement('div'),coachPanel=document.createElement('section'),movePanel=document.createElement('section');layout.className='game-layout';boardColumn.className='play-surface';sidebar.className='game-sidebar';sidebar.setAttribute('aria-label','Game tools');tabs.className='sidebar-tabs';coachPanel.className='sidebar-coach';coachPanel.id='sidebarCoach';movePanel.className='moves-panel hidden';movePanel.id='liveMovesPanel';
  const coachButton=document.createElement('button');coachButton.id='coachTab';coachButton.textContent='Coach';coachButton.onclick=()=>selectSidebar('coach');const moveButton=document.createElement('button');moveButton.id='movesTab';moveButton.textContent='Moves';moveButton.onclick=()=>selectSidebar('moves');$('review').textContent='Review';tabs.append(coachButton,moveButton,$('review'));sidebar.appendChild(tabs);
  const opponentRow=$('opponent').parentElement;opponentRow.classList.add('player-bar');boardColumn.append(opponentRow,$('coordinates').closest('label'),$('capturedBlack'),$('board'),$('capturedWhite'),$('status'),$('promotion'));
