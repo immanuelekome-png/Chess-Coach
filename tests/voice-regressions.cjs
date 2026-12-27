@@ -114,4 +114,18 @@ test('switching voice off stops playback even when saving the setting fails',asy
  assert.doesNotThrow(()=>api.setVoiceEnabled(false));assert.ok(log.paused>paused);assert.equal(api.voiceEnabled(),false);
 });
 
+test('a line without its own clip plays the recorded sentences inside it, in order',async()=>{
+ reset();const {api,release}=load({manifest:{ids:[ids('Practice your own game.'),ids('You are White.'),ids('Look for checks, captures and threats.')]}});release();await settle();
+ api.speak(['Practice your own game · You are White · 0/5 decisions completed.','Your original move was Rc8+. Look for checks, captures and threats.']);await settle();
+ assert.equal(log.played.length,1);assert.equal(api.state().current,ids('Practice your own game.'));
+ assert.deepEqual(api.state().queue,[ids('You are White.'),ids('Look for checks, captures and threats.')]);
+});
+test('every fixed Game Review practice sentence is still shown by the app and collected for recording',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),{PRACTICE_LINES}=require('../tools/voice/practice-lines.cjs');
+ assert.ok(PRACTICE_LINES.length>=10);
+ for(const line of PRACTICE_LINES)assert.ok(html.includes(line.replace(/\.$/,'')),'not in index.html: '+line);
+ const collected=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'../tools/voice/lines.json'),'utf8')).map(l=>l.text));
+ for(const line of PRACTICE_LINES)assert.ok(collected.has(line),'not collected: '+line);
+});
+
 (async()=>{let count=0;for(const [name,fn] of tests){await fn();count++;console.log('PASS '+name)}console.log(count+' coach voice regressions passed');})().catch(e=>{console.error(e);process.exitCode=1});

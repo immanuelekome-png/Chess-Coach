@@ -187,6 +187,13 @@ async function run(){
   await (safari?all.tap():all.click());
   await p2.waitForFunction(()=>!document.querySelector('#personalCoach').open&&!document.querySelector('#academy').classList.contains('hidden'));
   assert.match(await p2.locator('#studyQueue').textContent(),/Your positions · 1 due/);
+  // Home's Today card offers the due position and Start practice opens it in Academy.
+  await p2.evaluate(()=>{document.querySelector('#navPlay').click();});
+  const today=p2.locator('#todayPlan');await today.waitFor({state:'visible'});
+  assert.match(await today.textContent(),/Retry 1 position from your games/);
+  const start=today.locator('button',{hasText:'Start practice'});await (safari?start.tap():start.click());
+  await p2.waitForFunction(()=>!document.querySelector('#academyPractice').classList.contains('hidden')&&academyState?.reviewPractice);
+  console.log('PASS Today card starts practice on the due position');
   assert.deepEqual(errors,[]);
   console.log('PASS connecting analyzes by itself and sends turning points to Academy');
  }finally{await browser?.close();server.close()}

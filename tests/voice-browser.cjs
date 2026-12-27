@@ -22,6 +22,9 @@ async function run(){
    // First visit learns the lesson's clip id; the second serves a manifest that has it.
    await openFirstLesson();ids=[await page.evaluate(()=>voiceId(document.querySelector('#lessonInstructions').textContent))];
    await openFirstLesson();const clip=ids[0]+'.mp3';
+   // An open lesson shows the lesson, not the catalogue: no search box or stats above the board.
+   assert.ok(!(await page.locator('#academySearch').isVisible())&&!(await page.locator('#academyTabs').isVisible()),label+': catalogue controls hide during a lesson');
+   assert.ok(await page.evaluate(()=>document.querySelector('#lessonBoard').getBoundingClientRect().top-document.querySelector('#academyPractice').getBoundingClientRect().top<400),label+': board sits near the top of the lesson');
    await page.waitForFunction(c=>window.__played.includes(c),clip);
    await page.evaluate(()=>window.__audio.l.ended());
    const before=await page.evaluate(()=>window.__played.length);
@@ -40,7 +43,7 @@ async function run(){
     const t=Object.values(lessons).flat().find(x=>academyLines[x[0]]?.length&&![academyDrills,academyPuzzles,academyPositions,academyLabs,academyReplyLabs].some(t=>t[x[0]])&&x[0]!=='Pins');openLesson(...t);await new Promise(ok=>setTimeout(ok,0));window.speak=real;
     const hint=document.getElementById('lessonHint');return {heard,shown:document.getElementById('lessonExplanation').textContent,hintPlaced:hint.previousElementSibling?.id==='lessonExplanation'&&hint.getBoundingClientRect().height>0};});
    assert.ok(spoken.hintPlaced,label+': the hint sits right under the explanation');
-   assert.match(spoken.shown,/MOVE 0 \//);
+   assert.doesNotMatch(spoken.shown,/MOVE \d/,label+': no move counter on screen');
    assert.ok(spoken.heard.some(l=>/^Hint: /.test(l)),label+': the hint line is spoken');
    const read=spoken.heard.find(l=>spoken.shown.includes(l.split('. ')[0]))||spoken.heard.join(' | ');
    assert.ok(spoken.heard.length&&!spoken.heard.some(l=>/MOVE \d/.test(l)),label+': counter is not read: '+read);

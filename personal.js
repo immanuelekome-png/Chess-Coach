@@ -221,7 +221,7 @@ function paint(){
   const b=button(t.label+' · '+t.entries.length,()=>{el('pcTopic').value=t.k;el('pcQuery').value='';limit=12;library();el('pcTopic').scrollIntoView({block:'center'})});
   b.style.setProperty('--portion',100*t.entries.length/Math.max(1,scanned.length)+'%');patterns.append(b);
  }
- patterns.append(text('small','One estimated loss of at least 100 centipawns per game at most. Categories describe the engine line, not a skill rating. Tap a category to filter.'));
+ patterns.append(text('small','Your biggest swing from each game. Tap a category to filter.'));
  const plan=el('pcPlan');plan.replaceChildren(text('small','TODAY’S PRACTICE'));
  if(timeouts>=3&&timeouts>losses/3)plan.append(text('p','Time pressure stands out. Try an increment and reserve a few seconds for forcing replies.'));
  let history=[];try{history=studyCards()}catch{}
@@ -410,7 +410,7 @@ function coachAnswer(question){
    lines.push('Most common turning point: '+categories[top.k].toLowerCase()+', in '+top.a.length+' of '+plural(scanned.length,'scanned game')+'.');
    if(f.categories[1])lines.push('Next: '+categories[f.categories[1].k].toLowerCase()+', in '+f.categories[1].a.length+'.');
    lines.push('Try this: '+tips[top.k]);
-  }else if(scanned.length)lines.push('No swing of 100 centipawns or more showed up in your scanned games.');
+  }else if(scanned.length)lines.push('No big mistakes showed up in your scanned games.');
   scanNote();
   const out=losses.filter(g=>g.timeout).length;
   if(out>=3&&out>losses.length/3)lines.push('The clock matters too: '+out+' of '+losses.length+' losses were on time.');

@@ -1,3 +1,13 @@
+# 3.0.0-rc.44 — Learner pass: retry your mistake, clearer coaching
+
+- Game Review practice talks now: the coach reads the fixed sentences in it ("What could your opponent do after that move? Look for checks, captures and threats…"). Parts that name moves from your own game stay on screen only.
+- No more filler: hints that only describe a move ("Black responds", "White builds", "The Italian Game") are gone, and so are the MOVE 2 / 4 and Step 1 of 3 counters.
+- After a game, review leads with "Your biggest mistake · move 14 · Rc8+" and a Retry my mistake button. Depth and re-analysis sit under Advanced analysis; the help summary reads "You asked for 2 hints" instead of setting codes. Moves, not half-moves; no centipawns in learner text.
+- Home shows Today: up to three due positions from your games (about two minutes each), never the whole backlog, or a nudge to play a game.
+- An open lesson hides the catalogue, so the board is near the top on phones.
+- Wrong moves teach: mate puzzles say whether the move was check and where the king escapes; any lesson warns when your move hangs a piece. Live coaching leads with the consequence ("Black can take your knight on c3."), the phone preview ends on a full sentence, and losing a second attacked piece in one game adds one habit tip.
+- From a learner play-test by Claude and Codex (30 phone screens). Added learner-review, phone-coach and guided-hint regressions.
+
 # 3.0.0-rc.43 — Tester pass: hints first, Chess.com training, safer results
 
 - Guided lessons no longer give the answer away. Before each move you get a short hint (for example "Hint: Occupy the centre."); after the move, the box explains the move you just played. Show move plays it for you. A wrong move gets the hint instead of the answer squares, and the move list in the description appears only at the end.
