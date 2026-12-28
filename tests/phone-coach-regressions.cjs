@@ -19,7 +19,7 @@ test('guided and drill losses warn without solution squares',()=>{
 });
 test('consequence leads and phone preview ends cleanly',()=>{
  const msg=run(`(()=>{const before=parseAcademyFen('4k3/8/8/2p5/8/8/8/3QK3 w - - 0 1'),m=lessonMove(before,'d1d4');return coachingMessage({before,m,after:make(before,m),loss:900,label:'Blunder',afterAnalysis:{best:'c5d4',pv:['c5d4'],cp:900}},2)})()`);
- assert.match(msg,/^Black can take your queen on d4\..*Stockfish depth \d+ estimate\.$/);
+ assert.match(msg,/^Black’s pawn on c5 could take your queen on d4\..*Stockfish depth \d+ estimate\.$/);
  assert.equal(run("coachPreview('One sentence. '+'x'.repeat(110))"),'One sentence.');
 });
 test('second actual loss prompts once per game',()=>{
