@@ -91,7 +91,7 @@ test('the lesson summary, which can list the moves, waits until the end',()=>{
 test('hints that only describe the move are left out',()=>{
  for(const tag of ['Black responds','White builds','Normal counterplay','The Italian Game','Checkmate','Black must yield the opposition'])assert.equal(run(`lessonHint(${JSON.stringify('1. x — '+tag)})`),'',tag);
  assert.equal(run(`lessonHint('1. e4 — Occupy the centre')`),'Occupy the centre');
- open('Scandinavian — Early queen');assert.equal(hint(),'');play('e2e4');
+ open('Scandinavian — Early queen');assert.equal(hint(),'Hint: Put a pawn in the centre.');play('e2e4');
  assert.equal(hint(),'','Black responds is not a hint');assert.doesNotMatch(explained(),/Move \d|White builds|Black responds/);
 });
 test('the guided lesson box shows no move counter',()=>{

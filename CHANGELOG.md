@@ -1,3 +1,14 @@
+# 3.0.0-rc.48 — Second beginner playtest
+
+Codex played rc.47 as an adult beginner and fixed what got in the way. Claude reviewed and released it.
+- The live coach names the threat ("Black's knight on f6 could take your bishop on e4.") and asks how to keep the piece safe. It no longer just says "Blunder".
+- Opposition explains the one-square rule before the first try. The Scandinavian lesson gets a first-move hint that doesn't give away the square.
+- After a loss, unfinished results are hidden, and review progress reads "Checking both sides' moves… N of M".
+- The material lead shows its unit ("+2 pawns in value").
+- Search depth moved into Advanced analysis. The review summary just says how many moves were reviewed.
+- The home screen shows the selected opponent and what it plays like.
+- Academy's empty practice note uses the same "Retry my mistake" wording as review.
+
 # 3.0.0-rc.47 — Chess notation in review
 
 - The Game Review takeaway names your move in standard chess notation ("move 2 · Nc6"), as Chess.com does, in place of square-to-square arrows ("b8 → c6").
