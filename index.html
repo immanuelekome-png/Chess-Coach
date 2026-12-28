@@ -409,7 +409,7 @@ function nextReplyBranch(a){if(academyState!==a||!a.replyLab||a.phase!=='branchD
 const CONCEPT_DAY=86400000,CONCEPT_INTERVALS=[3,7,14,30];
 const conceptReasons={spot:'Recognizing the key square',plan:'Choosing a plan',followup:'Playing the follow-up',prediction:'Answering a check',reply:'Reading an opponent’s plan',checkpoint:'Explaining the idea'};
 let conceptStorageFailed=false;
-function trackedConcept(title){return Object.hasOwn(academyLabs,title)||Object.hasOwn(academyReplyLabs,title)||Object.hasOwn(academyCheckpoints,title);}
+function trackedConcept(title){return academyPuzzles[title]?.transfer===true||Object.hasOwn(academyLabs,title)||Object.hasOwn(academyReplyLabs,title)||Object.hasOwn(academyCheckpoints,title);}
 function conceptKey(title){return 'cc-academy-concept:'+encodeURIComponent(title);}
 function readConceptRecord(title){
  if(!trackedConcept(title))return null;
@@ -424,7 +424,7 @@ function recordConceptMiss(a,reason,now=Date.now()){
  if(writeConceptRecord(a.title,record))a.conceptRevision=revision;renderConceptLessonStatus(a);return true;
 }
 function completeConceptAttempt(a,now=Date.now()){
- if(academyState!==a||a.conceptRecorded||!trackedConcept(a.title)||!((a.lab||a.replyLab)?a.finished:a.checkAnswered))return false;
+ if(academyState!==a||a.conceptRecorded||!trackedConcept(a.title)||!(a.puzzle?a.step>0:(a.lab||a.replyLab)?a.finished:a.checkAnswered))return false;
  const record=readConceptRecord(a.title);if(!record)return false;
  if(record.revision!==(a.conceptRevision||a.conceptBaseline)){a.conceptConflict=true;a.conceptRecorded=true;renderConceptLessonStatus(a);return false;}
  const days=a.conceptMissed?1:CONCEPT_INTERVALS[Math.min(record.streak,CONCEPT_INTERVALS.length-1)];
@@ -542,6 +542,38 @@ const academyPuzzles={
  'King and rook finish':{fen:'7k/5K2/8/8/8/8/8/R7 w - - 0 1',answer:'a1h1',note:'Your king restricts the black king. Use your rook to finish.',goal:'Deliver checkmate in one',type:'mate'},
  'Pawn race finish':{fen:'7k/P7/8/8/8/8/8/4K3 w - - 0 1',answer:'a7a8q',note:'Convert a passed pawn in a simplified position.',goal:'Promote to queen',type:'queenPromotion'}
 };
+// Transfer challenges use the ordinary puzzle renderer and the concept revisit schedule.
+const transferChallenges=[
+ {title:'Knight fork — Royal targets',type:'fork',fen:'4k3/8/8/1N3q2/8/8/7P/6K1 w - - 0 25',answer:'b5d6',
+  note:'Look for a knight check that also attacks the queen.',explanation:'The king must move, leaving the queen for your knight to take.'},
+ {title:'Knight fork — Loose rook',type:'fork',fen:'6k1/7p/8/8/5n2/8/1R6/4K3 b - - 0 25',answer:'f4d3',
+  note:'Compare the knight checks and look for a second target.',explanation:'The knight checks the king and attacks the rook, which cannot block a knight check.'},
+ {title:'Knight fork — Across the board',type:'fork',fen:'1k6/8/8/4N3/1r6/8/7P/6K1 w - - 0 25',answer:'e5c6',
+  note:'Work backwards from the rook to find a jump that also gives check.',explanation:'The knight lands between the two targets and wins the rook after the king moves.'},
+ {title:'Knight fork — Distant queen',type:'fork',fen:'2k5/p7/8/8/2n5/8/6Q1/3K4 b - - 0 25',answer:'c4e3',
+  note:'Find a square the knight can reach that puts both royal pieces under attack.',explanation:'The queen cannot capture the knight or get in the way of its check.'},
+ {title:'Pawn fork — Protected push',type:'fork',fen:'8/8/2Nk1r2/3P4/3KP3/8/8/8 w - - 0 25',answer:'e4e5',
+  note:'Look for a pawn your king can protect as it advances.',explanation:'Your king protects the pawn as it checks the enemy king and attacks the rook.'},
+ {title:'Queen fork — Two directions',type:'fork',fen:'6k1/8/3R4/8/7q/8/8/1K6 b - - 0 25',answer:'h4b4',
+  note:'Look for a queen check that also aims diagonally at the rook.',explanation:'The queen checks along the file and attacks the rook along a diagonal.'},
+ {title:'Mate in one — Back rank',type:'mate',fen:'1k6/ppp5/8/8/8/8/5R2/6K1 w - - 0 25',answer:'f2f8',
+  note:'Notice how the pawns keep their own king on the back rank.',explanation:'The rook covers the back rank and the king’s own pawns block every escape.'},
+ {title:'Mate in one — Smothered king',type:'mate',fen:'6k1/8/8/8/8/7n/6PP/6RK b - - 0 25',answer:'h3f2',
+  note:'Look for a piece that can jump over the king’s crowded defences.',explanation:'The knight gives a check that cannot be blocked, and the king is boxed in by its own pieces.'},
+ {title:'Mate in one — Queen and king',type:'mate',fen:'7k/8/5K2/8/6Q1/8/8/8 w - - 0 25',answer:'g4g7',
+  note:'Find a queen check close enough for your king to protect the queen.',explanation:'Your king protects the queen while she covers every escape from the corner.'},
+ {title:'Mate in one — Rook ladder',type:'mate',fen:'6k1/8/8/8/1r6/8/r7/6K1 b - - 0 25',answer:'b4b1',
+  note:'Leave the rook that cuts off the king in place and check with the other rook.',explanation:'One rook blocks the king’s way forward while the other checks along the last rank.'},
+ {title:'Mate in one — Bishop and queen',type:'mate',fen:'5r1k/6pp/8/8/6Q1/2B5/8/6K1 w - - 0 25',answer:'g4g7',
+  note:'Look for a capture that lets your bishop support your queen along a diagonal.',explanation:'The bishop protects the queen after she takes the pawn, so the king cannot capture her.'},
+ {title:'Mate in one — Choose the check',type:'mate',fen:'8/8/8/8/8/2k5/4q3/1K6 b - - 0 25',answer:'e2b2',
+  note:'Compare the queen checks and rule out any that leave an escape.',explanation:'The queen closes every escape along the edge and your king keeps her safe.'}
+];
+for(const puzzle of transferChallenges){
+ const goal=puzzle.type==='fork'?'Find a fork that wins material.':'Find checkmate in one move.';
+ academyPuzzles[puzzle.title]={...puzzle,transfer:true,goal};
+ lessons.challenges.push([puzzle.title,goal,puzzle.note]);
+}
 function parseAcademyFen(f){const [placement,turn,castle,ep,half,full]=f.split(' '),b=[];for(const row of placement.split('/')){for(const ch of row){if(/[1-8]/.test(ch))for(let j=0;j<Number(ch);j++)b.push('.');else b.push(ch)}}if(b.length!==64)throw Error('Invalid puzzle FEN');return {b,turn,castle:castle==='-'?'':castle,ep:ep==='-'?-1:files.indexOf(ep[0])+(8-Number(ep[1]))*8,half:Number(half),full:Number(full),last:[]}}
 // Multi-move drills: opponent replies are scripted teaching examples, not an engine opponent.
 const academyDrills={
@@ -579,7 +611,12 @@ const ACTIONABLE_HINT=/^(A forcing|Add|Advance|Bring|Challenge|Collect|Convert|C
 function lessonHint(tag){const t=String(tag).split(' — ').pop().replace(/[.!?]+$/,'');return ACTIONABLE_HINT.test(t)?t:'';}
 function renderLesson(){$('lessonHint').textContent='';
  const a=academyState;if(!a)return;if(a.replyLab){renderReplyLab();return;}if(a.lab){renderPlanLab();return;}$('lessonBack').classList.remove('hidden');$('lessonNext').classList.remove('hidden');const state=a.pin||a.study?a.states[0]:a.states[a.step],next=a.line[a.step],suggest=next?lessonMove(state,next):null;
- if(a.reviewPractice){renderPracticeStatus(a);}else if(a.drill){const d=academyDrills[a.title],turn=state.turn,finished=a.step>=d.line.length; $('lessonInstructions').textContent=d.goal+' · Your side: '+(d.side==='w'?'White':'Black')+'. Opponent replies are scripted examples.';$('lessonExplanation').textContent=a.step?d.notes[a.step-1]:'Your move. Use the hint below, or tap Show move.';$('lessonHint').textContent=!finished&&turn===d.side?'Hint: '+d.hints[d.line.slice(0,a.step).filter((u,i)=>a.states[i].turn===d.side).length]+'.':'';$('lessonFeedback').textContent=finished?'Drill complete. This pattern only works because the opponent made an avoidable mistake.':turn!==d.side?'Opponent reply is ready — tap Play opponent reply.':'Find the next move.';}else if(a.puzzle){const puzzle=a.reviewPractice?null:academyPuzzles[a.title];$('lessonInstructions').textContent=a.reviewPractice?'This is the position from your game, before your selected move. Find an improvement over '+moveText(a.practiceData.m)+'.':puzzle.note;$('lessonExplanation').textContent=a.step?(a.reviewPractice?'Move played. Compare it with the engine recommendation: '+moveText(a.practiceData.best)+'.': 'Challenge complete: '+puzzle.goal+'.'):(a.reviewPractice?'Your original move was '+moveText(a.practiceData.m)+'. Find a stronger move. Multiple sound alternatives may be accepted after engine evaluation.': 'Your task: '+puzzle.goal+'. Think before moving.');$('lessonFeedback').textContent=a.step?'Use Restart lesson to try again.':'Select a piece and destination. Any legal move achieving the objective counts; some puzzles have more than one solution.';}else if(a.pin||a.study){
+ if(a.reviewPractice){renderPracticeStatus(a);}else if(a.drill){const d=academyDrills[a.title],turn=state.turn,finished=a.step>=d.line.length; $('lessonInstructions').textContent=d.goal+' · Your side: '+(d.side==='w'?'White':'Black')+'. Opponent replies are scripted examples.';$('lessonExplanation').textContent=a.step?d.notes[a.step-1]:'Your move. Use the hint below, or tap Show move.';$('lessonHint').textContent=!finished&&turn===d.side?'Hint: '+d.hints[d.line.slice(0,a.step).filter((u,i)=>a.states[i].turn===d.side).length]+'.':'';$('lessonFeedback').textContent=finished?'Drill complete. This pattern only works because the opponent made an avoidable mistake.':turn!==d.side?'Opponent reply is ready — tap Play opponent reply.':'Find the next move.';}else if(a.puzzle&&academyPuzzles[a.title]?.transfer){
+  const puzzle=academyPuzzles[a.title];
+  $('lessonInstructions').textContent=puzzle.goal;
+  $('lessonExplanation').textContent=a.step?puzzle.explanation:puzzle.note;
+  $('lessonFeedback').textContent=a.step?'Use Restart lesson to try again.':'';
+ }else if(a.puzzle){const puzzle=a.reviewPractice?null:academyPuzzles[a.title];$('lessonInstructions').textContent=a.reviewPractice?'This is the position from your game, before your selected move. Find an improvement over '+moveText(a.practiceData.m)+'.':puzzle.note;$('lessonExplanation').textContent=a.step?(a.reviewPractice?'Move played. Compare it with the engine recommendation: '+moveText(a.practiceData.best)+'.': 'Challenge complete: '+puzzle.goal+'.'):(a.reviewPractice?'Your original move was '+moveText(a.practiceData.m)+'. Find a stronger move. Multiple sound alternatives may be accepted after engine evaluation.': 'Your task: '+puzzle.goal+'. Think before moving.');$('lessonFeedback').textContent=a.step?'Use Restart lesson to try again.':'Select a piece and destination. Any legal move achieving the objective counts; some puzzles have more than one solution.';}else if(a.pin||a.study){
  const steps=a.pin?pinLessonSteps:a.notes.map(x=>({title:x[0],body:x[1]}));
  const item=steps[a.step];$('lessonInstructions').textContent=a.pin?'An absolute pin: bishop → knight → king':a.summary+' · Fixed study position.';
  $('lessonExplanation').innerHTML='<strong>'+item.title+'</strong>'+item.body;
@@ -598,7 +635,7 @@ function renderLesson(){$('lessonHint').textContent='';
  if(!a.pin&&!a.study&&!a.puzzle&&!a.drill)$('lessonInstructions').textContent=a.step>=a.line.length?a.summary+' '+a.example:'Play each move of this lesson. If you are stuck, tap Show move.';
  if(!a.pin&&!a.study&&!a.puzzle&&!a.drill)$('lessonFeedback').textContent=a.step===0?'Tap a piece, then a highlighted square. You can also tap Show move.':a.step>=a.line.length?(a.positionLesson&&(a.notes||[]).length>a.line.length?a.notes[a.line.length][1]:'Guided sequence complete! You can replay it, or choose another lesson.'):`${state.turn==='w'?'White':'Black'} to move.`;
  updateCoachPosition(state);
- const board=$('lessonBoard'),blackPractice=a.drill?academyDrills[a.title].side==='b':!!a.reviewPractice&&a.practiceSide==='b';board.innerHTML='';board.classList.toggle('flipped',blackPractice);board.classList.toggle('show-coordinates',$('academyCoordinates').checked);
+ const board=$('lessonBoard'),blackPractice=a.drill?academyDrills[a.title].side==='b':a.reviewPractice?a.practiceSide==='b':!!academyPuzzles[a.title]?.transfer&&a.states[0].turn==='b';board.innerHTML='';board.classList.toggle('flipped',blackPractice);board.classList.toggle('show-coordinates',$('academyCoordinates').checked);
  renderLessonPromotion(a);
  const choices=legal(state);
  for(let i=0;i<64;i++){
@@ -624,6 +661,19 @@ function academyObjective(puzzle,before,after,m){
  if(type==='queenPromotion')return m.promo==='q';
  if(type==='knightPromotionCheck')return m.promo==='n'&&inCheck(after,after.turn);
  if(type==='escapeCheck')return inCheck(before,before.turn)&&!inCheck(after,before.turn);
+ if(type==='fork'&&puzzle.transfer){
+  const king=after.b.indexOf(after.turn==='w'?'K':'k');
+  if(!pieceAttacksSquare(after,m.t,king))return false;
+  const replies=legal(after);
+  return replies.length>0&&after.b.some((piece,target)=>{
+   if(color(piece)!==after.turn||!/[qr]/i.test(piece)||!pieceAttacksSquare(after,m.t,target))return false;
+   return replies.every(reply=>{
+    if(reply.t===m.t||reply.f===target)return false;
+    const next=make(after,reply),capture=legal(next).find(c=>c.f===m.t&&c.t===target);
+    return capture&&!legal(make(next,capture)).some(r=>r.t===target);
+   });
+  });
+ }
  if(type==='fork'){
    const king=after.b.indexOf(after.turn==='w'?'K':'k'),queen=after.b.indexOf(after.turn==='w'?'Q':'q');
    return after.b[m.t].toLowerCase()==='n'&&king>=0&&queen>=0&&knightAttacksSquare(m.t,king)&&knightAttacksSquare(m.t,queen);
@@ -807,7 +857,15 @@ function submitLessonMove(a,m){
  if(academyState!==a||!m)return;const s=a.states[a.step],wanted=a.line[a.step];if(!a.puzzle&&!a.reviewPractice&&a.line&&a.step>=a.line.length){a.selected=-1;renderLesson();return;}
  const u=coord(m.f)+coord(m.t)+(m.promo||'');
  if(a.drill){const expected=a.line[a.step];if(u!==expected){recordDrillAttempt(a.title,false);a.selected=-1;renderLesson();$('lessonFeedback').textContent=wrongLessonMove(s,m,'Not quite. That move is legal, but it is not the drill move. Use the hint, or tap Show move.');return;}recordDrillAttempt(a.title,true);lessonAdvance(m);if(a.step>=a.line.length){const after=a.states[a.step];$('lessonFeedback').textContent=legal(after).length===0&&inCheck(after,after.turn)?'Checkmate! Combination completed.':'Sequence completed.';}else $('lessonFeedback').textContent='Correct. Now play the scripted opponent reply.';return;}
- if(a.puzzle){const after=make(s,m);if(a.reviewPractice){evaluatePracticeMove(a,m,after);return;}const success=academyObjective(academyPuzzles[a.title],s,after,m);const underpromotion=academyPuzzles[a.title].type==='knightPromotionCheck';const feedback=(academyPuzzles[a.title].type==='mate'||a.title==='Mate in one')?mateFeedback(after):success?(underpromotion?'Objective achieved! The knight on g8 checks the king on f6. A queen, rook or bishop on g8 would not give this check.':'Objective achieved! Well done.'):(underpromotion?'That promotion is legal, but it does not give the required knight check. From g8, a knight attacks f6. The pawn stays on g7 so you can try again.':'Legal move, but it does not meet the challenge objective. Try another.');if(success){lessonAdvance(m);$('lessonFeedback').textContent=feedback;}else{a.selected=-1;renderLesson();$('lessonFeedback').textContent=feedback;}return;}
+ if(a.puzzle){const after=make(s,m);if(a.reviewPractice){evaluatePracticeMove(a,m,after);return;}const success=academyObjective(academyPuzzles[a.title],s,after,m);
+  if(academyPuzzles[a.title].transfer){
+   if(success){lessonAdvance(m);return;}
+   recordConceptMiss(a,'spot');a.selected=-1;renderLesson();
+   $('lessonFeedback').textContent=academyPuzzles[a.title].type==='fork'?'Try a check that also attacks a piece you can win.':
+    inCheck(after,after.turn)?'That check still leaves a legal reply.':'That move does not give check. Try again.';
+   return;
+  }
+  const underpromotion=academyPuzzles[a.title].type==='knightPromotionCheck';const feedback=(academyPuzzles[a.title].type==='mate'||a.title==='Mate in one')?mateFeedback(after):success?(underpromotion?'Objective achieved! The knight on g8 checks the king on f6. A queen, rook or bishop on g8 would not give this check.':'Objective achieved! Well done.'):(underpromotion?'That promotion is legal, but it does not give the required knight check. From g8, a knight attacks f6. The pawn stays on g7 so you can try again.':'Legal move, but it does not meet the challenge objective. Try another.');if(success){lessonAdvance(m);$('lessonFeedback').textContent=feedback;}else{a.selected=-1;renderLesson();$('lessonFeedback').textContent=feedback;}return;}
  if(wanted&&u!==wanted){a.selected=-1;renderLesson();$('lessonFeedback').textContent=wrongLessonMove(s,m,'Not quite. That move is legal, but it is not the lesson move. Look again, or tap Show move.',openingPurposes[a.title]?.[a.step]);return;}
  lessonAdvance(m);
 }
