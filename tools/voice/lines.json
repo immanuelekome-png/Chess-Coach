@@ -15,11 +15,6 @@
   "kind": "explain"
  },
  {
-  "id": "028edab6",
-  "text": "Tap a piece, then a highlighted square. You can also tap Show move.",
-  "kind": "explain"
- },
- {
   "id": "02b34416",
   "text": "Hint: Establish a rival pawn.",
   "kind": "hint"
@@ -328,6 +323,11 @@
   "id": "278f2e25",
   "text": "Hint: Put a pawn in the centre.",
   "kind": "hint"
+ },
+ {
+  "id": "29f4fa68",
+  "text": "You play both sides in this lesson. Black to move. If you are stuck, tap Show move.",
+  "kind": "explain"
  },
  {
   "id": "2a784004",
@@ -1250,11 +1250,6 @@
   "kind": "explain"
  },
  {
-  "id": "955db1ed",
-  "text": "Play each move of this lesson. If you are stuck, tap Show move.",
-  "kind": "explain"
- },
- {
   "id": "959e8cf0",
   "text": "Protect e5 by developing a knight.",
   "kind": "explain"
@@ -1273,6 +1268,11 @@
   "id": "9692c87f",
   "text": "Use Restart lesson to try again.",
   "kind": "hint"
+ },
+ {
+  "id": "96b5c239",
+  "text": "Tap a piece, then a highlighted square.",
+  "kind": "explain"
  },
  {
   "id": "96c7c6d9",
@@ -1480,6 +1480,11 @@
   "kind": "explain"
  },
  {
+  "id": "ae7ff6c1",
+  "text": "Your move. Find the first move of this lesson.",
+  "kind": "explain"
+ },
+ {
   "id": "af26872d",
   "text": "Black meets White in the centre and gives the king’s bishop room to move.",
   "kind": "explain"
@@ -1620,11 +1625,6 @@
   "kind": "explain"
  },
  {
-  "id": "c0129742",
-  "text": "Your move. Find the first move of this lesson. If you are stuck, tap Show move.",
-  "kind": "explain"
- },
- {
   "id": "c15e8a37",
   "text": "A short pawn push supports the centre and opens a path for the other bishop.",
   "kind": "explain"
@@ -1647,6 +1647,11 @@
  {
   "id": "c451e79a",
   "text": "3. f4 — Expand, but create weaknesses. White builds a larger pawn structure and controls e5. However, f4 weakens e3 and the king's diagonal. Learn the trade-off: more space versus less flexibility.",
+  "kind": "explain"
+ },
+ {
+  "id": "c4d2352a",
+  "text": "With one square between the kings, the side to move has to step aside. The lesson follows the king stepping to the other side.",
   "kind": "explain"
  },
  {
@@ -1823,6 +1828,11 @@
   "id": "dab4e752",
   "text": "Hint: Prepare promotion.",
   "kind": "hint"
+ },
+ {
+  "id": "dbd9c7da",
+  "text": "You play both sides in this lesson. White to move. If you are stuck, tap Show move.",
+  "kind": "explain"
  },
  {
   "id": "dc4fbe00",
@@ -2082,6 +2092,11 @@
  {
   "id": "f710a4d7",
   "text": "Black prepares a central pawn push with support from the king’s pawn.",
+  "kind": "explain"
+ },
+ {
+  "id": "f8988624",
+  "text": "White steps forward diagonally to keep one square between the kings and push Black’s king back.",
   "kind": "explain"
  },
  {
