@@ -16,7 +16,10 @@ const kindOf=text=>/^(Move|Step) \d+ of \d+/.test(text)?'explain'
   const page=await (await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'})).newPage();
   await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});await page.locator('#start').waitFor();
   const {lines,reactions,skipped}=await page.evaluate(async()=>{
-   const seen=new Set(),skipped=[];window.speak=list=>{for(const t of list)seen.add(t);};
+   // Opening feedback combines a warning and a purpose. Record the reusable sentences once.
+   const purposes=Object.values(openingPurposes).flat();
+   const seen=new Set([...purposes,...Object.values(openingWarnings),...['pawn','knight','bishop','rook','queen'].map(materialWarning)]),skipped=[];
+   window.speak=list=>{for(const t of list)if(!purposes.some(p=>t.endsWith(p)))seen.add(t);};
    const settle=()=>new Promise(ok=>setTimeout(ok,0));
    const SKIP=new Set([MIXED_PRACTICE_TITLE,'Review your mistake']);// random or Stockfish-written text
    for(const [title,summary,example] of Object.values(lessons).flat()){

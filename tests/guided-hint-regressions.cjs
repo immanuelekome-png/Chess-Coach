@@ -23,7 +23,7 @@ test('a wrong move gets the hint, not the answer squares',()=>{
  open('Opening principles');play('a2a3');
  assert.equal(run('academyState.step'),0);
  assert.doesNotMatch(feedback(),/e2|e4/);
- assert.match(feedback(),/Show move/);
+ assert.match(feedback(),/centre.*bishop.*queen/);
 });
 // Button handlers sit past the fixture's cut; Show move calls lessonAdvance, Back steps back and re-renders.
 test('Show move plays the move and explains it',()=>{

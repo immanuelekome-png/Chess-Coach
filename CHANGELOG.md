@@ -1,3 +1,12 @@
+# 3.0.0-rc.45 — Practice the moment that mattered
+
+- In a loss, Game Review can highlight an earlier mistake made while the game was still close. Retry my mistake and Inspect move open that position. The graph labels White’s advantage, equality, Black’s advantage and move direction.
+- All 80 steps across 12 opening lessons explain the purpose of the move after a wrong try. Immediate material losses, checks, forks and common blockages get a warning first.
+- Academy Challenges adds six forks and six mates in one, alternating White and Black. Missed challenges return through Revisit. The Opposition checkpoint now asks one short question.
+- Black drills face the learner, as in mistake practice. Changing positions clears the previous Ask my coach answer.
+- Reopening a lesson repeats its instructions. Coach alerts and end-of-game tones skip playback while the coach is speaking.
+- Settings and the README explain local storage, public game requests and how to back up before clearing site data or uninstalling.
+
 # 3.0.0-rc.44 — Learner pass: retry your mistake, clearer coaching
 
 - Game Review practice talks now: the coach reads the fixed sentences in it ("What could your opponent do after that move? Look for checks, captures and threats…"). Parts that name moves from your own game stay on screen only.

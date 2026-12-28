@@ -27,6 +27,14 @@ async function run(){
    assert.ok(await page.evaluate(()=>document.querySelector('#lessonBoard').getBoundingClientRect().top-document.querySelector('#academyPractice').getBoundingClientRect().top<400),label+': board sits near the top of the lesson');
    await page.waitForFunction(c=>window.__played.includes(c),clip);
    await page.evaluate(()=>window.__audio.l.ended());
+   const firstCount=await page.evaluate(c=>window.__played.filter(id=>id===c).length,clip);
+   await press('#lessonExit');
+   await page.locator('#academyContent .lesson-card',{hasText:'Mate in one'}).first().click();
+   await page.waitForFunction(([c,n])=>window.__played.filter(id=>id===c).length>n,[clip,firstCount]);
+   assert.equal(await page.evaluate(()=>voiceSpeaking()),true);
+   assert.equal(await page.evaluate(()=>playCue('coach')),false);
+   await page.evaluate(()=>window.__audio.l.ended());
+   assert.equal(await page.evaluate(()=>voiceSpeaking()),false);
    const before=await page.evaluate(()=>window.__played.length);
    await press('#lessonReplay');
    await page.waitForFunction(n=>window.__played.length>n,before);

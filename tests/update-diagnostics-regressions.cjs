@@ -6,6 +6,13 @@ const ctx=vm.createContext({URL,AbortController,setTimeout,clearTimeout,document
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('void refreshStatus();',''),ctx);const run=code=>vm.runInContext(code,ctx);
 async function test(name,fn){await fn();count++;console.log('PASS '+name);}
 (async()=>{
+await test('Settings privacy explains local storage, optional archive refresh and backup limits',()=>{
+ const app=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const section=app.match(/<summary>Privacy<\/summary>([\s\S]*?)\x60/);
+ assert.ok(section,'Privacy section missing');
+ for(const phrase of ['this browser','GitHub Pages','Chess.com','public games','coach file','Download study pack','Export coach file','site data','uninstall'])assert.ok(section[1].includes(phrase),phrase);
+ assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes('**Privacy**'));
+});
 await test('release markers agree across app, worker, package and published build JSON',()=>{assert.equal(fs.readFileSync(path.join(root,'index.html'),'utf8').match(/const APP_VERSION="([^"]+)"/)[1],current);assert.equal(fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const BUILD='([^']+)'/)[1],current);assert.equal(JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version,current);});
 await test('matching online and installed builds report downloaded files without claiming offline startup testing',async()=>{await run('refreshStatus()');assert.equal(element('publishedVersion').textContent,current);assert.match(element('statusSummary').textContent,/builds match/);assert.match(element('offlineFiles').textContent,/45\/45/);assert.equal(element('checkUpdate').disabled,false);});
 await test('a stale app shell is distinguished from the published build',async()=>{served='3.0.0-rc.28';worker=served;await run('refreshStatus()');assert.match(element('statusSummary').textContent,/this browser is serving 3.0.0-rc.28/);assert.ok(element('diagnosticText').value.includes('Published: '+current));});
