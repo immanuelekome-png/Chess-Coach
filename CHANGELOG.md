@@ -1,3 +1,14 @@
+# 3.0.0-rc.46 — Beginner playtest fixes
+
+Codex played the app as an adult beginner, using 30 phone screenshots of rc.45, and wrote six failing tests. Claude implemented the fixes.
+- Guided lessons say "You play both sides in this lesson" and name the side to move. The Show move tip appears once, not three times.
+- A wrong but harmless lesson move now starts with "Try again." before the reason for the book move.
+- Opposition explains the one-square gap between the kings when you choose the other side step.
+- Solved challenges offer **Next challenge →**. It opens another position from the same family, preferring ones you haven't completed.
+- Game Review's capture takeaway names the actual capture ("Their pawn on e4 can take your pawn on d5"), then asks: what can my opponent capture next?
+- The review summary explains that accuracy compares your moves with the engine's choices and is not a rating.
+- Six new voice clips. Every coach line has a clip.
+
 # 3.0.0-rc.45 — Practice the moment that mattered
 
 - In a loss, Game Review can highlight an earlier mistake made while the game was still close. Retry my mistake and Inspect move open that position. The graph labels White’s advantage, equality, Black’s advantage and move direction.
