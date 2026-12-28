@@ -13,9 +13,9 @@ test('mate explains check, escape, capture, block and finish',()=>{
 test('guided and drill losses warn without solution squares',()=>{
  for(const t of ['Opening principles','Fool’s Mate — two-move trap']){
  const msg=attempt(t,'d1d4','4k3/8/8/2p5/8/8/8/3QK3 w - - 0 1');
- assert.match(msg,/take your queen.*Look again/);assert.doesNotMatch(msg,/e[2457]/);
+ assert.match(msg,t==='Opening principles'?/take your queen.*centre/:/take your queen.*Look again/);assert.doesNotMatch(msg,/e[2457]/);
  }
- assert.match(attempt('Opening principles','a2a3'),/not the lesson move/);
+ assert.match(attempt('Pawn chains','a2a3'),/not the lesson move/);
 });
 test('consequence leads and phone preview ends cleanly',()=>{
  const msg=run(`(()=>{const before=parseAcademyFen('4k3/8/8/2p5/8/8/8/3QK3 w - - 0 1'),m=lessonMove(before,'d1d4');return coachingMessage({before,m,after:make(before,m),loss:900,label:'Blunder',afterAnalysis:{best:'c5d4',pv:['c5d4'],cp:900}},2)})()`);

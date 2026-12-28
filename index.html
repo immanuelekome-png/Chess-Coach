@@ -671,20 +671,144 @@ function lessonLoss(before,m,after,reply){
  const cost=recapture?value[next.b[reply.t].toLowerCase()]:0;
  return value[victim.toLowerCase()]>gain+cost+20?pieceName(victim):'';
 }
-function wrongLessonMove(s,m,fallback){
- const after=make(s,m);
- for(const reply of legal(after)){
-  const lost=lessonLoss(s,m,after,reply);
-  if(lost)return 'Your opponent can take your '+lost+' and win material. Look again, or tap Show move.';
+// One spoken purpose per ply, in academyLines order. Keep the destination for Show move.
+const openingPurposes={
+ 'Opening principles':[
+  'Pushing the king’s pawn two squares takes space in the centre and opens lines for your bishop and queen.',
+  'Matching White’s pawn push gives Black a share of the centre and frees the bishop.',
+  'Bringing out the king’s knight attacks Black’s central pawn and helps White get ready to castle.',
+  'The queen’s knight protects the attacked pawn while joining the fight for the centre.',
+  'The bishop aims at the pawn beside Black’s king and clears the way to castle.'],
+ 'London System':[
+  'Moving the queen’s pawn two squares claims space in the centre and lets the bishop out.',
+  'Black puts a pawn in the centre to stop White’s pawn from advancing again.',
+  'Bringing the bishop out now keeps it from getting trapped behind your own pawns.',
+  'Black’s knight controls the centre and prepares to castle on the king’s side.',
+  'A short pawn push supports the centre and opens a path for the other bishop.'],
+ 'Sicilian Defense':[
+  'The king’s pawn claims central space and gives White’s bishop room to move.',
+  'Black’s c-pawn challenges the centre from the side without copying White’s move.',
+  'White’s knight comes out to support the next central pawn push.',
+  'Black’s queen’s pawn guards the centre and opens a diagonal for the bishop.',
+  'White challenges Black’s c-pawn so the pieces can use the open centre.'],
+ 'Opening traps':[
+  'This deliberately risky pawn push weakens the diagonal leading to White’s king.',
+  'Black’s central pawn push opens a path for the queen to attack.',
+  'This second mistake leaves White unable to block the queen’s check.',
+  'The queen uses the open diagonal to give checkmate before White can escape.'],
+ 'Italian Game — Plans':[
+  'White claims central space and opens the diagonal for the king’s bishop.',
+  'Black meets White in the centre and gives the king’s bishop room to move.',
+  'The knight attacks Black’s central pawn while moving closer to the centre.',
+  'Black develops a knight to defend the pawn White just attacked.',
+  'White’s bishop targets a pawn protected only by Black’s king.',
+  'Black’s bishop points at the weak pawn beside White’s king and prepares to castle.',
+  'The c-pawn prepares to support a second pawn in the centre.',
+  'Black’s knight attacks White’s central pawn and clears the way to castle.',
+  'White uses the support of the c-pawn to attack the bishop and challenge Black’s centre.'],
+ 'Ruy Lopez — Pressure':[
+  'White takes space in the centre and opens a path for the king’s bishop.',
+  'Black claims central space and stops White’s pawn from advancing.',
+  'White’s knight attacks the central pawn and prepares to castle.',
+  'Black’s knight defends the central pawn without tying down the queen.',
+  'White’s bishop attacks the knight that protects Black’s central pawn.',
+  'Black’s outside pawn attacks the bishop and forces White to make a choice.',
+  'Retreating along the diagonal keeps the bishop aimed at the knight.',
+  'Black brings out a knight with an attack on White’s central pawn.',
+  'Castling moves the king to safety and brings the rook closer to the centre.'],
+ 'Queen’s Gambit — Centre':[
+  'White’s queen’s pawn takes central space with support from the queen.',
+  'Black puts a pawn in White’s way and claims a share of the centre.',
+  'The c-pawn tries to draw Black’s central pawn away from the centre.',
+  'Black supports the central pawn and frees the king’s bishop.',
+  'White’s knight puts more pressure on the central pawn Black just defended.',
+  'Black’s knight adds another defender to the central pawn.',
+  'The bishop pins the knight by aiming at the queen behind it.'],
+ 'Caro-Kann — Structure':[
+  'White takes central space and frees the king’s bishop.',
+  'Black’s c-pawn prepares to support a challenge in the centre.',
+  'White puts two pawns side by side to control more central squares.',
+  'Black uses the c-pawn’s support to attack White’s king’s pawn.',
+  'White brings out a knight to protect the pawn under attack.',
+  'Black takes the central pawn so White must spend a move winning it back.',
+  'The knight wins back the pawn and takes a central post.'],
+ 'French Defence — Pawn chain':[
+  'White’s king’s pawn takes space and opens a diagonal for the bishop.',
+  'Black prepares a central pawn push with support from the king’s pawn.',
+  'White claims more space before Black can challenge the centre.',
+  'Black attacks the front of White’s centre with a protected pawn.',
+  'White’s knight defends the central pawn without moving it forward yet.',
+  'Black brings out a knight to attack the same pawn a second time.',
+  'White advances with support from another pawn and attacks the knight.'],
+ 'King’s Indian — Dynamic centre':[
+  'White takes central space and opens the diagonal for the queen’s bishop.',
+  'Black’s knight controls the centre before Black commits a central pawn.',
+  'White’s c-pawn controls another central square and gives the queen more room.',
+  'Black makes a home for the bishop on the long diagonal.',
+  'White’s knight supports the next pawn advance in the centre.',
+  'Black’s bishop takes the long diagonal so it can pressure the centre when the knight moves.',
+  'White uses the knight’s support to build a broad pawn centre.',
+  'Black’s queen’s pawn prepares to challenge White’s centre with the king’s pawn.'],
+ 'Scandinavian — Early queen':[
+  'White’s first pawn push takes space and opens lines for the queen and bishop.',
+  'Black immediately attacks White’s central pawn to open the game.',
+  'Taking the pawn invites Black’s queen into the open.',
+  'Black’s queen wins back the pawn but becomes a target.',
+  'White brings out a knight and attacks the queen at the same time.',
+  'The queen escapes the knight and puts pressure on it along the diagonal.',
+  'White uses the time gained by chasing the queen to claim the centre and free the bishop.'],
+ 'English Opening — Flexible centre':[
+  'The c-pawn controls a central square while leaving both central pawns free to move.',
+  'Black takes central space and gives the king’s bishop a way out.',
+  'White’s knight joins the c-pawn in controlling the same central square.',
+  'Black’s knight supports a push by the queen’s pawn.',
+  'White clears a place for the bishop on the long diagonal.',
+  'Black challenges White’s c-pawn with a pawn supported by the knight.',
+  'White trades a side pawn for a central pawn and opens the c-file for a rook.']
+};
+const openingWarnings={
+ check:'Your opponent can give check.',
+ fork:'Your opponent can attack two pieces at once.',
+ bishop:'That move blocks your bishop.',
+ pawn:'That move blocks a central pawn.'
+};
+function openingProblem(s,m,after,replies){
+ const ours=s.turn,rank=ours==='w'?56:0;
+ // Check for a newly obstructed exit, not just a piece that was already boxed in.
+ for(const file of [2,5]){
+  const from=rank+file;
+  if(m.f!==from&&s.b[from].toLowerCase()==='b'&&color(s.b[from])===ours&&pieceAttacksSquare(s,from,m.t)&&s.b[m.t]==='.'&&
+   Math.abs(Math.floor(from/8)-Math.floor(m.t/8))===1)return openingWarnings.bishop;
  }
- return fallback;
+ const pawn=m.t+(ours==='w'?8:-8);
+ if(m.f!==pawn&&[3,4].includes(m.t%8)&&s.b[pawn]===(ours==='w'?'P':'p')&&s.b[m.t]==='.')return openingWarnings.pawn;
+ let check=false;
+ for(const reply of replies){
+  const next=make(after,reply),checks=inCheck(next,ours);
+  const targets=next.b.filter((p,i)=>color(p)===ours&&p.toLowerCase()!=='p'&&pieceAttacksSquare(next,reply.t,i));
+  if(!checks&&targets.length<2)continue;
+  if(legal(next).some(r=>r.t===reply.t))continue;
+  if(targets.length>=2)return openingWarnings.fork;
+  check=true;
+ }
+ return check?openingWarnings.check:'';
+}
+function materialWarning(piece){return 'Your opponent can take your '+piece+' and win material.';}
+function wrongLessonMove(s,m,fallback,purpose){
+ const after=make(s,m),replies=legal(after);
+ for(const reply of replies){
+  const lost=lessonLoss(s,m,after,reply);
+  if(lost)return materialWarning(lost)+' '+(purpose||'Look again, or tap Show move.');
+ }
+ if(!purpose)return fallback;
+ return [openingProblem(s,m,after,replies),purpose].filter(Boolean).join(' ');
 }
 function submitLessonMove(a,m){
  if(academyState!==a||!m)return;const s=a.states[a.step],wanted=a.line[a.step];if(!a.puzzle&&!a.reviewPractice&&a.line&&a.step>=a.line.length){a.selected=-1;renderLesson();return;}
  const u=coord(m.f)+coord(m.t)+(m.promo||'');
  if(a.drill){const expected=a.line[a.step];if(u!==expected){recordDrillAttempt(a.title,false);a.selected=-1;renderLesson();$('lessonFeedback').textContent=wrongLessonMove(s,m,'Not quite. That move is legal, but it is not the drill move. Use the hint, or tap Show move.');return;}recordDrillAttempt(a.title,true);lessonAdvance(m);if(a.step>=a.line.length){const after=a.states[a.step];$('lessonFeedback').textContent=legal(after).length===0&&inCheck(after,after.turn)?'Checkmate! Combination completed.':'Sequence completed.';}else $('lessonFeedback').textContent='Correct. Now play the scripted opponent reply.';return;}
  if(a.puzzle){const after=make(s,m);if(a.reviewPractice){evaluatePracticeMove(a,m,after);return;}const success=academyObjective(academyPuzzles[a.title],s,after,m);const underpromotion=academyPuzzles[a.title].type==='knightPromotionCheck';const feedback=(academyPuzzles[a.title].type==='mate'||a.title==='Mate in one')?mateFeedback(after):success?(underpromotion?'Objective achieved! The knight on g8 checks the king on f6. A queen, rook or bishop on g8 would not give this check.':'Objective achieved! Well done.'):(underpromotion?'That promotion is legal, but it does not give the required knight check. From g8, a knight attacks f6. The pawn stays on g7 so you can try again.':'Legal move, but it does not meet the challenge objective. Try another.');if(success){lessonAdvance(m);$('lessonFeedback').textContent=feedback;}else{a.selected=-1;renderLesson();$('lessonFeedback').textContent=feedback;}return;}
- if(wanted&&u!==wanted){a.selected=-1;renderLesson();$('lessonFeedback').textContent=wrongLessonMove(s,m,'Not quite. That move is legal, but it is not the lesson move. Look again, or tap Show move.');return;}
+ if(wanted&&u!==wanted){a.selected=-1;renderLesson();$('lessonFeedback').textContent=wrongLessonMove(s,m,'Not quite. That move is legal, but it is not the lesson move. Look again, or tap Show move.',openingPurposes[a.title]?.[a.step]);return;}
  lessonAdvance(m);
 }
 function cancelPracticeAnalysis(){practiceRequest++;try{practiceWorker?.terminate()}catch{}practiceWorker=null;}
