@@ -1,3 +1,7 @@
+# 3.0.0-rc.47 — Chess notation in review
+
+- The Game Review takeaway names your move in standard chess notation ("move 2 · Nc6"), as Chess.com does, in place of square-to-square arrows ("b8 → c6").
+
 # 3.0.0-rc.46 — Beginner playtest fixes
 
 Codex played the app as an adult beginner, using 30 phone screenshots of rc.45, and wrote six failing tests. Claude implemented the fixes.

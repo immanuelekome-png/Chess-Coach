@@ -25,12 +25,12 @@ test('White loss highlights the first preventable mistake and retries that exact
  run("pressTakeaway('Retry my mistake');pressTakeaway('Inspect move')");
  assert.equal(run('fen(academyState.states[0])'),run('fen(initial())'));
  assert.equal(run('reviewIndex'),0);
- assert.match(title,/The game turned here.*move 1.*e2.*e4/);
+ assert.match(title,/The game turned here.*move 1 · e4 ·/);assert.doesNotMatch(title,/→/);
  assert.doesNotMatch(title,/centipawn|[+-]\d|\bcp\b/i);
 });
 test('Black loss reverses White scores and skips earlier small or already bad mistakes',()=>{
  run("syntheticReview('b','1-0');reviewEntries[1].loss=149");
- assert.match(run('takeawayTitle()'),/turned here.*move 2.*b8.*c6/);
+ assert.match(run('takeawayTitle()'),/turned here.*move 2 · Nc6 ·/);
  run("reviewEntries[1].loss=200;reviewEntries[1].whiteBefore=151");
  assert.match(run('takeawayTitle()'),/turned here.*move 2/);
 });
