@@ -11,7 +11,7 @@ function syntheticReview(side='w',resultCode=null,plies=8){
  for(const u of ['e2e4','e7e5','g1f3','b8c6','f1c4','g8f6','d2d3','f8c5']){
   const before=game,m=lessonMove(before,u);game=make(before,m);
   const [score,loss]=scores[before.full-1];
-  reviewEntries.push({before,m,after:game,whiteBefore:score*(side==='w'?1:-1),loss:before.turn===side?loss:900});
+  reviewEntries.push({before,m,after:game,whiteBefore:score*(side==='w'?1:-1),whiteScore:(score-loss)*(side==='w'?1:-1),loss:before.turn===side?loss:900});
  }
  importedSource=resultCode?{result:resultCode,plies}:null;
  if(!importedSource)game={...game,resigned:side};
@@ -51,3 +51,21 @@ test('no earlier candidate, missing scores or a competitive biggest swing keep t
   assert.match(run('syntheticReview();'+setup+';takeawayTitle()'),/biggest mistake.*move 3/);
  }
 });
+for(const [color,side,first,sign] of [['White','w',0,1],['Black','b',1,-1]]){
+ test(color+' skips a drop from +900 to +740 and retries the real turning point',()=>{
+  storage.clear();
+  run(`syntheticReview('${side}');
+   Object.assign(reviewEntries[${first}],{whiteBefore:${900*sign},whiteScore:${740*sign},loss:160})`);
+  assert.match(run('takeawayTitle()'),/turned here.*move 2/);
+  run("pressTakeaway('Retry my mistake');pressTakeaway('Inspect move')");
+  assert.equal(run('reviewIndex'),first+2);
+  assert.equal(run('fen(academyState.states[0])'),run('fen(reviewEntries['+(first+2)+'].before)'));
+ });
+ test(color+' accepts +100 after the move but falls back above it or without a score',()=>{
+  run(`syntheticReview('${side}');reviewEntries[${first}].loss=0`);
+  for(const after of [101,100,null]){
+   run(`Object.assign(reviewEntries[${first+2}],{whiteBefore:${300*sign},whiteScore:${after===null?'null':after*sign},loss:${300-(after??100)}})`);
+   assert.match(run('takeawayTitle()'),after===100?/turned here.*move 2/:/biggest mistake.*move 3/);
+  }
+ });
+}

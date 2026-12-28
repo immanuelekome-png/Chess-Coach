@@ -1,8 +1,10 @@
 # Chess Coach
 
-Browser-local chess practice with bundled Stockfish 19 Lite, coaching, game review and interactive Academy lessons. The current application release is **3.0.0-rc.40**. Difficulty labels are approximate, not measured Elo ratings.
+Browser-local chess practice with bundled Stockfish 19 Lite, coaching, game review and interactive Academy lessons. The current application release is **3.0.0-rc.45**. Difficulty labels are approximate, not measured Elo ratings.
 
 Play at https://immanuelekome-png.github.io/Chess-Coach/ . See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md) and the release-specific `VALIDATION-v3-rc*.md` records for changes and verification limits.
+
+**Privacy** — Games, progress and settings stay in this browser on this device. The app sends none of them to us. GitHub Pages serves the app, updates and voice clips. A connected or imported username can trigger automatic public game downloads from the Chess.com public API. Before clearing site data or uninstalling, use **Download study pack** and **Export coach file**. Clearing site data erases local saves, and uninstalling may also erase them. Settings and your win/loss record are excluded from backups.
 
 ## Personal coach on desktop and iPhone
 
@@ -10,13 +12,13 @@ Open **Personal coach** from Play or Saved games. To install on iPhone, open thi
 
 Enter a Chess.com username to retrieve public completed standard games. No credentials are requested. The app uses the public archive, which can lag behind the last game. It checks for new games about every 12 hours while open and online. Each downloaded month is saved separately. Use Refresh to check all months. If direct access is blocked, choose a full coach JSON file. Export coach file includes games and scans, is unencrypted and should stay private. Study packs separately transfer selected saved games, Academy progress and practice schedules.
 
-Select a format and use **Analyze newest first**. You can opt into automatic analysis while the coach is visible. Scans pause on close or when the page is hidden. Depth 8 is a screening pass. Use Review to check a game more deeply. Ask about openings, time, color, king safety, move ranges, practice or weekly changes. Answers are based on this archive. Clock patterns and small samples cannot establish causes. Only positions you choose for practice enter the local review schedule. Disconnect removes the archive on this device and retains separate saves and practice.
+Select a format and use **Analyze newest first**. You can opt into automatic analysis while the coach is visible. Scans pause on close or when the page is hidden. Depth 8 is a screening pass. Use Review to check a game more deeply. Ask about openings, time, color, king safety, move ranges, practice or weekly changes. Answers are based on this archive. Clock patterns and small samples cannot establish causes. Personal coach can automatically add up to 30 turning points to the local practice schedule. Disconnect removes the archive on this device and retains separate saves and practice.
 
-The dashboard uses IndexedDB. There is no shared login or background cloud account. A fresh install needs a connection or file import. A public browser cannot reach the optional local model on another device.
+The dashboard uses IndexedDB. There is no shared login or background cloud account. A fresh install needs a connection or file import. The optional Windows launcher reads a profile from the same computer. Ask local coach sends the question and summary counts to that local launcher.
 
 ## Personal practice and study packs
 
-After review, use **Try the position** on a turning point. Predict the reply to the original move, then play an improvement. The first attempt on a due position counts once. Moves within 60 centipawns of the depth-10 engine choice count as sound. A larger improvement may advance the exercise without earning a first-try hit. Repeats use 1, 7, 14 and 30 day intervals, resetting to one day after a miss. Early practice is unscored. The queue holds 60 positions. Review on imported games and spectator games does not automatically add to it.
+After review, use **Retry my mistake** on a turning point. Predict the reply to the original move, then play an improvement. The first attempt on a due position counts once. Moves within 60 centipawns of the depth-10 engine choice count as sound. A larger improvement may advance the exercise without earning a first-try hit. Repeats use 1, 7, 14 and 30 day intervals, resetting to one day after a miss. Early practice is unscored. The queue holds 60 positions. Review on imported games and spectator games does not automatically add to it.
 
 In **Academy → Your positions**, review due positions or inspect first-try counts by category. In **Moves**, select notation to inspect the position without changing the game. **Compare lines** in Review follows the played and engine continuations. **Practice line** in Saved games rehearses the exact saved continuation from the starting side, with the other side played automatically. A different move may also be sound.
 

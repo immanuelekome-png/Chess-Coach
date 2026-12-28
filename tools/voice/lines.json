@@ -1,5 +1,10 @@
 [
  {
+  "id": "003fc3b5",
+  "text": "Black’s knight controls the centre and prepares to castle on the king’s side.",
+  "kind": "explain"
+ },
+ {
   "id": "013b1c52",
   "text": "That is check, but the king can escape to g8.",
   "kind": "explain"
@@ -37,6 +42,11 @@
  {
   "id": "03de8ed2",
   "text": "Bring the king into the game. Queens and rooks are gone, so White can activate the king. Kd3 approaches the centre without stepping onto a square attacked by Black.",
+  "kind": "explain"
+ },
+ {
+  "id": "0428a436",
+  "text": "This deliberately risky pawn push weakens the diagonal leading to White’s king.",
   "kind": "explain"
  },
  {
@@ -95,6 +105,11 @@
   "kind": "explain"
  },
  {
+  "id": "08f1e38c",
+  "text": "The knight lands between the two targets and wins the rook after the king moves.",
+  "kind": "explain"
+ },
+ {
   "id": "0a1a8b4d",
   "text": "Gain central space while developing naturally.",
   "kind": "explain"
@@ -110,6 +125,16 @@
   "kind": "explain"
  },
  {
+  "id": "0a6beeb1",
+  "text": "The knight gives a check that cannot be blocked, and the king is boxed in by its own pieces.",
+  "kind": "explain"
+ },
+ {
+  "id": "0bce79e3",
+  "text": "Compare the queen checks and rule out any that leave an escape.",
+  "kind": "explain"
+ },
+ {
   "id": "0c35c8d0",
   "text": "In a skewer the front valuable piece moves and exposes the piece behind. In an absolute pin, moving the front piece would expose its own king and is illegal.",
   "kind": "explain"
@@ -118,6 +143,11 @@
   "id": "0ded3cac",
   "text": "Select a piece and destination. Any legal move achieving the objective counts; some puzzles have more than one solution.",
   "kind": "explain"
+ },
+ {
+  "id": "0f225d4f",
+  "text": "That move blocks a central pawn.",
+  "kind": "wrong"
  },
  {
   "id": "0fb1e073",
@@ -165,6 +195,16 @@
   "kind": "explain"
  },
  {
+  "id": "13acdfd6",
+  "text": "White clears a place for the bishop on the long diagonal.",
+  "kind": "explain"
+ },
+ {
+  "id": "13bb4e1c",
+  "text": "Your king protects the pawn as it checks the enemy king and attacks the rook.",
+  "kind": "explain"
+ },
+ {
   "id": "1520894a",
   "text": "Claim central space.",
   "kind": "explain"
@@ -185,9 +225,19 @@
   "kind": "wrong"
  },
  {
+  "id": "17d1d62a",
+  "text": "Black’s queen’s pawn prepares to challenge White’s centre with the king’s pawn.",
+  "kind": "explain"
+ },
+ {
   "id": "187e0673",
   "text": "Challenge complete: Capture the undefended rook.",
   "kind": "praise"
+ },
+ {
+  "id": "198d8dd7",
+  "text": "Black challenges White’s c-pawn with a pawn supported by the knight.",
+  "kind": "explain"
  },
  {
   "id": "1a8ed37f",
@@ -205,8 +255,23 @@
   "kind": "explain"
  },
  {
+  "id": "1e21ffe4",
+  "text": "White brings out a knight to protect the pawn under attack.",
+  "kind": "explain"
+ },
+ {
   "id": "1e989bb0",
   "text": "Prepare a kingside fianchetto.",
+  "kind": "explain"
+ },
+ {
+  "id": "1ecbec06",
+  "text": "White puts two pawns side by side to control more central squares.",
+  "kind": "explain"
+ },
+ {
+  "id": "2043ede3",
+  "text": "Black’s central pawn push opens a path for the queen to attack.",
   "kind": "explain"
  },
  {
@@ -217,6 +282,11 @@
  {
   "id": "21aed761",
   "text": "Black develops and eyes f2.",
+  "kind": "explain"
+ },
+ {
+  "id": "22ab2646",
+  "text": "Black’s knight attacks White’s central pawn and clears the way to castle.",
   "kind": "explain"
  },
  {
@@ -240,6 +310,16 @@
   "kind": "hint"
  },
  {
+  "id": "25e9dd19",
+  "text": "Black’s bishop takes the long diagonal so it can pressure the centre when the knight moves.",
+  "kind": "explain"
+ },
+ {
+  "id": "26867d31",
+  "text": "Black brings out a knight to attack the same pawn a second time.",
+  "kind": "explain"
+ },
+ {
   "id": "26ddb9b5",
   "text": "Challenge d5 with c4 and learn why central pawn tension matters. The c-pawn offers a temporary pawn trade for central influence.",
   "kind": "explain"
@@ -255,6 +335,16 @@
   "kind": "praise"
  },
  {
+  "id": "2aacf449",
+  "text": "The queen closes every escape along the edge and your king keeps her safe.",
+  "kind": "explain"
+ },
+ {
+  "id": "2b705057",
+  "text": "White’s bishop attacks the knight that protects Black’s central pawn.",
+  "kind": "explain"
+ },
+ {
   "id": "2b76724b",
   "text": "White claims the centre.",
   "kind": "explain"
@@ -262,6 +352,11 @@
  {
   "id": "2bad40ca",
   "text": "Prepare ...d5; the c8 bishop becomes temporarily restricted.",
+  "kind": "explain"
+ },
+ {
+  "id": "2c24548d",
+  "text": "The queen escapes the knight and puts pressure on it along the diagonal.",
   "kind": "explain"
  },
  {
@@ -273,6 +368,11 @@
   "id": "2ca73ba0",
   "text": "A tough loss. Let us review what happened.",
   "kind": "reaction"
+ },
+ {
+  "id": "2cb3e5a9",
+  "text": "White takes space in the centre and opens a path for the king’s bishop.",
+  "kind": "explain"
  },
  {
   "id": "2d4135d8",
@@ -293,6 +393,16 @@
   "id": "2d966897",
   "text": "Keep the promotion route clear. The pawn can advance to d7; the king on h7 is too far away to capture it immediately.",
   "kind": "explain"
+ },
+ {
+  "id": "2e6b3b3d",
+  "text": "The king must move, leaving the queen for your knight to take.",
+  "kind": "explain"
+ },
+ {
+  "id": "301dcf32",
+  "text": "Look for a capture that lets your bishop support your queen along a diagonal.",
+  "kind": "hint"
  },
  {
   "id": "30554096",
@@ -317,6 +427,16 @@
  {
   "id": "32bac7cb",
   "text": "Your king is in check. Find any legal response. Capturing the rook is one option.",
+  "kind": "explain"
+ },
+ {
+  "id": "340d0f72",
+  "text": "The c-pawn tries to draw Black’s central pawn away from the centre.",
+  "kind": "explain"
+ },
+ {
+  "id": "3473a502",
+  "text": "Castling moves the king to safety and brings the rook closer to the centre.",
   "kind": "explain"
  },
  {
@@ -355,6 +475,11 @@
   "kind": "praise"
  },
  {
+  "id": "389ba4ed",
+  "text": "White advances with support from another pawn and attacks the knight.",
+  "kind": "explain"
+ },
+ {
   "id": "3a82be28",
   "text": "Defend d5 but block the light-squared bishop.",
   "kind": "explain"
@@ -363,6 +488,11 @@
   "id": "3adfad5f",
   "text": "Checkmate! Combination completed.",
   "kind": "praise"
+ },
+ {
+  "id": "3b3b0efb",
+  "text": "Matching White’s pawn push gives Black a share of the centre and frees the bishop.",
+  "kind": "explain"
  },
  {
   "id": "3b80c8f8",
@@ -420,6 +550,11 @@
   "kind": "explain"
  },
  {
+  "id": "40231a85",
+  "text": "White’s bishop targets a pawn protected only by Black’s king.",
+  "kind": "explain"
+ },
+ {
   "id": "4153c9ce",
   "text": "2... Qh4# — Fool's Mate. The queen attacks e1 along h4–g3–f2–e1. White has no legal way to block, capture the queen, or escape. Lesson: before pushing pawns around your king, check diagonals and forcing checks.",
   "kind": "explain"
@@ -470,6 +605,11 @@
   "kind": "explain"
  },
  {
+  "id": "4536b161",
+  "text": "Black puts a pawn in the centre to stop White’s pawn from advancing again.",
+  "kind": "explain"
+ },
+ {
   "id": "45911653",
   "text": "Legal move, but it does not meet the challenge objective. Try another.",
   "kind": "wrong"
@@ -515,6 +655,11 @@
   "kind": "explain"
  },
  {
+  "id": "47e17956",
+  "text": "Black’s queen wins back the pawn but becomes a target.",
+  "kind": "explain"
+ },
+ {
   "id": "496e773c",
   "text": "Oh, I like that a lot!",
   "kind": "reaction"
@@ -535,6 +680,11 @@
   "kind": "hint"
  },
  {
+  "id": "4b34b030",
+  "text": "White’s knight joins the c-pawn in controlling the same central square.",
+  "kind": "explain"
+ },
+ {
   "id": "4bdd0dfc",
   "text": "Oh no! That one really hurts.",
   "kind": "reaction"
@@ -542,6 +692,16 @@
  {
   "id": "4c68b550",
   "text": "1... e5 — Meet the centre. Black develops central influence but must still watch the weak f7 square.",
+  "kind": "explain"
+ },
+ {
+  "id": "4c8bbe9c",
+  "text": "White’s knight puts more pressure on the central pawn Black just defended.",
+  "kind": "explain"
+ },
+ {
+  "id": "4ca003ee",
+  "text": "The queen checks along the file and attacks the rook along a diagonal.",
   "kind": "explain"
  },
  {
@@ -567,6 +727,21 @@
  {
   "id": "50c2221b",
   "text": "Tap any of the four central squares.",
+  "kind": "explain"
+ },
+ {
+  "id": "511cb60a",
+  "text": "Your opponent can take your rook and win material.",
+  "kind": "explain"
+ },
+ {
+  "id": "514aaf29",
+  "text": "Black’s knight controls the centre before Black commits a central pawn.",
+  "kind": "explain"
+ },
+ {
+  "id": "51bb717d",
+  "text": "Pushing the king’s pawn two squares takes space in the centre and opens lines for your bishop and queen.",
   "kind": "explain"
  },
  {
@@ -605,6 +780,16 @@
   "kind": "explain"
  },
  {
+  "id": "5552b8a3",
+  "text": "Find checkmate in one move.",
+  "kind": "explain"
+ },
+ {
+  "id": "567331f4",
+  "text": "The c-pawn prepares to support a second pawn in the centre.",
+  "kind": "explain"
+ },
+ {
   "id": "56b658a1",
   "text": "Identify the isolated pawn. White’s pawn on d4 has no friendly pawn anywhere on the c- or e-file. It is an isolated queen’s pawn. The black d5 pawn blocks its advance.",
   "kind": "explain"
@@ -635,6 +820,11 @@
   "kind": "explain"
  },
  {
+  "id": "57cbf0c5",
+  "text": "Black takes central space and gives the king’s bishop a way out.",
+  "kind": "explain"
+ },
+ {
   "id": "59c10edb",
   "text": "Defend e5 and control d4.",
   "kind": "explain"
@@ -643,6 +833,11 @@
   "id": "5ab3f50f",
   "text": "Hint: Find a supported square.",
   "kind": "hint"
+ },
+ {
+  "id": "5aba9cf3",
+  "text": "The king’s pawn claims central space and gives White’s bishop room to move.",
+  "kind": "explain"
  },
  {
   "id": "5b98b156",
@@ -660,9 +855,24 @@
   "kind": "explain"
  },
  {
+  "id": "5e86725b",
+  "text": "Moving the queen’s pawn two squares claims space in the centre and lets the bishop out.",
+  "kind": "explain"
+ },
+ {
   "id": "5e8b56ad",
   "text": "Hint: Meet the centre.",
   "kind": "hint"
+ },
+ {
+  "id": "61038370",
+  "text": "White uses the knight’s support to build a broad pawn centre.",
+  "kind": "explain"
+ },
+ {
+  "id": "62ba555e",
+  "text": "Your opponent can take your knight and win material.",
+  "kind": "explain"
  },
  {
   "id": "64c92db1",
@@ -685,6 +895,16 @@
   "kind": "explain"
  },
  {
+  "id": "68d310d6",
+  "text": "White challenges Black’s c-pawn so the pieces can use the open centre.",
+  "kind": "explain"
+ },
+ {
+  "id": "692c457f",
+  "text": "The c-pawn controls a central square while leaving both central pawns free to move.",
+  "kind": "explain"
+ },
+ {
   "id": "69615c18",
   "text": "1. d4 — Establish a central foothold. White claims e5 and c5 and opens the c1 bishop's diagonal. Unlike e4 openings, the d-pawn often supports a slower, solid structure. Watch how Black claims the centre.",
   "kind": "explain"
@@ -693,6 +913,11 @@
   "id": "69d98d10",
   "text": "Hint: Look for two targets.",
   "kind": "hint"
+ },
+ {
+  "id": "6a9615d4",
+  "text": "White trades a side pawn for a central pawn and opens the c-file for a rook.",
+  "kind": "explain"
  },
  {
   "id": "6cd8ede1",
@@ -715,13 +940,33 @@
   "kind": "explain"
  },
  {
+  "id": "7128eb66",
+  "text": "Black’s knight defends the central pawn without tying down the queen.",
+  "kind": "explain"
+ },
+ {
   "id": "71f20b23",
   "text": "Hint: Open a line for your queen.",
   "kind": "hint"
  },
  {
+  "id": "71f8b658",
+  "text": "The rook covers the back rank and the king’s own pawns block every escape.",
+  "kind": "explain"
+ },
+ {
   "id": "7278c6ad",
   "text": "Choose your next move.",
+  "kind": "explain"
+ },
+ {
+  "id": "73025a3f",
+  "text": "Black’s outside pawn attacks the bishop and forces White to make a choice.",
+  "kind": "explain"
+ },
+ {
+  "id": "732b411d",
+  "text": "White’s knight comes out to support the next central pawn push.",
   "kind": "explain"
  },
  {
@@ -760,13 +1005,33 @@
   "kind": "explain"
  },
  {
+  "id": "7748f508",
+  "text": "The bishop pins the knight by aiming at the queen behind it.",
+  "kind": "explain"
+ },
+ {
+  "id": "79a759dd",
+  "text": "One rook blocks the king’s way forward while the other checks along the last rank.",
+  "kind": "explain"
+ },
+ {
   "id": "7a0235f2",
   "text": "Hint: Count the remaining moves.",
   "kind": "hint"
  },
  {
+  "id": "7ac6cbe1",
+  "text": "Look for a pawn your king can protect as it advances.",
+  "kind": "hint"
+ },
+ {
   "id": "7b514367",
   "text": "Your opponent can take your rook and win material. Look again, or tap Show move.",
+  "kind": "explain"
+ },
+ {
+  "id": "7b9a1ff7",
+  "text": "Black makes a home for the bishop on the long diagonal.",
   "kind": "explain"
  },
  {
@@ -795,6 +1060,11 @@
   "kind": "explain"
  },
  {
+  "id": "7d6189f2",
+  "text": "Your opponent can take your bishop and win material.",
+  "kind": "explain"
+ },
+ {
   "id": "7e19f3ba",
   "text": "A win! That was well played.",
   "kind": "reaction"
@@ -815,13 +1085,38 @@
   "kind": "explain"
  },
  {
+  "id": "80baa243",
+  "text": "Black puts a pawn in White’s way and claims a share of the centre.",
+  "kind": "explain"
+ },
+ {
   "id": "80dfc31a",
   "text": "In the endgame the king becomes a fighting piece. Centralize it when queens and major threats are gone. Keep the king safe from immediate tactics while approaching passed pawns.",
   "kind": "explain"
  },
  {
+  "id": "82085abf",
+  "text": "White’s c-pawn controls another central square and gives the queen more room.",
+  "kind": "explain"
+ },
+ {
+  "id": "829e98ba",
+  "text": "White claims central space and opens the diagonal for the king’s bishop.",
+  "kind": "explain"
+ },
+ {
   "id": "83089b2e",
   "text": "White takes space.",
+  "kind": "explain"
+ },
+ {
+  "id": "83096f6c",
+  "text": "Bringing the bishop out now keeps it from getting trapped behind your own pawns.",
+  "kind": "explain"
+ },
+ {
+  "id": "835b65d4",
+  "text": "Black’s knight supports a push by the queen’s pawn.",
   "kind": "explain"
  },
  {
@@ -840,6 +1135,16 @@
   "kind": "explain"
  },
  {
+  "id": "86a27b54",
+  "text": "The knight attacks Black’s central pawn while moving closer to the centre.",
+  "kind": "explain"
+ },
+ {
+  "id": "87ef37e0",
+  "text": "Your opponent can attack two pieces at once.",
+  "kind": "explain"
+ },
+ {
   "id": "88452a74",
   "text": "Exchange to challenge Black’s central pawn.",
   "kind": "explain"
@@ -848,6 +1153,11 @@
   "id": "8a163ec3",
   "text": "Hint: Recognize an open file.",
   "kind": "hint"
+ },
+ {
+  "id": "8b74697d",
+  "text": "Black attacks the front of White’s centre with a protected pawn.",
+  "kind": "explain"
  },
  {
   "id": "8ba6a105",
@@ -870,6 +1180,11 @@
   "kind": "explain"
  },
  {
+  "id": "8d496ae0",
+  "text": "White takes central space and opens the diagonal for the queen’s bishop.",
+  "kind": "explain"
+ },
+ {
   "id": "8dbe332f",
   "text": "That is mate! Brilliant work!",
   "kind": "reaction"
@@ -880,8 +1195,18 @@
   "kind": "explain"
  },
  {
+  "id": "8f02b578",
+  "text": "The queen uses the open diagonal to give checkmate before White can escape.",
+  "kind": "explain"
+ },
+ {
   "id": "8fbb20fd",
   "text": "Use Bb5 to question the defender of e5; play for long-term central control. The bishop on b5 attacks the knight defending e5.",
+  "kind": "explain"
+ },
+ {
+  "id": "90d5ed38",
+  "text": "Leave the rook that cuts off the king in place and check with the other rook.",
   "kind": "explain"
  },
  {
@@ -900,13 +1225,28 @@
   "kind": "explain"
  },
  {
+  "id": "932ade08",
+  "text": "Black develops a knight to defend the pawn White just attacked.",
+  "kind": "explain"
+ },
+ {
   "id": "9373eb23",
   "text": "Black develops and attacks e4.",
   "kind": "explain"
  },
  {
+  "id": "943eda19",
+  "text": "Bringing out the king’s knight attacks Black’s central pawn and helps White get ready to castle.",
+  "kind": "explain"
+ },
+ {
   "id": "9502ce12",
   "text": "2... Nf6 — Pressure central squares. The knight increases control of e4 and d5. Against a pawn chain, piece pressure can prepare a pawn break rather than immediately attacking its strongest pawn.",
+  "kind": "explain"
+ },
+ {
+  "id": "95545e5c",
+  "text": "Black claims central space and stops White’s pawn from advancing.",
   "kind": "explain"
  },
  {
@@ -923,6 +1263,16 @@
   "id": "96031d93",
   "text": "An isolated d-pawn has no friendly pawns on adjacent files. It grants open lines and activity but can be a long-term endgame weakness. · Fixed study position.",
   "kind": "explain"
+ },
+ {
+  "id": "9677bf02",
+  "text": "Find a fork that wins material.",
+  "kind": "explain"
+ },
+ {
+  "id": "9692c87f",
+  "text": "Use Restart lesson to try again.",
+  "kind": "hint"
  },
  {
   "id": "96c7c6d9",
@@ -950,6 +1300,11 @@
   "kind": "explain"
  },
  {
+  "id": "98a21cb7",
+  "text": "White uses the time gained by chasing the queen to claim the centre and free the bishop.",
+  "kind": "explain"
+ },
+ {
   "id": "999846c2",
   "text": "Yes! That is the move.",
   "kind": "reaction"
@@ -965,13 +1320,33 @@
   "kind": "explain"
  },
  {
+  "id": "9adddea3",
+  "text": "Black brings out a knight with an attack on White’s central pawn.",
+  "kind": "explain"
+ },
+ {
   "id": "9b4568cb",
   "text": "Develop while attacking e5.",
   "kind": "explain"
  },
  {
+  "id": "9b74245b",
+  "text": "Black’s c-pawn challenges the centre from the side without copying White’s move.",
+  "kind": "explain"
+ },
+ {
   "id": "9c18ca3a",
   "text": "Promote your pawn to a knight and give check. This is an underpromotion exercise, not necessarily the best move in every game.",
+  "kind": "explain"
+ },
+ {
+  "id": "9d34acf1",
+  "text": "White’s queen’s pawn takes central space with support from the queen.",
+  "kind": "explain"
+ },
+ {
+  "id": "9df31b23",
+  "text": "Your king protects the queen while she covers every escape from the corner.",
   "kind": "explain"
  },
  {
@@ -988,6 +1363,11 @@
   "id": "9ee979c0",
   "text": "Hint: Open queen and bishop diagonals.",
   "kind": "hint"
+ },
+ {
+  "id": "9efc7b70",
+  "text": "Black’s knight adds another defender to the central pawn.",
+  "kind": "explain"
  },
  {
   "id": "9fd63497",
@@ -1015,8 +1395,23 @@
   "kind": "explain"
  },
  {
+  "id": "a228efee",
+  "text": "The queen’s knight protects the attacked pawn while joining the fight for the centre.",
+  "kind": "explain"
+ },
+ {
   "id": "a358934f",
   "text": "2. Qh5 — Threaten f7, but expose the queen. White's queen attacks e5 and eyes f7. This early queen move is risky against accurate defense, so don't treat it as universally best.",
+  "kind": "explain"
+ },
+ {
+  "id": "a3c17e23",
+  "text": "Black’s queen’s pawn guards the centre and opens a diagonal for the bishop.",
+  "kind": "explain"
+ },
+ {
+  "id": "a3cf86fa",
+  "text": "White’s knight supports the next pawn advance in the centre.",
   "kind": "explain"
  },
  {
@@ -1032,6 +1427,11 @@
  {
   "id": "a73072bb",
   "text": "Challenge e4 directly.",
+  "kind": "explain"
+ },
+ {
+  "id": "a8d044f1",
+  "text": "White uses the support of the c-pawn to attack the bishop and challenge Black’s centre.",
   "kind": "explain"
  },
  {
@@ -1060,13 +1460,33 @@
   "kind": "praise"
  },
  {
+  "id": "aab4ff0b",
+  "text": "Your opponent can take your queen and win material.",
+  "kind": "explain"
+ },
+ {
   "id": "ad39a271",
   "text": "Hint: Look for a check Black cannot answer.",
   "kind": "hint"
  },
  {
+  "id": "ad46078d",
+  "text": "White brings out a knight and attacks the queen at the same time.",
+  "kind": "explain"
+ },
+ {
   "id": "ad7b56ab",
   "text": "Use the space Black gives you. After ...Kd6, White can play Kf5: f5 is outside Black’s king control. White advances beside the opposing king instead of walking into the controlled e5 square.",
+  "kind": "explain"
+ },
+ {
+  "id": "af26872d",
+  "text": "Black meets White in the centre and gives the king’s bishop room to move.",
+  "kind": "explain"
+ },
+ {
+  "id": "af6ffcf8",
+  "text": "White takes central space and frees the king’s bishop.",
   "kind": "explain"
  },
  {
@@ -1075,14 +1495,29 @@
   "kind": "hint"
  },
  {
+  "id": "afd97cb1",
+  "text": "The knight wins back the pawn and takes a central post.",
+  "kind": "explain"
+ },
+ {
   "id": "afeac556",
   "text": "Claim central space and open lines.",
+  "kind": "explain"
+ },
+ {
+  "id": "b13348d8",
+  "text": "Black’s bishop points at the weak pawn beside White’s king and prepares to castle.",
   "kind": "explain"
  },
  {
   "id": "b19783d1",
   "text": "Wait, wait! That changes everything. Let us look at it.",
   "kind": "reaction"
+ },
+ {
+  "id": "b2960b09",
+  "text": "Black immediately attacks White’s central pawn to open the game.",
+  "kind": "explain"
  },
  {
   "id": "b35a098d",
@@ -1103,6 +1538,11 @@
   "id": "b84f969d",
   "text": "2... Nc6 — Defend e5. Black protects the pawn. Black must also notice the queen-bishop battery aimed at f7.",
   "kind": "explain"
+ },
+ {
+  "id": "b85f1aef",
+  "text": "Look for a knight check that also attacks the queen.",
+  "kind": "hint"
  },
  {
   "id": "b89f2fa8",
@@ -1155,6 +1595,16 @@
   "kind": "explain"
  },
  {
+  "id": "be857e6e",
+  "text": "Look for a piece that can jump over the king’s crowded defences.",
+  "kind": "hint"
+ },
+ {
+  "id": "be9f4b1c",
+  "text": "Compare the knight checks and look for a second target.",
+  "kind": "hint"
+ },
+ {
   "id": "befbd96b",
   "text": "Practice complete.",
   "kind": "praise"
@@ -1175,8 +1625,18 @@
   "kind": "explain"
  },
  {
+  "id": "c15e8a37",
+  "text": "A short pawn push supports the centre and opens a path for the other bishop.",
+  "kind": "explain"
+ },
+ {
   "id": "c298b9c0",
   "text": "2. e3 — Support d4. White's e3 pawn protects d4 diagonally. This is a small pawn chain: e3 is the base, d4 the head. If e3 is weakened, d4 may become vulnerable.",
+  "kind": "explain"
+ },
+ {
+  "id": "c36cc9d3",
+  "text": "The knight checks the king and attacks the rook, which cannot block a knight check.",
   "kind": "explain"
  },
  {
@@ -1195,6 +1655,11 @@
   "kind": "explain"
  },
  {
+  "id": "c5739b43",
+  "text": "Black’s c-pawn prepares to support a challenge in the centre.",
+  "kind": "explain"
+ },
+ {
   "id": "c6647f49",
   "text": "Black develops and contests e4.",
   "kind": "explain"
@@ -1208,6 +1673,11 @@
   "id": "c988bcda",
   "text": "Hint: Threaten f7, but expose the queen.",
   "kind": "hint"
+ },
+ {
+  "id": "ca6330fd",
+  "text": "Work backwards from the rook to find a jump that also gives check.",
+  "kind": "explain"
  },
  {
   "id": "ca9d5511",
@@ -1255,6 +1725,16 @@
   "kind": "explain"
  },
  {
+  "id": "d245ff48",
+  "text": "This second mistake leaves White unable to block the queen’s check.",
+  "kind": "explain"
+ },
+ {
+  "id": "d2cf0eda",
+  "text": "The queen cannot capture the knight or get in the way of its check.",
+  "kind": "explain"
+ },
+ {
   "id": "d364d08a",
   "text": "You won! Great game.",
   "kind": "reaction"
@@ -1295,6 +1775,16 @@
   "kind": "explain"
  },
  {
+  "id": "d6d13d3b",
+  "text": "Black supports the central pawn and frees the king’s bishop.",
+  "kind": "explain"
+ },
+ {
+  "id": "d6f8ba07",
+  "text": "The bishop aims at the pawn beside Black’s king and clears the way to castle.",
+  "kind": "explain"
+ },
+ {
   "id": "d77b197d",
   "text": "Your pawn is one step from promotion. Choose a queen.",
   "kind": "explain"
@@ -1307,6 +1797,11 @@
  {
   "id": "d8d2685a",
   "text": "Find the line. Your bishop on b5 attacks diagonally through c6, d7, and e8. Black’s knight is on c6 and the king is on e8. The knight stands between your bishop and Black’s king.",
+  "kind": "explain"
+ },
+ {
+  "id": "d8ffab1b",
+  "text": "Black uses the c-pawn’s support to attack White’s king’s pawn.",
   "kind": "explain"
  },
  {
@@ -1330,6 +1825,11 @@
   "kind": "hint"
  },
  {
+  "id": "dc4fbe00",
+  "text": "Taking the pawn invites Black’s queen into the open.",
+  "kind": "explain"
+ },
+ {
   "id": "ddd6eaa0",
   "text": "Establish a broad pawn centre.",
   "kind": "explain"
@@ -1340,6 +1840,21 @@
   "kind": "hint"
  },
  {
+  "id": "deab2d3e",
+  "text": "Notice how the pawns keep their own king on the back rank.",
+  "kind": "explain"
+ },
+ {
+  "id": "deab3f8d",
+  "text": "White claims more space before Black can challenge the centre.",
+  "kind": "explain"
+ },
+ {
+  "id": "df056d42",
+  "text": "White’s knight attacks the central pawn and prepares to castle.",
+  "kind": "explain"
+ },
+ {
   "id": "dff058fb",
   "text": "Black supports ...d5 with ...c6 and aims for a solid pawn structure. Watch the light-squared bishop and the central pawn exchanges.",
   "kind": "explain"
@@ -1348,6 +1863,11 @@
   "id": "e015b535",
   "text": "Beautiful. Exactly what the position wanted.",
   "kind": "reaction"
+ },
+ {
+  "id": "e016ce78",
+  "text": "Your opponent can give check.",
+  "kind": "explain"
  },
  {
   "id": "e0d60b27",
@@ -1395,6 +1915,11 @@
   "kind": "explain"
  },
  {
+  "id": "e58b8bc9",
+  "text": "Look for a queen check that also aims diagonally at the rook.",
+  "kind": "hint"
+ },
+ {
   "id": "e58e590d",
   "text": "Your task: Promote to a knight with check. Think before moving.",
   "kind": "explain"
@@ -1410,6 +1935,11 @@
   "kind": "explain"
  },
  {
+  "id": "e77d609a",
+  "text": "Black takes the central pawn so White must spend a move winning it back.",
+  "kind": "explain"
+ },
+ {
   "id": "e7bc1260",
   "text": "A knight outpost is a strong square supported by a pawn and hard for enemy pawns to attack. A knight on d5 or e5 can dominate if the opponent cannot chase it away.",
   "kind": "explain"
@@ -1417,6 +1947,16 @@
  {
   "id": "e8183a68",
   "text": "The black rook is undefended on d4. Find a direct capture.",
+  "kind": "explain"
+ },
+ {
+  "id": "e82921c9",
+  "text": "Your opponent can take your pawn and win material.",
+  "kind": "explain"
+ },
+ {
+  "id": "e863422b",
+  "text": "Find a square the knight can reach that puts both royal pieces under attack.",
   "kind": "explain"
  },
  {
@@ -1455,8 +1995,28 @@
   "kind": "explain"
  },
  {
+  "id": "ee6a029c",
+  "text": "Try a check that also attacks a piece you can win.",
+  "kind": "hint"
+ },
+ {
   "id": "eef51a3f",
   "text": "Practice your own game.",
+  "kind": "explain"
+ },
+ {
+  "id": "ef8b5bb6",
+  "text": "White’s knight defends the central pawn without moving it forward yet.",
+  "kind": "explain"
+ },
+ {
+  "id": "efae5441",
+  "text": "That move blocks your bishop.",
+  "kind": "wrong"
+ },
+ {
+  "id": "f06c0713",
+  "text": "Find a queen check close enough for your king to protect the queen.",
   "kind": "explain"
  },
  {
@@ -1470,6 +2030,11 @@
   "kind": "explain"
  },
  {
+  "id": "f1c24fd8",
+  "text": "Retreating along the diagonal keeps the bishop aimed at the knight.",
+  "kind": "explain"
+ },
+ {
   "id": "f20d5d29",
   "text": "White builds a broad pawn centre.",
   "kind": "explain"
@@ -1480,6 +2045,11 @@
   "kind": "explain"
  },
  {
+  "id": "f428d95e",
+  "text": "White’s king’s pawn takes space and opens a diagonal for the bishop.",
+  "kind": "explain"
+ },
+ {
   "id": "f4570e4c",
   "text": "Hint: Expand, but create weaknesses.",
   "kind": "hint"
@@ -1487,6 +2057,11 @@
  {
   "id": "f4748d44",
   "text": "Tap any square on a file with no pawns of either color.",
+  "kind": "explain"
+ },
+ {
+  "id": "f5dcb39f",
+  "text": "White’s first pawn push takes space and opens lines for the queen and bishop.",
   "kind": "explain"
  },
  {
@@ -1505,9 +2080,19 @@
   "kind": "explain"
  },
  {
+  "id": "f710a4d7",
+  "text": "Black prepares a central pawn push with support from the king’s pawn.",
+  "kind": "explain"
+ },
+ {
   "id": "f96a5b0e",
   "text": "Hint: Take the exposed piece.",
   "kind": "hint"
+ },
+ {
+  "id": "f978f39f",
+  "text": "The bishop protects the queen after she takes the pawn, so the king cannot capture her.",
+  "kind": "explain"
  },
  {
   "id": "f9db514e",
