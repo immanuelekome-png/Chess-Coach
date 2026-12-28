@@ -2159,12 +2159,27 @@ function reviewTakeaway(){
  const box=$('takeaway');if(!box?.dataset.ready)return;
  box.replaceChildren();box.hidden=true;
  if(watchMode||!reviewReady)return;
- const entry=reviewEntries.filter(e=>e.before.turn===playerSide&&e.loss>=60).sort((a,b)=>b.loss-a.loss)[0];
- if(!entry)return;
+ const mistakes=reviewEntries.filter(e=>e.before.turn===playerSide&&e.loss>=60);
+ if(!mistakes.length)return;
+ const biggest=mistakes.reduce((a,b)=>b.loss>a.loss?b:a);
+ const learnerScore=e=>Number.isFinite(e.whiteBefore)?e.whiteBefore*(playerSide==='w'?1:-1):NaN;
+ let entry=biggest;
+ if(learnerScore(biggest)<-300){
+  // Resignation lives on the current game, not necessarily the last move's after state.
+  let code=gameOutcome(game).code;
+  if(code==='*'&&importedSource?.plies===reviewEntries.length)code=importedSource.result;
+  if(code===(playerSide==='w'?'0-1':'1-0')){
+   for(const candidate of mistakes){
+    if(candidate===biggest)break;
+    if(candidate.loss>=150&&learnerScore(candidate)>=-150){entry=candidate;break;}
+   }
+  }
+ }
+ const heading=entry===biggest?'Your biggest mistake':'The game turned here.';
  const category=reviewedPatternCategory(entry),pattern=MISTAKE_PATTERNS[category];
  const count=reviewEntries.filter(e=>e.before.turn===playerSide&&e.loss>=60&&reviewedPatternCategory(e)===category).length;
  box.hidden=false;
- box.append(studyNode('strong','Your biggest mistake · move '+entry.before.full+' · '+moveText(entry.m)+' · '+pattern.title),
+ box.append(studyNode('strong',heading+' · move '+entry.before.full+' · '+moveText(entry.m)+' · '+pattern.title),
   studyNode('p',pattern.detail+(count>1?' This came up '+count+' times in this game.':'')));
  let id=null;
  if(!importedSource){
