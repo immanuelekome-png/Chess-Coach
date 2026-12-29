@@ -1,3 +1,12 @@
+# 3.0.0-rc.49 — Phone layout pass
+
+Codex tightened the phone layout using screenshots from the beginner walkthrough. Claude reviewed and released it.
+- On phones, Academy topics sit in a 3-by-2 grid and lesson cards are compact, so about seven lessons fit on screen, up from two. The first unfinished lesson is labelled "Recommended next" and moved to the top.
+- Lesson cards no longer show the example line. Search still matches it, and the lesson itself still shows it.
+- Replay and Coordinates share one row above the lesson board, and the lesson buttons sit above the bottom navigation.
+- Game review on phones drops its duplicate heading.
+- New phone layout tests (VM and browser).
+
 # 3.0.0-rc.48 — Second beginner playtest
 
 Codex played rc.47 as an adult beginner and fixed what got in the way. Claude reviewed and released it.
